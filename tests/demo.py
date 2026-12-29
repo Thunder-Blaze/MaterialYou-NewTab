@@ -6,7 +6,7 @@ from playwright.sync_api import expect, sync_playwright
 from browser_smoke import ORIGIN, ROOT
 
 DEMO = (ROOT / "dist/demo").resolve()
-BASE = "/project/mynt/"
+BASE = "/Skylight/"
 
 
 def check_demo(browser):
@@ -36,6 +36,7 @@ def check_demo(browser):
     page.goto(ORIGIN + BASE + "index.html")
     expect(page.locator("#searchQ")).to_be_visible()
     expect(page).to_have_title("Skylight · New Tab")
+    expect(page.locator("#favicon")).to_have_attribute("href", "./favicon/skylight.svg")
     page.locator("#menuButton").click()
     expect(page.locator("#menuBar h1")).to_have_text("Skylight")
     page.locator("#menuBar h1 img").evaluate("img => img.decode()")
@@ -61,6 +62,13 @@ def check_demo(browser):
         assert response.ok, endpoint
         assert "Skylight" in page.title(), endpoint
         assert page.locator('link[rel="icon"]').evaluate("icon => icon.href") == ORIGIN + BASE + "favicon/skylight.svg"
+        if endpoint == "docs/feedback.html":
+            issues = "https://github.com/Thunder-Blaze/Skylight/issues"
+            expect(page.locator(f'a[href="{issues}"]')).to_have_count(1)
+            for kind in ["bug_report", "feature_request", "general_question"]:
+                form = kind + ".yml"
+                assert (ROOT / ".github/ISSUE_TEMPLATE" / form).is_file()
+                expect(page.locator(f'a[href="{issues}/new?template={form}"]')).to_have_count(1)
     assert not missing, missing
     assert not errors, errors
     context.close()

@@ -287,6 +287,6 @@ const hy = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Թարմացնել գլխավոր էջը",
-    "updateFirefoxHomepageInfo": "Գլխավոր էջը նույնպես նոր ներդիրի նման դարձնելու համար այցելեք <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">այս հղումով</a> և հետևեք հրահանգներին։",
+    "updateFirefoxHomepageInfo": "Գլխավոր էջը նույնպես նոր ներդիրի նման դարձնելու համար այցելեք <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">այս հղումով</a> և հետևեք հրահանգներին։",
     "dontShowTips": "Այլևս ցույց չտալ"
 };

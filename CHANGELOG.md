@@ -15,6 +15,8 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 ## Unreleased
 
+- Moved the [project](https://github.com/Thunder-Blaze/Skylight) and [live demo](https://thunder-blaze.github.io/Skylight/) to Skylight. Added a full-color tab icon and a dedicated [issue tracker](https://github.com/Thunder-Blaze/Skylight/issues).
+
 - Renamed this fork to Skylight and updated the extension icons, settings, support pages and widget tools.
 - New packs use `.skylight.json`. Existing MYNT packs, settings, themes and dashboard data remain compatible.
 

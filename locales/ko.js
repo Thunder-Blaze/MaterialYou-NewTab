@@ -287,6 +287,6 @@ const ko = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "홈페이지 변경",
-    "updateFirefoxHomepageInfo": "새 탭과 함께 홈페이지도 바꾸려면 <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">이 링크</a>를 확인하세요.",
+    "updateFirefoxHomepageInfo": "새 탭과 함께 홈페이지도 바꾸려면 <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">이 링크</a>를 확인하세요.",
     "dontShowTips": "다시 보지 않기"
 };

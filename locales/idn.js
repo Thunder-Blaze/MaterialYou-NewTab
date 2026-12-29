@@ -285,6 +285,6 @@ const idn = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Perbarui Beranda",
-    "updateFirefoxHomepageInfo": "Untuk mengubah beranda Anda seperti tab baru juga, kunjungi <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">tautan ini</a> dan ikuti intruksi-nya.",
+    "updateFirefoxHomepageInfo": "Untuk mengubah beranda Anda seperti tab baru juga, kunjungi <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">tautan ini</a> dan ikuti intruksi-nya.",
     "dontShowTips": "Jangan tampilkan lagi"
 };

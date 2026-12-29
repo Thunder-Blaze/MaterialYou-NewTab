@@ -9,16 +9,9 @@ body:
     attributes:
       value: |
         Thanks for taking the time to suggest a feature for **Skylight**!
-        Before submitting, please ensure that your feature isn’t already requested in the Skylight [issues list](https://github.com/Thunder-Blaze/MaterialYou-NewTab/issues).
+        Before submitting, please ensure that your feature isn’t already requested in the Skylight [issues list](https://github.com/Thunder-Blaze/Skylight/issues).
 
-  - type: input
-    id: contact
-    attributes:
-      label: Contact Details
-      description: How can we reach you if we need more information?
-      placeholder: ex. Telegram username or email (optional)
-    validations:
-      required: false
+        Reports are public. Remove private information, API keys and personal links from screenshots and logs.
 
   - type: textarea
     id: feature-description
@@ -73,9 +66,9 @@ body:
     id: agreement
     attributes:
       label: Agreement
-      description: By submitting this issue, you agree to follow the project's [Code of Conduct](https://github.com/Thunder-Blaze/MaterialYou-NewTab/blob/main/CODE_OF_CONDUCT.md).
+      description: By submitting this issue, you agree to follow the project's [Code of Conduct](https://github.com/Thunder-Blaze/Skylight/blob/main/CODE_OF_CONDUCT.md).
       options:
-        - label: I have searched for existing issues and checked the FAQs before submitting this.
+        - label: I have searched for existing issues.
           required: true
         - label: I agree to follow this project's Code of Conduct.
           required: true

@@ -8,16 +8,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reaching out! Please check the Skylight [README](https://github.com/Thunder-Blaze/MaterialYou-NewTab/blob/main/README.md) and [existing issues](https://github.com/Thunder-Blaze/MaterialYou-NewTab/issues) first.
+        Thanks for reaching out! Please check the Skylight [README](https://github.com/Thunder-Blaze/Skylight/blob/main/README.md) and [existing issues](https://github.com/Thunder-Blaze/Skylight/issues) first.
 
-  - type: input
-    id: contact
-    attributes:
-      label: Contact Details
-      description: How can we reach you for more info? (optional)
-      placeholder: ex. Telegram username or email
-    validations:
-      required: false
+        Reports are public. Remove private information, API keys and personal links from screenshots and logs.
 
   - type: textarea
     id: question-details
@@ -30,24 +23,23 @@ body:
       required: true
 
   - type: dropdown
-    id: extension-version
+    id: installation
     attributes:
-      label: Extension Version
+      label: Where are you using Skylight?
       options:
-        - Latest Stable Release (Chrome Web Store)
-        - Development Build (Main Branch)
-        - Other (Mention Below)
-      default: 0
+        - Live demo
+        - Locally loaded extension
+        - Local development site
+        - Other
     validations:
       required: true
 
   - type: input
     id: extension-version-id
     attributes:
-      label: Extension Version ID
-      placeholder: ex. v3, v2.4, etc.
-    validations:
-      required: false
+      label: Skylight version or commit
+      description: If you loaded the extension, check its version on your browser's extensions page.
+      placeholder: "3.4.0"
 
   - type: dropdown
     id: browsers
@@ -94,7 +86,7 @@ body:
     attributes:
       label: Agreement
       options:
-        - label: I have searched the FAQs and existing issues before submitting.
+        - label: I have searched for existing issues.
           required: true
-        - label: I agree to follow this project's [Code of Conduct](https://github.com/Thunder-Blaze/MaterialYou-NewTab/blob/main/CODE_OF_CONDUCT.md).
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/Thunder-Blaze/Skylight/blob/main/CODE_OF_CONDUCT.md).
           required: true

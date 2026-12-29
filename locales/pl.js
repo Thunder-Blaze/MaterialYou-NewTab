@@ -251,6 +251,6 @@ const pl = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Zaktualizuj stronę główną",
-    "updateFirefoxHomepageInfo": "Aby zmienić stronę główną również na nową kartę, odwiedź <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">ten link</a> i postępuj zgodnie z instrukcjami.",
+    "updateFirefoxHomepageInfo": "Aby zmienić stronę główną również na nową kartę, odwiedź <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">ten link</a> i postępuj zgodnie z instrukcjami.",
     "dontShowTips": "Nie pokazuj tego ponownie"
 };

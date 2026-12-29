@@ -360,6 +360,6 @@ const bn = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "হোমপেজ আপডেট করুন",
-    "updateFirefoxHomepageInfo": "আপনার হোমপেজকে নতুন ট্যাবের মতো পরিবর্তন করতে, <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">এই লিংকে</a> যান এবং নির্দেশিকা অনুসরণ করুন।",
+    "updateFirefoxHomepageInfo": "আপনার হোমপেজকে নতুন ট্যাবের মতো পরিবর্তন করতে, <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">এই লিংকে</a> যান এবং নির্দেশিকা অনুসরণ করুন।",
     "dontShowTips": "এটি আর দেখাবেন না"
 };

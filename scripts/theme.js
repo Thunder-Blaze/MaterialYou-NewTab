@@ -101,32 +101,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 25);
 });
 
-// Function to load background color 
-function ApplyLoadingColor() {
-    let LoadingScreenColor = getComputedStyle(document.body).getPropertyValue("background-color");
-    saveThemeHint("LoadingScreenColor", LoadingScreenColor);
-}
-
-function changeFaviconColor() {
-    // Fetch colors from CSS variables
-    const rootStyles = getComputedStyle(document.documentElement);
-    const darkColor = rootStyles.getPropertyValue("--darkColor-blue");
-    let accentLightTintColor = rootStyles.getPropertyValue("--accentLightTint-blue");
-    saveThemeHint("accentLightTintColor", accentLightTintColor);
-
-    // Single-color version of favicon/skylight.svg with the sun cut out.
-    const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128">
-        <path fill="${darkColor}" fill-rule="evenodd"
-            d="M8 94V60a56 56 0 0 1 112 0v2C79 62 70 94 8 94Z
-               M41 52a19 19 0 1 0 38 0 19 19 0 1 0-38 0Z
-               M8 104c62 0 78-32 112-32v32a20 20 0 0 1-20 20H28a20 20 0 0 1-20-20Z"/>
-    </svg>
-    `;
-    const encodedSvg = 'data:image/svg+xml,' + encodeURIComponent(svg);
-    const favicon = document.getElementById("favicon");
-    favicon.href = encodedSvg;
-    favicon.setAttribute('type', 'image/svg+xml');
+// Remember the first-paint background and the tint used by shortcut icons.
+function saveThemeColors() {
+    saveThemeHint("LoadingScreenColor", getComputedStyle(document.body).backgroundColor);
+    const palette = getComputedStyle(document.documentElement);
+    saveThemeHint("accentLightTintColor", palette.getPropertyValue("--accentLightTint-blue"));
 }
 
 // Firefox supplies colors only for installed themes. Preserve manual settings
@@ -144,8 +123,7 @@ const themeSettings = (() => {
         if (theme.color) colorPicker.value = theme.color;
         colorPickerLabel.style.borderColor = theme.color || "";
         document.getElementById("themeButton").classList.toggle("palette-active", !!theme.palette && !theme.color);
-        changeFaviconColor();
-        ApplyLoadingColor();
+        saveThemeColors();
     }
 
     function select({ preset, color, palette }) {

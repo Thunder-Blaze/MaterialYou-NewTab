@@ -358,6 +358,6 @@ const ja = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "ホームページを更新",
-    "updateFirefoxHomepageInfo": "ホームページも新しいタブと同じように変更するには、<a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">こちらのリンク</a>の手順に従ってください。",
+    "updateFirefoxHomepageInfo": "ホームページも新しいタブと同じように変更するには、<a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">こちらのリンク</a>の手順に従ってください。",
     "dontShowTips": "今後表示しない"
 };

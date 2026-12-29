@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Skylight guides
-    url: https://github.com/Thunder-Blaze/MaterialYou-NewTab#readme
+    url: https://github.com/Thunder-Blaze/Skylight#readme
     about: Learn how to install Skylight and customize your dashboard.
   - name: Contribution Guidelines
-    url: https://github.com/Thunder-Blaze/MaterialYou-NewTab/blob/main/CONTRIBUTING.md
+    url: https://github.com/Thunder-Blaze/Skylight/blob/main/CONTRIBUTING.md
     about: Read the contribution guidelines for Skylight.

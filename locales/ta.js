@@ -251,6 +251,6 @@ const ta = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "முகப்புப் பக்கத்தைப் புதுப்பி",
-    "updateFirefoxHomepageInfo": "புதிய தாவலைப் போல உங்கள் முகப்புப் பக்கத்தையும் மாற்ற, <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">இந்த இணைப்பைப்</a> பார்வையிட்டு வழிமுறைகளைப் பின்பற்றவும்.",
+    "updateFirefoxHomepageInfo": "புதிய தாவலைப் போல உங்கள் முகப்புப் பக்கத்தையும் மாற்ற, <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">இந்த இணைப்பைப்</a> பார்வையிட்டு வழிமுறைகளைப் பின்பற்றவும்.",
     "dontShowTips": "மீண்டும் காட்ட வேண்டாம்"
 };

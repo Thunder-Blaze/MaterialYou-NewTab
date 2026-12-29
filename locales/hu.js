@@ -285,6 +285,6 @@ const hu = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Kezdőlap frissítése",
-    "updateFirefoxHomepageInfo": "Ha a kezdőlapot is új lapként szeretné kezelni, látogasson el <a href='https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox' target='_blank'>erre a linkre</a> és kövesse a lépéseket.",
+    "updateFirefoxHomepageInfo": "Ha a kezdőlapot is új lapként szeretné kezelni, látogasson el <a href='https://github.com/Thunder-Blaze/Skylight#firefox' target='_blank'>erre a linkre</a> és kövesse a lépéseket.",
     "dontShowTips": "Ne mutassa újra"
 };

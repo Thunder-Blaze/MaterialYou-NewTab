@@ -358,6 +358,6 @@ const cs = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Aktualizace domovské stránky",
-    "updateFirefoxHomepageInfo": "Pro změnu domovské stránky, stejně jako nové karty, navštivte <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">tento odkaz</a> a následujte instrukce (anglicky).",
+    "updateFirefoxHomepageInfo": "Pro změnu domovské stránky, stejně jako nové karty, navštivte <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">tento odkaz</a> a následujte instrukce (anglicky).",
     "dontShowTips": "Již nezobrazovat"
 };

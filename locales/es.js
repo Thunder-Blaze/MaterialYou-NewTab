@@ -285,6 +285,6 @@ const es = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Actualizar página de inicio",
-    "updateFirefoxHomepageInfo": "Para cambiar tu página de inicio y también la nueva pestaña, visita <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">este enlace</a> y sigue las instrucciones.",
+    "updateFirefoxHomepageInfo": "Para cambiar tu página de inicio y también la nueva pestaña, visita <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">este enlace</a> y sigue las instrucciones.",
     "dontShowTips": "No volver a mostrar"
 };

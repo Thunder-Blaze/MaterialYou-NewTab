@@ -285,6 +285,6 @@ const uk = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Оновити стартову сторінку",
-    "updateFirefoxHomepageInfo": "Щоб змінити свою домашню сторінку, як і нову вкладку, відвідайте <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\" rel=\"noopener noreferrer\">це посилання</a> і дотримуйтесь інструкцій.",
+    "updateFirefoxHomepageInfo": "Щоб змінити свою домашню сторінку, як і нову вкладку, відвідайте <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\" rel=\"noopener noreferrer\">це посилання</a> і дотримуйтесь інструкцій.",
     "dontShowTips": "Не показувати знову"
 };

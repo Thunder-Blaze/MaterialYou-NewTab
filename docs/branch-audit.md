@@ -1,6 +1,6 @@
 # Branch audit and feature integration
 
-Reviewed on 26 December 2026 UTC. The [fork](https://github.com/Thunder-Blaze/MaterialYou-NewTab) had 13 branches, including `main`. The [upstream repository](https://github.com/prem-k-r/MaterialYouNewTab) had nine. Remote HEAD pointers are aliases. The only local branch was `main`, the working tree was clean, and there were no stashes or other worktrees.
+Reviewed on 26 December 2026 UTC. The [fork](https://github.com/Thunder-Blaze/Skylight) had 13 branches, including `main`. The [upstream repository](https://github.com/prem-k-r/MaterialYouNewTab) had nine. Remote HEAD pointers are aliases. The only local branch was `main`, the working tree was clean, and there were no stashes or other worktrees.
 
 ## What changed in Git
 

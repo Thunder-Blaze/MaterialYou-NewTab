@@ -268,6 +268,6 @@ const uz = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Bosh sahifani yangilash",
-    "updateFirefoxHomepageInfo": "Yangi varaq bilan bir xil bosh sahifa qilish uchun <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">ushbu havola</a> orqali o'ting va ko'rsatmalarga amal qiling.",
+    "updateFirefoxHomepageInfo": "Yangi varaq bilan bir xil bosh sahifa qilish uchun <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">ushbu havola</a> orqali o'ting va ko'rsatmalarga amal qiling.",
     "dontShowTips": "Qayta ko'rsatilmasin"
 };

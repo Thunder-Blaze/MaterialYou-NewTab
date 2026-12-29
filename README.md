@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="https://thunder-blaze.github.io/MaterialYou-NewTab/"><img src="favicon/skylight.svg" width="84" height="84" alt=""></a><br>
+  <a href="https://thunder-blaze.github.io/Skylight/"><img src="favicon/skylight.svg" width="84" height="84" alt=""></a><br>
   Skylight
 </h1>
 
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://thunder-blaze.github.io/MaterialYou-NewTab/"><strong>Try Skylight</strong></a> ·
+  <a href="https://thunder-blaze.github.io/Skylight/"><strong>Try Skylight</strong></a> ·
   <a href="#installation">Install locally</a> ·
   <a href="#widget-gallery">Explore widgets</a> ·
   <a href="docs/studio.md">Widget Studio</a> ·
@@ -70,7 +70,7 @@ Open [Widget Studio](docs/studio.md) to combine headings, clocks, dates, counter
 
 Skylight is a fork of [Material You New Tab](https://github.com/prem-k-r/MaterialYouNewTab). Reloading the same installation keeps your settings, wallpaper and dashboards. If you switch extension IDs or browser profiles, [back up your data](docs/backup.md) before removing the old installation. Skylight can open older `.mynt.json` packs. New packs use `.skylight.json`.
 
-The [live demo](https://thunder-blaze.github.io/MaterialYou-NewTab/) runs as a website. Features that need extension permissions require a local installation. Screenshots use sample data.
+The [live demo](https://thunder-blaze.github.io/Skylight/) runs as a website. Features that need extension permissions require a local installation. Screenshots use sample data.
 
 [Branch audit](docs/branch-audit.md) · [Project roadmap](docs/roadmap.md) · [Verification guide](tests/README.md)
 
@@ -101,10 +101,10 @@ The [live demo](https://thunder-blaze.github.io/MaterialYou-NewTab/) runs as a w
 
 ## Installation
 
-[Download the source ZIP](https://github.com/Thunder-Blaze/MaterialYou-NewTab/archive/refs/heads/main.zip) and extract it, or clone the repository.
+[Download the source ZIP](https://github.com/Thunder-Blaze/Skylight/archive/refs/heads/main.zip) and extract it, or clone the repository.
 
 ```sh
-git clone https://github.com/Thunder-Blaze/MaterialYou-NewTab.git
+git clone https://github.com/Thunder-Blaze/Skylight.git
 ```
 
 You can load the source directly or [build separate browser packages](docs/build.md). This fork is distributed through GitHub. The MYNT store listings belong to the upstream project.
@@ -169,7 +169,7 @@ If you'd like to contribute quotes in any of the languages used in Skylight, che
 
 ## Contributing
 
-Read the [contribution guide](CONTRIBUTING.md) and [verification guide](tests/README.md). You can [review proposed changes](https://github.com/Thunder-Blaze/MaterialYou-NewTab/pulls) or submit a pull request.
+Read the [contribution guide](CONTRIBUTING.md) and [verification guide](tests/README.md). Use [Skylight Issues](https://github.com/Thunder-Blaze/Skylight/issues/new/choose) to report a bug, suggest a feature or ask a question. You can also [review proposed changes](https://github.com/Thunder-Blaze/Skylight/pulls) or submit a pull request.
 
 ## Privacy
 

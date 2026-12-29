@@ -37,7 +37,7 @@ The [browser verification guide](../tests/README.md) covers the separate Python 
 | `npm run build:firefox` | `dist/firefox/manifest.json` | `dist/firefox.zip` |
 | `npm run build:demo` | Serve `dist/demo/` over HTTP or HTTPS | `dist/demo.zip` |
 
-The [live demo](https://thunder-blaze.github.io/MaterialYou-NewTab/) is served from the root of the `gh-pages` branch. To update the site, run `npm run build:demo` and publish the contents of `dist/demo/` with a `.nojekyll` file. Pushing the source to `main` alone leaves the hosted build unchanged.
+The [live demo](https://thunder-blaze.github.io/Skylight/) is served from the root of the `gh-pages` branch. To update the site, run `npm run build:demo` and publish the contents of `dist/demo/` with a `.nojekyll` file. Pushing the source to `main` alone leaves the hosted build unchanged.
 
 The demo supports deployment beneath a subdirectory. It includes the translation workbench and developer preview. The extension manifest and background worker are excluded. Use the [local release checks](release-checks.md) to test fresh and upgraded browser profiles.
 

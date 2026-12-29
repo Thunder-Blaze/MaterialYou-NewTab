@@ -251,6 +251,6 @@ const de = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Homepage aktualisieren",
-    "updateFirefoxHomepageInfo": "Um Ihre Homepage wie auch den neuen Tab zu ändern, besuchen Sie <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">diesen Link</a> und folgen Sie den Anweisungen.",
+    "updateFirefoxHomepageInfo": "Um Ihre Homepage wie auch den neuen Tab zu ändern, besuchen Sie <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">diesen Link</a> und folgen Sie den Anweisungen.",
     "dontShowTips": "Nicht mehr anzeigen"
 };

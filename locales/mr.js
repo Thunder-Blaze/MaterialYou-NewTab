@@ -272,6 +272,6 @@ const mr = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "होमपेज अपडेट करा",
-    "updateFirefoxHomepageInfo": 'आपल्या होमपेजला सुद्धा नवीन टॅबाप्रमाणे बदलण्यासाठी, <a href="https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target="_blank">या लिंक</a> वर जा आणि दिलेल्या सूचनांचे पालन करा.',
+    "updateFirefoxHomepageInfo": 'आपल्या होमपेजला सुद्धा नवीन टॅबाप्रमाणे बदलण्यासाठी, <a href="https://github.com/Thunder-Blaze/Skylight#firefox\" target="_blank">या लिंक</a> वर जा आणि दिलेल्या सूचनांचे पालन करा.',
     "dontShowTips": "हे पुन्हा दाखवू नका"
 };

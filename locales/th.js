@@ -251,6 +251,6 @@ const th = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "อัปเดตหน้าแรก",
-    "updateFirefoxHomepageInfo": "หากต้องการเปลี่ยนหน้าแรกให้เหมือนแท็บใหม่ ดูที่ <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">this link</a> และทำตามคำแนะนำ",
+    "updateFirefoxHomepageInfo": "หากต้องการเปลี่ยนหน้าแรกให้เหมือนแท็บใหม่ ดูที่ <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">this link</a> และทำตามคำแนะนำ",
     "dontShowTips": "ไม่ต้องแสดงอีก"
 };

@@ -285,6 +285,6 @@ const zh = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "更新主页",
-    "updateFirefoxHomepageInfo": "<a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">点击此处</a>查看主页设置指南",
+    "updateFirefoxHomepageInfo": "<a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">点击此处</a>查看主页设置指南",
     "dontShowTips": "不再显示"
 };

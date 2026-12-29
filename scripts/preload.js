@@ -58,7 +58,7 @@
     }
 
     // Keep first paint and the settings panel on the same palette. Validate
-    // imported settings before using them in CSS or the generated favicon.
+    // imported settings before using them in CSS.
     const properties = [
         '--bg-color-blue', '--accentLightTint-blue', '--darkColor-blue',
         '--darkerColor-blue', '--textColorDark-blue', '--whitishColor-blue'

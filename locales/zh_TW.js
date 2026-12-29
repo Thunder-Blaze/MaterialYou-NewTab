@@ -285,6 +285,6 @@ const zh_TW = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "更新首頁",
-    "updateFirefoxHomepageInfo": "若要將首頁更改為與新分頁相同，請造訪 <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">此連結</a> 並按照指示操作。",
+    "updateFirefoxHomepageInfo": "若要將首頁更改為與新分頁相同，請造訪 <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">此連結</a> 並按照指示操作。",
     "dontShowTips": "不要再顯示此提示"
 };

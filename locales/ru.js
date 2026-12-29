@@ -285,6 +285,6 @@ const ru = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Обновить домашнюю страницу",
-    "updateFirefoxHomepageInfo": "Чтобы изменить свою домашнюю страницу на новую вкладку, посетите <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">эту ссылку</a> и следуйте инструкциям.",
+    "updateFirefoxHomepageInfo": "Чтобы изменить свою домашнюю страницу на новую вкладку, посетите <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">эту ссылку</a> и следуйте инструкциям.",
     "dontShowTips": "Не показывать снова"
 };

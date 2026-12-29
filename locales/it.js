@@ -239,6 +239,6 @@ const it = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Aggiorna Homepage",
-    "updateFirefoxHomepageInfo": "Per cambiare la tua homepage come la nuova scheda, visita <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">questo link</a> e segui le istruzioni.",
+    "updateFirefoxHomepageInfo": "Per cambiare la tua homepage come la nuova scheda, visita <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">questo link</a> e segui le istruzioni.",
     "dontShowTips": "Non mostrarlo di nuovo"
 };

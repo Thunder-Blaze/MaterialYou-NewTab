@@ -287,6 +287,6 @@ const fa = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "به‌روزرسانی صفحه اصلی",
-    "updateFirefoxHomepageInfo": 'برای تغییر صفحه اصلی خود مانند برگه جدید نیز، از <a href="https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox" target="_blank">این پیوند</a> بازدید کنید و دستورالعمل‌ها را دنبال کنید.',
+    "updateFirefoxHomepageInfo": 'برای تغییر صفحه اصلی خود مانند برگه جدید نیز، از <a href="https://github.com/Thunder-Blaze/Skylight#firefox" target="_blank">این پیوند</a> بازدید کنید و دستورالعمل‌ها را دنبال کنید.',
     "dontShowTips": "دیگر نمایش نده"
 };

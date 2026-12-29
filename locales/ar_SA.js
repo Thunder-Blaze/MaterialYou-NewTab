@@ -356,6 +356,6 @@ const ar_SA = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "تحديث الصفحة الرئيسية",
-    "updateFirefoxHomepageInfo": 'لتغيير صفحتك الرئيسية لتكون مثل علامة تبويب جديدة، قم بزيارة <a href="https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox" target="_blank">هذا الرابط</a> واتبع التعليمات.',
+    "updateFirefoxHomepageInfo": 'لتغيير صفحتك الرئيسية لتكون مثل علامة تبويب جديدة، قم بزيارة <a href="https://github.com/Thunder-Blaze/Skylight#firefox" target="_blank">هذا الرابط</a> واتبع التعليمات.',
     "dontShowTips": "لا تظهر النصائح مرة أخرى"
 };

@@ -360,6 +360,6 @@ const en = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Update Homepage",
-    "updateFirefoxHomepageInfo": "To change your homepage like the new tab as well, visit <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">this link</a> and follow the instructions.",
+    "updateFirefoxHomepageInfo": "To change your homepage like the new tab as well, visit <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">this link</a> and follow the instructions.",
     "dontShowTips": "Don't show it again"
 };

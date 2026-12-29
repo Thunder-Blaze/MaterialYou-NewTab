@@ -250,6 +250,6 @@ const el = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Ενημέρωση Αρχικής Σελίδας",
-    "updateFirefoxHomepageInfo": "Για να αλλάξετε και την αρχική σας σελίδα όπως τη νέα καρτέλα, επισκεφθείτε <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">αυτόν τον σύνδεσμο</a> και ακολουθήστε τις οδηγίες.",
+    "updateFirefoxHomepageInfo": "Για να αλλάξετε και την αρχική σας σελίδα όπως τη νέα καρτέλα, επισκεφθείτε <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">αυτόν τον σύνδεσμο</a> και ακολουθήστε τις οδηγίες.",
     "dontShowTips": "Να μην εμφανιστεί ξανά"
 };

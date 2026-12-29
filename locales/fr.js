@@ -285,6 +285,6 @@ const fr = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Mettre à jour la page d'accueil",
-    "updateFirefoxHomepageInfo": "Pour changer votre page d'accueil comme le nouvel onglet, visitez <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">ce lien</a> et suivez les instructions.",
+    "updateFirefoxHomepageInfo": "Pour changer votre page d'accueil comme le nouvel onglet, visitez <a href=\"https://github.com/Thunder-Blaze/Skylight#firefox\" target=\"_blank\">ce lien</a> et suivez les instructions.",
     "dontShowTips": "Ne plus afficher"
 };

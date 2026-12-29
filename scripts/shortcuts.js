@@ -225,7 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const MAX_SHORTCUTS = 50;
     const PLACEHOLDER = {
         get name() { return translations[currentLanguage]?.shortcutDefaultName || translations["en"].shortcutDefaultName; },
-        url: "https://github.com/Thunder-Blaze/MaterialYou-NewTab",
+        url: "https://github.com/Thunder-Blaze/Skylight",
         get inputName() { return translations[currentLanguage]?.shortcutInputName || translations["en"].shortcutInputName; },
         get inputUrl() { return translations[currentLanguage]?.shortcutInputUrl || translations["en"].shortcutInputUrl; },
         get inputIcon() { return translations[currentLanguage]?.shortcutInputIcon || translations["en"].shortcutInputIcon; },

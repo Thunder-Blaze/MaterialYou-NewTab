@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const updateFirefoxHomepageInfo = document.getElementById("updateFirefoxHomepageInfo");
     if (isFirefox) {
         firefoxHomepage.style.display = "block";
-        renderTip(updateFirefoxHomepageInfo,"updateFirefoxHomepageInfo","https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox");
+        renderTip(updateFirefoxHomepageInfo,"updateFirefoxHomepageInfo","https://github.com/Thunder-Blaze/Skylight#firefox");
     }
 
     // Hide tips

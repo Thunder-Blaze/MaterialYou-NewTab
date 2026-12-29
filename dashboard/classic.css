@@ -482,6 +482,13 @@ body[data-bg="color"]:has(#classicBackdropToggle:checked):has(#dfChecked:checked
 }
 @media (max-width: 900px) {
     #classicWidgets:not([hidden]) { width: min(92%, 680px); gap: 10px; margin-bottom: 0; }
+    /* Share the Settings footer, even when the dock pushes it below the fold. */
+    body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) {
+        position: relative;
+        & .aiToolsCont, & .aiToolsTooltip { position: absolute; }
+        & .aiToolsCont { bottom: 16px; }
+        & .aiToolsTooltip { bottom: 74px; }
+    }
     body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) #menuButton {
         position: relative;
         inset: auto;
@@ -513,6 +520,7 @@ body[data-bg="color"]:has(#classicBackdropToggle:checked):has(#dfChecked:checked
     body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) {
         & .centerDiv { padding-block: 40px 10px; }
         & #menuButton { margin-block: 6px 8px; }
+        & .aiToolsCont { bottom: 8px; }
     }
 }
 @container classic-row (width < 704px) {

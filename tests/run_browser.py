@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
     "browser_smoke", "dashboard", "native_cards", "custom", "community", "studio", "studio_code", "frame",
     "code_install", "search_picker", "home_layout", "classic_widgets", "demo", "widgetkit",
-    "appearance", "settings", "bookmarks", "backup", "privacy", "i18n", "productivity_widgets", "productivity_layout",
+    "appearance", "settings", "ai_tools", "bookmarks", "backup", "privacy", "i18n", "productivity_widgets", "productivity_layout",
     "time_weather", "time_tools", "wellness", "creative_widgets",
     "utilities", "media", "integrations", "chromium_extension", "upgrade", "upgrade_packages",
 )

@@ -36,6 +36,10 @@ The analog clock greets you in the current language. Select the greeting to edit
 
 Keep **Original clock and weather** selected to show the familiar clock, greeting and weather above your cards. Dedicated clock or weather cards take the place of their original counterpart. This preference belongs to your dashboard and is excluded from shared packs. The search field, search engine row and shortcut bar have separate visibility controls. Use the **Search With** button to switch between web engines and site search. Small screens retain the dropdown. To see the original shortcut bar, also enable it in Settings. Hiding weather in Settings takes precedence.
 
+**Weather setup** opens **Settings → Weather**. To use forecasts without a key, enable **Use Open-Meteo** and approve the location prompt. You can save a city before enabling the switch. Otherwise IPinfo estimates your location, or Skylight uses GPS if you enabled it. Skylight rounds coordinates to one decimal place before sending them to Open-Meteo. Forecast data comes from [Open-Meteo](https://open-meteo.com/) and city search uses [GeoNames](https://www.geonames.org/). Open-Meteo condition labels are in English. This integration uses the [free non-commercial service](https://open-meteo.com/en/terms).
+
+For WeatherAPI, leave Open-Meteo off and [add your own key](Get_WeatherAPI_Key.html). Turning off Open-Meteo clears its cached forecast and turns off GPS. An existing WeatherAPI key is retained. **Try again** retries a temporary failure without reloading your tab.
+
 In Firefox, open **Settings → Online features** to allow local weather, typed suggestions or remote icons. Firefox stores each grant separately. Turn one off to stop its requests. If your Firefox version lacks data permission support, these transfers stay off. Explicitly submitted searches and local cards remain available.
 
 ## Edit a layout

@@ -44,7 +44,7 @@ function setupSettingsAccess() {
     for (const row of overviewPage.querySelectorAll(".ttcont")) {
         const name = row.querySelector(".bigText");
         const hint = row.querySelector(".infoText");
-        const control = row.querySelector(".switch input, .switch button, input[type=text]");
+        const control = row.querySelector(".switch input, .switch button, input[type=text], input[type=password]");
         if (!control || !name?.id) continue;
         control.setAttribute("aria-labelledby", name.id);
         if (hint?.id) control.setAttribute("aria-describedby", hint.id);

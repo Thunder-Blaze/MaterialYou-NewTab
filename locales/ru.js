@@ -19,6 +19,15 @@ const ru = {
     "disableSettingHint": "Сначала отключите «{setting}».",
     "eitherSettingHint": "{first} или {second}",
     "classicWidgetsTitle": "Виджеты Classic",
+    "weatherSetup": "Настроить погоду",
+    "meteoTitle": "Использовать Open-Meteo",
+    "meteoHint": "Получайте местный прогноз погоды без ключа API.",
+    "meteoConsent": "Разрешить Skylight отправлять название сохранённого города или ваши примерные координаты в Open-Meteo для получения прогноза погоды? Если город не указан, Skylight определяет ваше примерное местоположение с помощью IPinfo. Если GPS включён, Skylight округляет координаты перед отправкой. Разрешение действует и для новых вкладок, пока вы не отключите Open-Meteo в настройках погоды.",
+    "meteoGPS": "Использовать GPS для прогнозов Open-Meteo? Skylight округляет ваши координаты перед отправкой. Если GPS не сработает, ваше примерное местоположение определит IPinfo.",
+    "weatherRetry": "Повторить",
+    "weatherCityError": "Город не найден",
+    "weatherKeyError": "Проверьте ключ WeatherAPI",
+    "weatherLimit": "Лимит WeatherAPI исчерпан",
     "weatherUnavailable": "Данные о погоде недоступны",
     "enableOnlineWeather": "Включить прогноз погоды онлайн",
     "firefoxAdaptiveText": "Использовать тему Firefox",
@@ -233,7 +242,7 @@ const ru = {
 
     // WeatherAPI
     "WeatherApiText": "Введите свой ключ WeatherAPI",
-    "WeatherApiSubtext": "Если функция погоды не работает",
+    "WeatherApiSubtext": "Нужен для прогнозов WeatherAPI",
     "userAPI": "Ваш ключ WeatherAPI",
     "LearnMoreButton": "Узнать больше",
 

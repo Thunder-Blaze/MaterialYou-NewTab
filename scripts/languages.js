@@ -225,6 +225,8 @@ function applyLanguage(lang) {
         "HostproxyButton",
         "UserLocText",
         "UserLocSubtext",
+        "meteoTitle",
+        "meteoHint",
         "useGPS",
         "useGPSInfo",
         "PrivacyPolicy",

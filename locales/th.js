@@ -19,6 +19,15 @@ const th = {
     "disableSettingHint": "ปิด {setting} ก่อน",
     "eitherSettingHint": "{first} หรือ {second}",
     "classicWidgetsTitle": "วิดเจ็ตใน Classic",
+    "weatherSetup": "ตั้งค่าสภาพอากาศ",
+    "meteoTitle": "ใช้ Open-Meteo",
+    "meteoHint": "ดูพยากรณ์อากาศในพื้นที่โดยไม่ต้องใช้คีย์ API",
+    "meteoConsent": "อนุญาตให้ Skylight ส่งชื่อเมืองที่บันทึกไว้หรือพิกัดโดยประมาณของคุณให้ Open-Meteo เพื่อพยากรณ์อากาศหรือไม่ หากไม่ได้ระบุเมือง Skylight จะใช้ IPinfo เพื่อประมาณตำแหน่งของคุณ หากเปิด GPS ไว้ Skylight จะปัดเศษค่าพิกัดก่อนส่ง การอนุญาตนี้มีผลกับแท็บใหม่ด้วยจนกว่าคุณจะปิด Open-Meteo ในการตั้งค่าสภาพอากาศ",
+    "meteoGPS": "ใช้ GPS สำหรับพยากรณ์อากาศจาก Open-Meteo หรือไม่ Skylight จะปัดเศษค่าพิกัดของคุณก่อนส่ง หาก GPS ใช้ไม่ได้ IPinfo จะประมาณตำแหน่งของคุณแทน",
+    "weatherRetry": "ลองอีกครั้ง",
+    "weatherCityError": "ไม่พบเมือง",
+    "weatherKeyError": "ตรวจสอบคีย์ WeatherAPI",
+    "weatherLimit": "ถึงขีดจำกัด WeatherAPI แล้ว",
     "weatherUnavailable": "ไม่มีข้อมูลสภาพอากาศ",
     "enableOnlineWeather": "เปิดใช้งานสภาพอากาศออนไลน์",
     "firefoxAdaptiveText": "ใช้ธีม Firefox",
@@ -206,7 +215,7 @@ const th = {
 
     // WeatherAPI
     "WeatherApiText": "ป้อน WeatherAPI key ของคุณ",
-    "WeatherApiSubtext": "หากฟังก์ชันสภาพอากาศไม่ทำงาน",
+    "WeatherApiSubtext": "จำเป็นสำหรับการพยากรณ์ด้วย WeatherAPI",
     "userAPI": "weatherAPI key ของคุณ",
     "LearnMoreButton": "เรียนรู้เพิ่มเติม",
 

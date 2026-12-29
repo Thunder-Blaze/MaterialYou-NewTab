@@ -593,10 +593,7 @@ document.addEventListener("DOMContentLoaded", function () {
     async function openDashboardSettings(action) {
         const module = await load();
         if (!module || menuBar.inert) return;
-        closeMenuBar();
-        // A settings subview replaces the drawer immediately. Don't leave
-        // the outgoing drawer over the editor during its exit animation.
-        for (const animation of menuBar.getAnimations()) animation.finish();
+        closeMenuBar({ immediate: true });
         module.openSettings(action);
     }
     launcher.onclick = () => openDashboardSettings("boards");

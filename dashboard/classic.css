@@ -318,21 +318,34 @@ body {
     }
 }
 
-#wIcon:empty,
-#hideWeather:not([data-state="ready"]) .wInfo::after {
+.weatherHeadline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+#forecastCredit {
+    flex: none;
+    margin-inline-start: auto;
+    color: inherit;
+    font-size: .75rem;
+    text-underline-offset: 3px;
+}
+@container weather-details (max-width: 310px) {
+    #forecastCredit { font-size: .68rem; }
+}
+#wIcon:empty {
     background-color: var(--darkerColor-blue);
     mask: url("../svgs/defaultWeather.svg") center / contain no-repeat;
 }
 
 #hideWeather:not([data-state="ready"]) {
-    & .cconnt, & #temp, & #wIcon { display: none; }
+    & .cconnt, & #temp { display: none; }
     & .lrectangle { justify-content: center; }
-    & #conditionText { font-size: 1.2rem; text-align: center; white-space: normal; }
-    & .wInfo::after {
-        content: "";
-        width: 42%;
-        height: 42%;
-    }
+    & #wIcon { width: 54%; transform: none; }
+    & #weatherAction { max-width: 100%; line-height: 1.3; text-wrap: balance; }
+    & #weatherAction:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    & #conditionText { text-align: center; line-height: 1.15; text-wrap: balance; font-size: clamp(1rem, 5.5cqi, 1.35rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

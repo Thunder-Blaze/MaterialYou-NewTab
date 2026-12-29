@@ -19,6 +19,15 @@ const tr = {
     "disableSettingHint": "Önce {setting} seçeneğini kapatın.",
     "eitherSettingHint": "{first} veya {second}",
     "classicWidgetsTitle": "Classic araç takımları",
+    "weatherSetup": "Hava durumunu ayarla",
+    "meteoTitle": "Open-Meteo kullan",
+    "meteoHint": "API anahtarı olmadan yerel hava tahminini alın.",
+    "meteoConsent": "Hava tahmini için kayıtlı şehrinizin veya yaklaşık koordinatlarınızın Open-Meteo’ya gönderilmesine izin veriyor musunuz? Şehir belirtilmemişse Skylight, konumunuzu tahmin etmek için IPinfo’yu kullanır. GPS açıksa Skylight koordinatları göndermeden önce yuvarlar. Bu izin, hava durumu ayarlarından Open-Meteo’yu kapatana kadar yeni sekmelerde de geçerlidir.",
+    "meteoGPS": "Open-Meteo tahminleri için GPS kullanılsın mı? Skylight koordinatlarınızı göndermeden önce yuvarlar. GPS çalışmazsa konumunuzu IPinfo tahmin eder.",
+    "weatherRetry": "Tekrar dene",
+    "weatherCityError": "Şehir bulunamadı",
+    "weatherKeyError": "WeatherAPI anahtarını kontrol et",
+    "weatherLimit": "WeatherAPI sınırına ulaşıldı",
     "weatherUnavailable": "Hava durumu kullanılamıyor",
     "enableOnlineWeather": "Çevrimiçi hava durumunu etkinleştir",
     "firefoxAdaptiveText": "Firefox temasını kullan",
@@ -167,7 +176,7 @@ const tr = {
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPI anahtarınızı girin",
-    "WeatherApiSubtext": "Hava durumu işlevi çalışmıyorsa",
+    "WeatherApiSubtext": "WeatherAPI tahminleri için gerekli",
     "userAPI": "WeatherAPI anahtarınız",
     "LearnMoreButton": "Daha Fazla Bilgi Edinin",
 

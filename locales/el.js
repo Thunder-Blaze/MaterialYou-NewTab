@@ -19,6 +19,15 @@ const el = {
     "disableSettingHint": "Απενεργοποιήστε πρώτα το {setting}.",
     "eitherSettingHint": "{first} ή {second}",
     "classicWidgetsTitle": "Γραφικά στοιχεία Classic",
+    "weatherSetup": "Ρύθμιση καιρού",
+    "meteoTitle": "Χρήση Open-Meteo",
+    "meteoHint": "Δείτε την τοπική πρόγνωση καιρού χωρίς κλειδί API.",
+    "meteoConsent": "Επιτρέπετε στο Skylight να στέλνει στο Open-Meteo την αποθηκευμένη πόλη σας ή τις κατά προσέγγιση συντεταγμένες σας για την πρόγνωση καιρού; Αν δεν έχετε ορίσει πόλη, το Skylight εκτιμά την τοποθεσία σας μέσω του IPinfo. Αν το GPS είναι ενεργό, το Skylight στρογγυλοποιεί τις συντεταγμένες πριν τις στείλει. Η άδεια ισχύει και για τις νέες καρτέλες μέχρι να απενεργοποιήσετε το Open-Meteo στις ρυθμίσεις καιρού.",
+    "meteoGPS": "Να χρησιμοποιηθεί το GPS για τις προγνώσεις του Open-Meteo; Το Skylight στρογγυλοποιεί τις συντεταγμένες σας πριν τις στείλει. Αν το GPS δεν λειτουργεί, το IPinfo εκτιμά την τοποθεσία σας.",
+    "weatherRetry": "Δοκιμή ξανά",
+    "weatherCityError": "Η πόλη δεν βρέθηκε",
+    "weatherKeyError": "Ελέγξτε το κλειδί WeatherAPI",
+    "weatherLimit": "Όριο WeatherAPI σε ισχύ",
     "weatherUnavailable": "Ο καιρός δεν είναι διαθέσιμος",
     "enableOnlineWeather": "Ενεργοποίηση διαδικτυακού καιρού",
     "firefoxAdaptiveText": "Χρήση θέματος Firefox",
@@ -207,7 +216,7 @@ const el = {
 
     // WeatherAPI
     "WeatherApiText": "Εισαγάγετε το κλειδί σας WeatherAPI",
-    "WeatherApiSubtext": "Αν η λειτουργία καιρού δεν λειτουργεί",
+    "WeatherApiSubtext": "Απαιτείται για προγνώσεις WeatherAPI",
     "userAPI": "Το κλειδί σας weatherAPI",
     "LearnMoreButton": "Μάθετε περισσότερα",
 

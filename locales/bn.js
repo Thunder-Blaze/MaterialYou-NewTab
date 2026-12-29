@@ -19,6 +19,15 @@ const bn = {
     "disableSettingHint": "আগে {setting} বন্ধ করুন।",
     "eitherSettingHint": "{first} অথবা {second}",
     "classicWidgetsTitle": "Classic উইজেট",
+    "weatherSetup": "আবহাওয়া সেট করুন",
+    "meteoTitle": "Open-Meteo ব্যবহার করুন",
+    "meteoHint": "API কী ছাড়াই স্থানীয় আবহাওয়ার পূর্বাভাস পান।",
+    "meteoConsent": "আবহাওয়ার পূর্বাভাসের জন্য আপনার সংরক্ষিত শহরের নাম বা আনুমানিক স্থানাঙ্ক Open-Meteo-তে পাঠানোর অনুমতি দেবেন? শহর না দিলে Skylight আপনার অবস্থান অনুমান করতে IPinfo ব্যবহার করে। GPS চালু থাকলে Skylight স্থানাঙ্ক পাঠানোর আগে দশমিকের পর কম ঘর রেখে মান কাছাকাছি সংখ্যায় প্রকাশ করে। আবহাওয়ার সেটিংসে Open-Meteo বন্ধ না করা পর্যন্ত এই অনুমতি নতুন ট্যাবেও প্রযোজ্য হবে।",
+    "meteoGPS": "Open-Meteo-এর পূর্বাভাসের জন্য GPS ব্যবহার করবেন? Skylight আপনার স্থানাঙ্ক পাঠানোর আগে দশমিকের পর কম ঘর রেখে মান কাছাকাছি সংখ্যায় প্রকাশ করে। GPS কাজ না করলে IPinfo আপনার অবস্থান অনুমান করে।",
+    "weatherRetry": "আবার চেষ্টা করুন",
+    "weatherCityError": "শহর পাওয়া যায়নি",
+    "weatherKeyError": "WeatherAPI কী পরীক্ষা করুন",
+    "weatherLimit": "WeatherAPI সীমা শেষ",
     "weatherUnavailable": "আবহাওয়ার তথ্য পাওয়া যাচ্ছে না",
     "enableOnlineWeather": "অনলাইনে আবহাওয়া চালু করুন",
     "firefoxAdaptiveText": "Firefox থিমের সাথে মেলান",
@@ -308,7 +317,7 @@ const bn = {
 
     // WeatherAPI
     "WeatherApiText": "আপনার WeatherAPI কী লিখুন",
-    "WeatherApiSubtext": "যদি আবহাওয়ার ফাংশন কাজ না করে",
+    "WeatherApiSubtext": "WeatherAPI পূর্বাভাসের জন্য প্রয়োজন",
     "userAPI": "আপনার WeatherAPI কী",
     "LearnMoreButton": "আরও জানুন",
 

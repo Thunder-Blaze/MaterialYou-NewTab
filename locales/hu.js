@@ -19,6 +19,15 @@ const hu = {
     "disableSettingHint": "Előbb kapcsold ki ezt a beállítást: {setting}.",
     "eitherSettingHint": "{first} vagy {second}",
     "classicWidgetsTitle": "A Classic nézet widgetjei",
+    "weatherSetup": "Időjárás beállítása",
+    "meteoTitle": "Open-Meteo használata",
+    "meteoHint": "Helyi időjárás-előrejelzés API-kulcs nélkül.",
+    "meteoConsent": "Engedélyezed, hogy a Skylight elküldje a mentett városod nevét vagy a hozzávetőleges koordinátáidat az Open-Meteo szolgáltatásnak az előrejelzéshez? Ha nincs megadva város, a Skylight az IPinfo segítségével becsüli meg a helyzetedet. Ha a GPS be van kapcsolva, a Skylight küldés előtt kerekíti a koordinátákat. Az engedély az új lapokra is érvényes, amíg ki nem kapcsolod az Open-Meteo szolgáltatást az időjárási beállításokban.",
+    "meteoGPS": "Használod a GPS-t az Open-Meteo előrejelzéseihez? A Skylight küldés előtt kerekíti a koordinátáidat. Ha a GPS nem működik, az IPinfo becsüli meg a helyzetedet.",
+    "weatherRetry": "Újra",
+    "weatherCityError": "A város nem található",
+    "weatherKeyError": "Ellenőrizze a WeatherAPI-kulcsot",
+    "weatherLimit": "A WeatherAPI-keret elfogyott",
     "weatherUnavailable": "Az időjárás nem érhető el",
     "enableOnlineWeather": "Online időjárás bekapcsolása",
     "firefoxAdaptiveText": "A Firefox témájának használata",
@@ -233,7 +242,7 @@ const hu = {
 
     // WeatherAPI
     "WeatherApiText": "Adja meg a WeatherAPI kulcsát",
-    "WeatherApiSubtext": "Ha az időjárási funkciók nem működnek",
+    "WeatherApiSubtext": "A WeatherAPI előrejelzéseihez szükséges",
     "userAPI": "A WeatherAPI kulcsa",
     "LearnMoreButton": "További információk",
 

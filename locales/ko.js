@@ -19,6 +19,15 @@ const ko = {
     "disableSettingHint": "먼저 {setting} 설정을 끄세요.",
     "eitherSettingHint": "{first} 또는 {second}",
     "classicWidgetsTitle": "Classic 위젯",
+    "weatherSetup": "날씨 설정",
+    "meteoTitle": "Open-Meteo 사용",
+    "meteoHint": "API 키 없이 지역 일기예보를 받아 보세요.",
+    "meteoConsent": "일기예보를 위해 저장한 도시 이름이나 대략적인 위치 좌표를 Open-Meteo에 보내도록 허용할까요? 도시를 설정하지 않으면 Skylight는 IPinfo를 사용해 위치를 추정합니다. GPS가 켜져 있으면 Skylight는 좌표를 반올림한 후 전송합니다. 이 권한은 날씨 설정에서 Open-Meteo를 끌 때까지 새 탭에도 적용됩니다.",
+    "meteoGPS": "Open-Meteo 일기예보에 GPS를 사용할까요? Skylight는 좌표를 반올림한 후 전송합니다. GPS가 작동하지 않으면 IPinfo가 대신 위치를 추정합니다.",
+    "weatherRetry": "다시 시도",
+    "weatherCityError": "도시를 찾을 수 없음",
+    "weatherKeyError": "WeatherAPI 키를 확인하세요",
+    "weatherLimit": "WeatherAPI 한도 도달",
     "weatherUnavailable": "날씨 정보를 가져올 수 없습니다",
     "enableOnlineWeather": "온라인 날씨 사용",
     "firefoxAdaptiveText": "Firefox 테마에 맞추기",
@@ -235,7 +244,7 @@ const ko = {
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPI 키 입력",
-    "WeatherApiSubtext": "날씨 기능이 안 될 때",
+    "WeatherApiSubtext": "WeatherAPI 예보에 필요합니다",
     "userAPI": "WeatherAPI 키",
     "LearnMoreButton": "자세히 알아보기",
 

@@ -44,12 +44,16 @@ menuBar.setAttribute("aria-label", getTranslation("settingsSectionTitle"));
 menuBar.inert = true;
 
 let settingsPanel;
+let closingSlide;
 let overviewScroll = 0;
 
 // Set the destination immediately. CSS handles the transition, so a quick Back
 // or reopen cannot run a stale timeout or leave two pages in the tab order.
 function showSettingsPage(editing) {
-    if (editing) overviewScroll = optCont.scrollTop;
+    if (editing) {
+        overviewScroll = optCont.scrollTop;
+        optCont.classList.add("switching");
+    }
     overviewPage.hidden = overviewPage.inert = editing;
     shortcutEditPage.hidden = shortcutEditPage.inert = !editing;
     settingsPanel.finder.hidden = editing;
@@ -59,21 +63,34 @@ function showSettingsPage(editing) {
 function openMenuBar(focusSearch = true) {
     if (!menuBar.inert) return;
     settingsPanel ??= setupSettingsAccess();
+    closingSlide = null;
     menuBar.inert = false;
     menuBar.style.display = "block";
     menuButton.setAttribute("aria-expanded", "true");
+    optCont.classList.remove("switching");
     overviewScroll = 0;
     showSettingsPage(false);
     settingsPanel.open(focusSearch);
 }
 
-function closeMenuBar() {
+function closeMenuBar({ immediate = false } = {}) {
     if (menuBar.inert) return;
     settingsPanel.close();
     menuBar.inert = true;
-    menuBar.style.display = "none";
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.focus({ preventScroll: true });
+
+    // Keep the panel painted until its slide ends, including in browsers
+    // without discrete display transitions. Reopening cancels the exit.
+    const slide = !immediate && menuCont.getAnimations().find(a => a.transitionProperty === "transform");
+    closingSlide = slide;
+    const hide = () => {
+        if (closingSlide !== slide) return;
+        closingSlide = null;
+        menuBar.style.display = "none";
+    };
+    if (slide) slide.finished.then(hide, hide);
+    else hide();
 }
 
 menuButton.addEventListener("click", event => {

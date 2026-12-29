@@ -19,6 +19,15 @@ const az = {
     "disableSettingHint": "Əvvəlcə {setting} seçimini söndürün.",
     "eitherSettingHint": "{first} və ya {second}",
     "classicWidgetsTitle": "Classic vidcetləri",
+    "weatherSetup": "Havanı qur",
+    "meteoTitle": "Open-Meteo xidmətindən istifadə et",
+    "meteoHint": "API açarı olmadan yerli hava proqnozunu alın.",
+    "meteoConsent": "Hava proqnozu üçün yadda saxladığınız şəhərin və ya təxmini koordinatlarınızın Open-Meteo xidmətinə göndərilməsinə icazə verirsiniz? Şəhər göstərilməyibsə, Skylight yerinizi təxmin etmək üçün IPinfo xidmətindən istifadə edir. GPS aktivdirsə, Skylight koordinatları göndərməzdən əvvəl yuvarlaqlaşdırır. Bu icazə hava ayarlarında Open-Meteo xidmətini söndürənədək yeni vərəqlərə də şamil olunur.",
+    "meteoGPS": "Open-Meteo proqnozları üçün GPS istifadə edilsin? Skylight koordinatlarınızı göndərməzdən əvvəl yuvarlaqlaşdırır. GPS işləməsə, yerinizi IPinfo təxmin edir.",
+    "weatherRetry": "Yenidən cəhd et",
+    "weatherCityError": "Şəhər tapılmadı",
+    "weatherKeyError": "WeatherAPI açarını yoxlayın",
+    "weatherLimit": "WeatherAPI limiti doldu",
     "weatherUnavailable": "Hava məlumatı əlçatan deyil",
     "enableOnlineWeather": "Onlayn hava məlumatını aktiv et",
     "firefoxAdaptiveText": "Firefox mövzusunu istifadə et",
@@ -131,7 +140,7 @@ const az = {
 
     // WeatherAPI
     "WeatherApiText": "Öz WeatherAPI açarınızı daxil edin",
-    "WeatherApiSubtext": "Hava funksiyası işləmirsə",
+    "WeatherApiSubtext": "WeatherAPI proqnozları üçün tələb olunur",
     "userAPI": "Sizin WeatherAPI açarınız",
     "LearnMoreButton": "Ətraflı məlumat",
 

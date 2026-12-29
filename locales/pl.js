@@ -19,6 +19,15 @@ const pl = {
     "disableSettingHint": "Najpierw wyłącz {setting}.",
     "eitherSettingHint": "{first} lub {second}",
     "classicWidgetsTitle": "Widżety w układzie Classic",
+    "weatherSetup": "Skonfiguruj pogodę",
+    "meteoTitle": "Używaj Open-Meteo",
+    "meteoHint": "Sprawdź lokalną prognozę pogody bez klucza API.",
+    "meteoConsent": "Czy zezwalasz aplikacji Skylight na wysyłanie nazwy zapisanego miasta lub przybliżonych współrzędnych do Open-Meteo w celu uzyskania prognozy pogody? Jeśli nie podasz miasta, Skylight oszacuje Twoją lokalizację za pomocą IPinfo. Gdy GPS jest włączony, Skylight zaokrągla współrzędne przed wysłaniem. Zgoda obejmuje też nowe karty, dopóki nie wyłączysz Open-Meteo w ustawieniach pogody.",
+    "meteoGPS": "Używać GPS do prognoz Open-Meteo? Skylight zaokrągla Twoje współrzędne przed wysłaniem. Jeśli GPS nie zadziała, Twoją lokalizację oszacuje IPinfo.",
+    "weatherRetry": "Spróbuj ponownie",
+    "weatherCityError": "Nie znaleziono miasta",
+    "weatherKeyError": "Sprawdź klucz WeatherAPI",
+    "weatherLimit": "Osiągnięto limit WeatherAPI",
     "weatherUnavailable": "Pogoda niedostępna",
     "enableOnlineWeather": "Włącz pogodę online",
     "firefoxAdaptiveText": "Dopasuj do motywu Firefoksa",
@@ -206,7 +215,7 @@ const pl = {
 
     // WeatherAPI
     "WeatherApiText": "Wprowadź swój klucz WeatherAPI",
-    "WeatherApiSubtext": "Jeśli funkcja pogody nie działa",
+    "WeatherApiSubtext": "Wymagany do prognoz WeatherAPI",
     "userAPI": "Twój klucz WeatherAPI",
     "LearnMoreButton": "Dowiedz się więcej",
 

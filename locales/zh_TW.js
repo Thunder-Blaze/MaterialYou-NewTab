@@ -19,6 +19,15 @@ const zh_TW = {
     "disableSettingHint": "請先關閉「{setting}」。",
     "eitherSettingHint": "{first}或{second}",
     "classicWidgetsTitle": "Classic 小工具",
+    "weatherSetup": "設定天氣",
+    "meteoTitle": "使用 Open-Meteo",
+    "meteoHint": "無需 API 金鑰即可取得當地天氣預報。",
+    "meteoConsent": "是否允許 Skylight 將你儲存的城市名稱或大略座標傳送給 Open-Meteo，以取得天氣預報？如果未設定城市，Skylight 會使用 IPinfo 估算你的位置。如果已啟用 GPS，Skylight 會先將座標四捨五入再傳送。這項授權也適用於新分頁，直到你在天氣設定中關閉 Open-Meteo。",
+    "meteoGPS": "要使用 GPS 取得 Open-Meteo 天氣預報嗎？Skylight 會先將你的座標四捨五入再傳送。如果 GPS 無法定位，系統會改用 IPinfo 估算你的位置。",
+    "weatherRetry": "重試",
+    "weatherCityError": "找不到城市",
+    "weatherKeyError": "請檢查 WeatherAPI 金鑰",
+    "weatherLimit": "已達 WeatherAPI 額度上限",
     "weatherUnavailable": "無法取得天氣資訊",
     "enableOnlineWeather": "啟用線上天氣",
     "firefoxAdaptiveText": "跟隨 Firefox 佈景主題",
@@ -233,7 +242,7 @@ const zh_TW = {
 
     // WeatherAPI
     "WeatherApiText": "輸入您的 WeatherAPI 密鑰",
-    "WeatherApiSubtext": "如果天氣功能無法正常運作",
+    "WeatherApiSubtext": "取得 WeatherAPI 預報時必填",
     "userAPI": "您的 WeatherAPI 密鑰",
     "LearnMoreButton": "了解更多",
 

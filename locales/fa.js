@@ -19,6 +19,15 @@ const fa = {
     "disableSettingHint": "ابتدا {setting} را خاموش کنید.",
     "eitherSettingHint": "{first} یا {second}",
     "classicWidgetsTitle": "ابزارک‌های Classic",
+    "weatherSetup": "تنظیم آب‌وهوا",
+    "meteoTitle": "استفاده از Open-Meteo",
+    "meteoHint": "پیش‌بینی آب‌وهوای محلی را بدون کلید API دریافت کنید.",
+    "meteoConsent": "اجازه می‌دهید نام شهر ذخیره‌شده یا مختصات تقریبی شما برای پیش‌بینی آب‌وهوا به Open-Meteo فرستاده شود؟ اگر شهری مشخص نکرده باشید، Skylight با استفاده از IPinfo موقعیت شما را تخمین می‌زند. اگر GPS روشن باشد، Skylight مختصات را پیش از ارسال گرد می‌کند. این اجازه برای برگه‌های جدید هم معتبر است تا زمانی که Open-Meteo را در تنظیمات آب‌وهوا غیرفعال کنید.",
+    "meteoGPS": "برای پیش‌بینی‌های Open-Meteo از GPS استفاده شود؟ Skylight مختصات شما را پیش از ارسال گرد می‌کند. اگر GPS کار نکند، IPinfo موقعیت شما را تخمین می‌زند.",
+    "weatherRetry": "تلاش دوباره",
+    "weatherCityError": "شهر پیدا نشد",
+    "weatherKeyError": "کلید WeatherAPI را بررسی کنید",
+    "weatherLimit": "سهمیهٔ WeatherAPI تمام شد",
     "weatherUnavailable": "اطلاعات آب‌وهوا در دسترس نیست",
     "enableOnlineWeather": "فعال کردن آب‌وهوای آنلاین",
     "firefoxAdaptiveText": "هماهنگی با پوستهٔ Firefox",
@@ -235,7 +244,7 @@ const fa = {
 
     // WeatherAPI
     "WeatherApiText": "کلید WeatherAPI خود را وارد کنید",
-    "WeatherApiSubtext": "اگر عملکرد آب و هوا کار نمی‌کند",
+    "WeatherApiSubtext": "برای پیش‌بینی WeatherAPI لازم است",
     "userAPI": "کلید weatherAPI شما",
     "LearnMoreButton": "بیشتر بدانید",
 

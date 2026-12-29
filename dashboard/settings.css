@@ -1,23 +1,37 @@
-/* Classic drawer only. Hidden pages leave the tab order as soon as they
-   start sliding out. Browsers without discrete transitions swap them directly. */
-#menuBar {
-    transition: opacity .4s, display .4s;
-    transition-behavior: allow-discrete;
+/* Only the panel moves. Fade the scrim separately so the drawer stays
+   opaque and the backdrop blur never has to animate its radius. */
+#menuBar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--drawer-scrim);
+    backdrop-filter: blur(12px) saturate(135%);
+    opacity: 0;
+    transition: opacity 190ms ease-out;
 }
 
-#menuBar:not([inert]), #menuBar:not([inert]) #optCont {
-    opacity: 1;
+#menuCont {
+    --closed-x: calc(100% + var(--round));
+    transform: translateX(var(--closed-x));
+    transition: transform 220ms cubic-bezier(.4, 0, .42, 1);
 }
 
-#menuBar:not([inert]) :is(#menuCont, #optCont) {
+#menuBar:not([inert])::before { opacity: 1; }
+#menuBar:not([inert]) #menuCont {
     transform: translateX(0);
+    transition: transform 300ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@starting-style {
+    #menuBar:not([inert])::before { opacity: 0; }
+    #menuBar:not([inert]) #menuCont { transform: translateX(var(--closed-x)); }
 }
 
 #menuBar .page {
     /* Keep the incoming page's height available to keyboard navigation even
        while its contents are translated outside the scrollport. */
     position: relative;
-    transition: transform .4s, opacity .3s, display .4s;
+    transition: transform 220ms ease-out, opacity 180ms, display 220ms;
     transition-behavior: allow-discrete;
 }
 
@@ -32,9 +46,7 @@
 }
 
 @starting-style {
-    #menuBar:not([inert]), #menuBar:not([inert]) #optCont { opacity: 0; }
-    #menuBar:not([inert]) :is(#menuCont, #optCont) { transform: translateX(100%); }
-    #menuBar .page:not([hidden]) {
+    #menuBar .switching .page:not([hidden]) {
         transform: translateX(var(--exit));
         opacity: 0;
     }
@@ -72,6 +84,7 @@
 #menuBar #backButton:dir(rtl) svg { transform: scaleX(-1); }
 #menuBar #opacitySlider:focus-visible { outline-offset: -4px; }
 body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden; }
+#menuBar #weatherKeyField[hidden] { display: none; }
 #menuBar #optCont { overscroll-behavior: contain; scroll-padding-block: 10px; }
 #menuBar #shortcutList :focus { scroll-margin-block-start: 52px; }
 #menuBar #settingsMoveShortcut {
@@ -305,7 +318,7 @@ body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #menuBar, #menuBar *, #menuBar *::before, #menuBar *::after {
+    #menuBar, #menuBar::before, #menuBar *, #menuBar *::before, #menuBar *::after {
         transition: none !important;
         animation: none !important;
         scroll-behavior: auto !important;

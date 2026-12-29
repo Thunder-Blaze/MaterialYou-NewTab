@@ -231,7 +231,7 @@ const ko = {
     // GPS
     "useGPS": "GPS 사용",
     "useGPSInfo": "실시간 위치로 날씨 업데이트",
-    "GPSDisclaimer": "지역 날씨를 확인하기 위해 GPS 좌표를 WeatherAPI로 보낼까요? GPS를 사용할 수 없으면 MYNT는 IP 주소로 대략적인 위치를 추정합니다. 자동으로 감지된 좌표는 저장되지 않습니다.",
+    "GPSDisclaimer": "지역 날씨를 확인하기 위해 GPS 좌표를 WeatherAPI로 보낼까요? GPS를 사용할 수 없으면 Skylight는 IP 주소로 대략적인 위치를 추정합니다. 자동으로 감지된 좌표는 저장되지 않습니다.",
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPI 키 입력",
@@ -287,6 +287,6 @@ const ko = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "홈페이지 변경",
-    "updateFirefoxHomepageInfo": "새 탭과 함께 홈페이지도 바꾸려면 <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">이 링크</a>를 확인하세요.",
+    "updateFirefoxHomepageInfo": "새 탭과 함께 홈페이지도 바꾸려면 <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">이 링크</a>를 확인하세요.",
     "dontShowTips": "다시 보지 않기"
 };

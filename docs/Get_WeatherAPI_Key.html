@@ -4,26 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeatherAPI's API Key</title>
+    <title>WeatherAPI key setup · Skylight</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon/skylight.svg">
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: system-ui, sans-serif;
             line-height: 1.6;
             margin: 0;
-            padding: 0;
-            background-color: #f9f9f9;
-            color: #333;
+            padding: 0 clamp(12px, 3vw, 28px);
+            background-color: #e7f1ff;
+            color: #1b304a;
         }
 
-        h1,
-        h2,
-        h3 {
-            color: #0056b3;
+        header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 840px;
+            margin: 24px auto 0;
+            font-size: 1.375rem;
+            font-weight: bold;
+        }
+
+        h1, h2, h3, a {
+            color: #243778;
         }
 
         h1 {
-            text-align: center;
-            margin: 20px 0;
+            max-width: 840px;
+            margin: 16px auto;
+            font-size: clamp(1.6rem, 5vw, 2rem);
+            line-height: 1.2;
+        }
+
+        h2 {
+            margin-top: 0;
         }
 
         h3:not(:first-of-type) {
@@ -35,11 +50,11 @@
             margin: 20px auto;
             background: #fff;
             padding: 20px;
-            border-radius: 8px;
+            border-radius: 20px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-        img {
+        section img {
             display: block;
             margin: 10px auto;
             max-width: 100%;
@@ -58,51 +73,36 @@
         footer {
             text-align: center;
             padding: 10px;
-            background: #0056b3;
-            color: #fff;
-            margin-top: 10px;
-        }
-
-        footer a {
-            color: #ffd700;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
         }
 
         @media (prefers-color-scheme: dark) {
             body {
-                background-color: #121212;
-                color: #e0e0e0;
+                background-color: #101827;
+                color: #e5edf9;
             }
 
             section {
-                background: #1e1e1e;
+                background: #1c2a3d;
             }
 
-            h1,
-            h2,
-            h3 {
-                color: #90caf9;
-            }
-
-            footer {
-                background: #1e1e1e;
-                color: #90caf9;
+            h1, h2, h3, a {
+                color: #b1bdff;
             }
         }
     </style>
 </head>
 
 <body>
-    <h1>How to Obtain a WeatherAPI's API Key</h1>
+    <header>
+        <img src="../favicon/skylight.svg" alt="" width="38" height="38">
+        Skylight
+    </header>
+    <h1>Set up your WeatherAPI key</h1>
 
     <section>
         <h2>Step 1: Visit the WeatherAPI Website</h2>
-        <p>Navigate to the WeatherAPI official website: <a href="https://www.weatherapi.com/"
-                target="_blank">https://www.weatherapi.com/</a>.</p>
+        <p>Open <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI</a>.
+            If you already have an account, skip to step 4.</p>
         <img src="https://i.ibb.co/84gMfmJ/Screenshot-2024-12-07-121438.png" alt="WeatherAPI Homepage" border="0">
     </section>
 
@@ -121,8 +121,6 @@
             <li>Click <strong>Sign Up</strong> to create your account.</li>
         </ol>
         <img src="https://i.ibb.co/xX9psXB/Screenshot-2024-12-07-121609.png" alt="Sign Up Form" border="0">
-        <p><em>Note: If you already have an account, click <strong>Login</strong> and proceed with your
-                credentials.</em></p>
     </section>
 
     <section>
@@ -155,10 +153,10 @@
     </section>
 
     <section>
-        <h2>Step 6: Paste Your API Key</h2>
+        <h2>Step 6: Add Your Key to Skylight</h2>
         <ol>
-            <li>Paste <b>your API key</b> into the WeatherAPI key field in the extension menu.</li>
-            <li>Press enter or click on the Save button to integrate it.</li>
+            <li>Open Skylight’s weather settings and paste your key into the <strong>WeatherAPI key</strong> field.</li>
+            <li>Press <strong>Enter</strong> or select <strong>Save</strong>.</li>
         </ol>
         <img src="https://i.ibb.co/CM3yrCG/image.png" alt="Paste API Key" border="0">
     </section>
@@ -167,36 +165,13 @@
         <h2>FAQs</h2>
 
         <h3>Why is the location inaccurate?</h3>
-        <p>The extension determines your location using your <b>IP address</b>, which can often be imprecise. If the
-            detected location differs from your actual location, you can:</p>
-        <ul>
-            <li>Manually enter your <b>city name</b> or <b>geographic coordinates</b>.</li>
-            <li>Use the <b>GPS</b> option to fetch your location for greater accuracy.</li>
-        </ul>
+        <p>Skylight can estimate your location from your IP address. If the forecast is for the wrong place,
+            enter your city or coordinates in weather settings, or turn on <strong>Use GPS</strong>.</p>
 
-        <h3>Why do I need an API key?</h3>
-        <p>An API key serves as a unique identifier for managing access and monitoring usage.</p>
-        <ul>
-            <li>Our extension currently uses <b>shared</b> API keys that allow up to 15,000,000 calls per month. With
-                over 300,000 active users, these shared keys can reach their limit quickly. Once the limit is reached,
-                weather data will no longer be accessible until the limit resets the following month.</li>
-            <li>Using your <b>own API key</b> ensures that weather data remains accessible.</li>
-        </ul>
-
-        <h3>What are the benefits of using my own API key?</h3>
-        <p>Using your own unique API key provides several key advantages:</p>
-        <ul>
-            <li><strong>No Disruption:</strong> Using your own API key helps you avoid unexpected limits and ensures
-                there are no disruptions in service, keeping your access to weather data uninterrupted.</li>
-            <li><strong>Location Suggestions::</strong> Enable location search suggestions in the location input field,
-                allowing you to quickly find and select accurate location options as you type.</li>
-            <li><strong>Analytics:</strong> Access detailed insights into your API usage with comprehensive reports
-                available through your account dashboard.</li>
-            <li><strong>Privacy:</strong> Your API activity is securely tied only to your account, ensuring that your
-                data remains private and protected from unauthorized access.</li>
-            <li><strong>Compliance:</strong> Ensure adherence to WeatherAPI's terms of service and usage policies, and
-                avoiding violations.</li>
-        </ul>
+        <h3>Why use my own API key?</h3>
+        <p>WeatherAPI counts requests against the limit for each key. A shared key can reach its limit
+            when many people use it. With your own key, you can track your usage in the WeatherAPI dashboard.
+            Your account’s request limit still applies.</p>
     </section>
 
     <footer>

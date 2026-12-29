@@ -231,7 +231,7 @@ const hy = {
     // GPS
     "useGPS": "Օգտագործել GPS",
     "useGPSInfo": "Միացնել GPS-ը՝ տեղադրության ընթացիկ թարմացումների համար",
-    "GPSDisclaimer": "Ուղարկե՞լ GPS կոորդինատները WeatherAPI-ին՝ տեղական եղանակը ստանալու համար։ Եթե GPS-ը հասանելի չէ, MYNT-ը մոտավոր տեղը որոշում է IP հասցեով։ Ինքնաբերաբար հայտնաբերված կոորդինատները չեն պահվում։",
+    "GPSDisclaimer": "Ուղարկե՞լ GPS կոորդինատները WeatherAPI-ին՝ տեղական եղանակը ստանալու համար։ Եթե GPS-ը հասանելի չէ, Skylight-ը մոտավոր տեղը որոշում է IP հասցեով։ Ինքնաբերաբար հայտնաբերված կոորդինատները չեն պահվում։",
 
     // WeatherAPI
     "WeatherApiText": "Մուտքագրեք ձեր WeatherAPI բանալին",
@@ -287,6 +287,6 @@ const hy = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Թարմացնել գլխավոր էջը",
-    "updateFirefoxHomepageInfo": "Գլխավոր էջը նույնպես նոր ներդիրի նման դարձնելու համար այցելեք <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">այս հղումով</a> և հետևեք հրահանգներին։",
+    "updateFirefoxHomepageInfo": "Գլխավոր էջը նույնպես նոր ներդիրի նման դարձնելու համար այցելեք <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">այս հղումով</a> և հետևեք հրահանգներին։",
     "dontShowTips": "Այլևս ցույց չտալ"
 };

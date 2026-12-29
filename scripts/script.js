@@ -1,5 +1,5 @@
 /*
- * Material You New Tab
+ * Skylight
  * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const updateFirefoxHomepageInfo = document.getElementById("updateFirefoxHomepageInfo");
     if (isFirefox) {
         firefoxHomepage.style.display = "block";
-        renderTip(updateFirefoxHomepageInfo,"updateFirefoxHomepageInfo","https://github.com/prem-k-r/MaterialYouNewTab#-firefox");
+        renderTip(updateFirefoxHomepageInfo,"updateFirefoxHomepageInfo","https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox");
     }
 
     // Hide tips

@@ -300,7 +300,7 @@ function download(pack) {
     const blob = new Blob([JSON.stringify(pack)], {type: "application/json"});
     const link = el("a");
     link.href = URL.createObjectURL(blob);
-    link.download = pack.name.replace(/[^\p{L}\p{N}_-]+/gu, "-") + ".mynt.json";
+    link.download = pack.name.replace(/[^\p{L}\p{N}_-]+/gu, "-") + ".skylight.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
@@ -579,7 +579,7 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
             if (started !== revision) return notify("The pack changed during import. Try importing again.");
             replace(next);
             notify("Pack imported. Undo to return to your previous pack.");
-        } catch { if (!life.signal.aborted) notify("Invalid MYNT pack. Your work is unchanged."); }
+        } catch { if (!life.signal.aborted) notify("Invalid Skylight pack. Your work is unchanged."); }
     };
     const name = labeled(el("input", "st-name"), "Pack name");
     name.type = "text";

@@ -202,7 +202,7 @@ const th = {
     // GPS
     "useGPS": "เปิดใช้งาน GPS",
     "useGPSInfo": "เปิดใช้งาน GPS สำหรับอัปเดตตำแหน่งแบบเรียลไทม์",
-    "GPSDisclaimer": "ส่งพิกัด GPS ให้ WeatherAPI เพื่อรับสภาพอากาศในพื้นที่หรือไม่ หากใช้ GPS ไม่ได้ MYNT จะประมาณตำแหน่งจากที่อยู่ IP ระบบจะไม่บันทึกพิกัดที่ตรวจพบโดยอัตโนมัติ",
+    "GPSDisclaimer": "ส่งพิกัด GPS ให้ WeatherAPI เพื่อรับสภาพอากาศในพื้นที่หรือไม่ หากใช้ GPS ไม่ได้ Skylight จะประมาณตำแหน่งจากที่อยู่ IP ระบบจะไม่บันทึกพิกัดที่ตรวจพบโดยอัตโนมัติ",
 
     // WeatherAPI
     "WeatherApiText": "ป้อน WeatherAPI key ของคุณ",
@@ -251,6 +251,6 @@ const th = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "อัปเดตหน้าแรก",
-    "updateFirefoxHomepageInfo": "หากต้องการเปลี่ยนหน้าแรกให้เหมือนแท็บใหม่ ดูที่ <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">this link</a> และทำตามคำแนะนำ",
+    "updateFirefoxHomepageInfo": "หากต้องการเปลี่ยนหน้าแรกให้เหมือนแท็บใหม่ ดูที่ <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">this link</a> และทำตามคำแนะนำ",
     "dontShowTips": "ไม่ต้องแสดงอีก"
 };

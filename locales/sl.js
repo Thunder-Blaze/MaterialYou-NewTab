@@ -23,7 +23,7 @@ const sl = {
     "enableOnlineWeather": "Omogoči spletno vreme",
     "firefoxAdaptiveText": "Uporabi temo Firefoxa",
     "fallbackProxyText": "Ob napaki znova pridobi predloge prek drugega posredniškega strežnika",
-    "GPSDisclaimer": "Pošljem koordinate GPS storitvi WeatherAPI za lokalno vreme? Če GPS ni na voljo, MYNT oceni lokacijo na podlagi naslova IP. Samodejno zaznane koordinate se ne shranijo.",
+    "GPSDisclaimer": "Pošljem koordinate GPS storitvi WeatherAPI za lokalno vreme? Če GPS ni na voljo, Skylight oceni lokacijo na podlagi naslova IP. Samodejno zaznane koordinate se ne shranijo.",
 
     // Body - Weather
     "conditionText": "Živijo! Kako ste danes?",

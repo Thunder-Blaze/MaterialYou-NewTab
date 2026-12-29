@@ -1,5 +1,5 @@
 /*
- * Material You New Tab
+ * Skylight
  * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -162,7 +162,7 @@ const rtlLanguages = ["ur", "fa", "ar_SA"];
  * @returns {void}
  */
 function applyLanguage(lang) {
-    document.title = translations[lang]?.newTabTitle || translations["en"].newTabTitle;
+    document.title = "Skylight · " + (translations[lang]?.newTabTitle || translations["en"].newTabTitle);
 
     // Mapping of text elements and their translation keys
     const translationMap = [

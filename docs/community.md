@@ -1,6 +1,6 @@
 # Discover packs
 
-Open **Settings → Widgets and dashboards → Discover packs**. The ten starter layouts ship with MYNT. Browsing, filtering and previewing them works offline. Their illustrations show the desktop card arrangement, search bar and shortcuts without running widgets or reading your widget data. Installed layouts use your theme and adapt to the available screen width.
+Open **Settings → Widgets and dashboards → Discover packs**. The ten starter layouts ship with Skylight. Browsing, filtering and previewing them works offline. Their illustrations show the desktop card arrangement, search bar and shortcuts without running widgets or reading your widget data. Installed layouts use your theme and adapt to the available screen width.
 
 | Category | Pack | What you get |
 | --- | --- | --- |
@@ -19,9 +19,9 @@ Choose **Preview** to review the widgets, their sizes and their access needs. **
 
 ## Share a file
 
-For a tour of all six new cards, download [Everyday tools](packs/everyday-tools.mynt.json). This separate sample file opens in **Import pack** and contains only a layout. See the [offline tools guide](dashboard.md#six-new-offline-tools) for controls and keyboard shortcuts.
+For a tour of all six new cards, download [Everyday tools](packs/everyday-tools.skylight.json). This separate sample file opens in **Import pack** and contains only a layout. See the [offline tools guide](dashboard.md#six-new-offline-tools) for controls and keyboard shortcuts.
 
-Choose **Download** on a pack or **Download pack** in its preview. Send the resulting **.mynt.json** file to someone you trust. They can open **Widgets and dashboards → Import pack** to review it locally. Try the [Kitchen garden example](packs/garden.mynt.json) to see how a reading collection travels with a layout.
+Choose **Download** on a pack or **Download pack** in its preview. Send the resulting **.skylight.json** file to someone you trust. They can open **Widgets and dashboards → Import pack** to review it locally. Skylight also imports older **.mynt.json** packs. Try the [Kitchen garden example](packs/garden.skylight.json) to see how a reading collection travels with a layout.
 
 Check the contents before sharing. Layouts include the name, card types, styling, visibility settings and any custom reading entries or Studio designs. Text and links you put in a design travel with it. Saved tasks, notes, photos, widget settings and account data stay separate. See the [pack format](widget-development.md) for details.
 
@@ -31,11 +31,11 @@ Check the contents before sharing. Layouts include the name, card types, styling
 2. Read **Destination**. It shows the normalized host and path the browser will contact. Pasting and editing a link make no request. Use only a host you trust, since the browser resolves its hostname and the host can see your IP address.
 3. Choose **Fetch preview**. **Cancel**, **Back** or closing the dialog stops the request. Review the layout and any link destinations before installing. Opening a preview never installs a pack.
 
-MYNT requests the file directly, without cookies, HTTP credentials or a referrer. It declines redirects, asks the browser to bypass the cache and requests no new host permissions. The request times out after 12 seconds. The file must be UTF-8 JSON up to 65,536 bytes. MYNT checks the streamed bytes even when the server omits the file size, then applies the same version 1 layout validation as local import. Pack data cannot supply executable code or widget modules.
+Skylight requests the file directly, without cookies, HTTP credentials or a referrer. It declines redirects, asks the browser to bypass the cache and requests no new host permissions. The request times out after 12 seconds. The file must be UTF-8 JSON up to 65,536 bytes. Skylight checks the streamed bytes even when the server omits the file size, then applies the same version 1 layout validation as local import. Pack data cannot supply executable code or widget modules.
 
 ## Host a pack
 
-Publish the JSON file at a public HTTPS address that returns it directly. For example, a file at **https://example.org/packs/reading.mynt.json** would need to return the JSON itself. A repository's HTML file viewer or a login page will fail validation.
+Publish the JSON file at a public HTTPS address that returns it directly. For example, a file at **https://example.org/packs/reading.skylight.json** would need to return the JSON itself. A repository's HTML file viewer or a login page will fail validation.
 
 The host must allow cross-origin reads (CORS). For a deliberately public file, the following response headers work.
 

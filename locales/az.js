@@ -23,7 +23,7 @@ const az = {
     "enableOnlineWeather": "Onlayn hava məlumatını aktiv et",
     "firefoxAdaptiveText": "Firefox mövzusunu istifadə et",
     "fallbackProxyText": "Təkliflər alınmasa, ikinci proksi ilə yenidən cəhd et",
-    "GPSDisclaimer": "Yerli hava məlumatı üçün GPS koordinatlarınızı WeatherAPI xidmətinə göndərmək istəyirsiniz? GPS əlçatan olmadıqda MYNT IP ünvanınıza görə təxmini yerinizi müəyyən edir. Avtomatik aşkarlanan koordinatlar saxlanmır.",
+    "GPSDisclaimer": "Yerli hava məlumatı üçün GPS koordinatlarınızı WeatherAPI xidmətinə göndərmək istəyirsiniz? GPS əlçatan olmadıqda Skylight IP ünvanınıza görə təxmini yerinizi müəyyən edir. Avtomatik aşkarlanan koordinatlar saxlanmır.",
 
     // Body - Weather
     "conditionText": "Salam! Bu gün necəsən?",

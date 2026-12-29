@@ -1,4 +1,4 @@
-// Material You New Tab · GPL-3.0
+// Skylight · GPL-3.0
 const zones = ["UTC", ...(Intl.supportedValuesOf?.("timeZone") ?? [
     "America/Los_Angeles", "America/New_York", "Europe/London", "Europe/Paris",
     "Africa/Johannesburg", "Asia/Kolkata", "Asia/Tokyo", "Australia/Sydney"

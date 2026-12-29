@@ -23,7 +23,7 @@ const sv = {
     "enableOnlineWeather": "Aktivera väder online",
     "firefoxAdaptiveText": "Använd Firefox-temat",
     "fallbackProxyText": "Försök hämta förslag via en andra proxy vid fel",
-    "GPSDisclaimer": "Skicka dina GPS-koordinater till WeatherAPI för lokalt väder? Om GPS saknas uppskattar MYNT din plats med hjälp av IP-adressen. Automatiskt identifierade koordinater sparas inte.",
+    "GPSDisclaimer": "Skicka dina GPS-koordinater till WeatherAPI för lokalt väder? Om GPS saknas uppskattar Skylight din plats med hjälp av IP-adressen. Automatiskt identifierade koordinater sparas inte.",
 
     // Body - Weather
     "conditionText": "Hej! Hur mår du idag?",

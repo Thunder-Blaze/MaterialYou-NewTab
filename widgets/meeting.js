@@ -1,4 +1,4 @@
-// Material You New Tab · GPL-3.0
+// Skylight · GPL-3.0
 const minute = 60000;
 const day = 1440 * minute;
 const fallbackZones = [

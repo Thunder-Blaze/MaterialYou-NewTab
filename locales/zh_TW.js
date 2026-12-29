@@ -229,7 +229,7 @@ const zh_TW = {
     // GPS
     "useGPS": "使用 GPS",
     "useGPSInfo": "啟用 GPS 以獲取即時位置更新",
-    "GPSDisclaimer": "要將 GPS 座標傳送至 WeatherAPI 以取得當地天氣嗎？如果無法使用 GPS，MYNT 將根據 IP 位址估算你的位置。系統不會儲存自動偵測的座標。",
+    "GPSDisclaimer": "要將 GPS 座標傳送至 WeatherAPI 以取得當地天氣嗎？如果無法使用 GPS，Skylight 將根據 IP 位址估算你的位置。系統不會儲存自動偵測的座標。",
 
     // WeatherAPI
     "WeatherApiText": "輸入您的 WeatherAPI 密鑰",
@@ -285,6 +285,6 @@ const zh_TW = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "更新首頁",
-    "updateFirefoxHomepageInfo": "若要將首頁更改為與新分頁相同，請造訪 <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">此連結</a> 並按照指示操作。",
+    "updateFirefoxHomepageInfo": "若要將首頁更改為與新分頁相同，請造訪 <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">此連結</a> 並按照指示操作。",
     "dontShowTips": "不要再顯示此提示"
 };

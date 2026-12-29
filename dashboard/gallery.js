@@ -66,7 +66,7 @@ export function browse(addTile, back, library, create) {
         const picture = art(def.type);
         picture.append(star);
         entry.append(picture,row(icon,el("h3","",def.name)), el("p","",def.description),
-            el("small","",def.access + " · MYNT · " + item.width + " × " + item.height),
+            el("small","",def.access + " · Skylight · " + item.width + " × " + item.height),
             row(action("plus","Add",() => addTile(item),"board-primary","Add " + def.name),
                 action("download","",() => download(pack),"board-round","Download " + def.name + " pack")));
         entries.push({entry,group:def.group,type:def.type,terms:[def.name,def.description,def.type,def.group]});

@@ -300,7 +300,7 @@ const ar_SA = {
     // GPS
     "useGPS": "استخدام GPS",
     "useGPSInfo": "تمكين GPS لتحديث الموقع المباشر",
-    "GPSDisclaimer": "هل تريد إرسال إحداثيات GPS إلى WeatherAPI للحصول على الطقس المحلي؟ عند تعذر استخدام GPS، يقدّر MYNT موقعك من عنوان IP. لا تُحفظ الإحداثيات المكتشفة تلقائيًا.",
+    "GPSDisclaimer": "هل تريد إرسال إحداثيات GPS إلى WeatherAPI للحصول على الطقس المحلي؟ عند تعذر استخدام GPS، يقدّر Skylight موقعك من عنوان IP. لا تُحفظ الإحداثيات المكتشفة تلقائيًا.",
 
     // WeatherAPI
     "WeatherApiText": "أدخل مفتاح WeatherAPI الخاص بك",
@@ -356,6 +356,6 @@ const ar_SA = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "تحديث الصفحة الرئيسية",
-    "updateFirefoxHomepageInfo": 'لتغيير صفحتك الرئيسية لتكون مثل علامة تبويب جديدة، قم بزيارة <a href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox" target="_blank">هذا الرابط</a> واتبع التعليمات.',
+    "updateFirefoxHomepageInfo": 'لتغيير صفحتك الرئيسية لتكون مثل علامة تبويب جديدة، قم بزيارة <a href="https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox" target="_blank">هذا الرابط</a> واتبع التعليمات.',
     "dontShowTips": "لا تظهر النصائح مرة أخرى"
 };

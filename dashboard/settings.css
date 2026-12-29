@@ -136,6 +136,10 @@ body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden
 /* The title and finder share the existing 140px header, outside the scroll area. */
 #menuBar .topDiv { z-index: 1; }
 #menuBar .topDiv h1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.035em;
     inset-block: 12px auto;
     font-size: 1.35rem;
     transform: none;

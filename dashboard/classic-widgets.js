@@ -1,4 +1,4 @@
-// Material You New Tab · GPL-3.0
+// Skylight · GPL-3.0
 // Only summaries run on a new tab. The full card and its private shadow
 // root exist from the moment the user opens it until the dialog closes.
 import {restore, nextPhase, toggleTimer, timerText} from "./focus-timer.js";

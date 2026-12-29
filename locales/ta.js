@@ -202,7 +202,7 @@ const ta = {
     // GPS
     "useGPS": "இடம் காட்டியைப் பயன்படுத்து",
     "useGPSInfo": "நேரடி இருப்பிட புதுப்பிப்புகளுக்கு இடம் காட்டியை இயக்கு",
-    "GPSDisclaimer": "உள்ளூர் வானிலைக்காக GPS ஆயங்களை WeatherAPI க்கு அனுப்பவா? GPS கிடைக்காவிட்டால் உங்கள் IP முகவரி மூலம் MYNT தோராயமான இருப்பிடத்தைக் கணிக்கும். தானாகக் கண்டறிந்த ஆயங்கள் சேமிக்கப்படாது.",
+    "GPSDisclaimer": "உள்ளூர் வானிலைக்காக GPS ஆயங்களை WeatherAPI க்கு அனுப்பவா? GPS கிடைக்காவிட்டால் உங்கள் IP முகவரி மூலம் Skylight தோராயமான இருப்பிடத்தைக் கணிக்கும். தானாகக் கண்டறிந்த ஆயங்கள் சேமிக்கப்படாது.",
 
     // WeatherAPI
     "WeatherApiText": "உங்கள் WeatherAPI விசையை உள்ளிடவும்",
@@ -251,6 +251,6 @@ const ta = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "முகப்புப் பக்கத்தைப் புதுப்பி",
-    "updateFirefoxHomepageInfo": "புதிய தாவலைப் போல உங்கள் முகப்புப் பக்கத்தையும் மாற்ற, <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">இந்த இணைப்பைப்</a> பார்வையிட்டு வழிமுறைகளைப் பின்பற்றவும்.",
+    "updateFirefoxHomepageInfo": "புதிய தாவலைப் போல உங்கள் முகப்புப் பக்கத்தையும் மாற்ற, <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">இந்த இணைப்பைப்</a> பார்வையிட்டு வழிமுறைகளைப் பின்பற்றவும்.",
     "dontShowTips": "மீண்டும் காட்ட வேண்டாம்"
 };

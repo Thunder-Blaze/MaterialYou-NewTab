@@ -1,5 +1,5 @@
 /*
- * Material You New Tab
+ * Skylight
  * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  */
@@ -114,10 +114,13 @@ function changeFaviconColor() {
     let accentLightTintColor = rootStyles.getPropertyValue("--accentLightTint-blue");
     saveThemeHint("accentLightTintColor", accentLightTintColor);
 
+    // Single-color version of favicon/skylight.svg with the sun cut out.
     const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-        <path fill="${darkColor}" style="transform: scale(1.2); transform-origin: center;"
-            d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1" />
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128">
+        <path fill="${darkColor}" fill-rule="evenodd"
+            d="M8 94V60a56 56 0 0 1 112 0v2C79 62 70 94 8 94Z
+               M41 52a19 19 0 1 0 38 0 19 19 0 1 0-38 0Z
+               M8 104c62 0 78-32 112-32v32a20 20 0 0 1-20 20H28a20 20 0 0 1-20-20Z"/>
     </svg>
     `;
     const encodedSvg = 'data:image/svg+xml,' + encodeURIComponent(svg);

@@ -1,4 +1,4 @@
-// Material You New Tab · GPL-3.0
+// Skylight · GPL-3.0
 // The classic weather controller owns location, consent, requests and caching.
 import {illustration} from "../dashboard/weather-art.js";
 

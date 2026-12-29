@@ -203,7 +203,7 @@ const el = {
     // GPS
     "useGPS": "Χρήση GPS",
     "useGPSInfo": "Ενεργοποίηση GPS για ζωντανές ενημερώσεις τοποθεσίας",
-    "GPSDisclaimer": "Να σταλούν οι συντεταγμένες GPS στο WeatherAPI για τον τοπικό καιρό; Αν το GPS δεν είναι διαθέσιμο, το MYNT εκτιμά την τοποθεσία από τη διεύθυνση IP. Οι αυτόματα εντοπισμένες συντεταγμένες δεν αποθηκεύονται.",
+    "GPSDisclaimer": "Να σταλούν οι συντεταγμένες GPS στο WeatherAPI για τον τοπικό καιρό; Αν το GPS δεν είναι διαθέσιμο, το Skylight εκτιμά την τοποθεσία από τη διεύθυνση IP. Οι αυτόματα εντοπισμένες συντεταγμένες δεν αποθηκεύονται.",
 
     // WeatherAPI
     "WeatherApiText": "Εισαγάγετε το κλειδί σας WeatherAPI",
@@ -250,6 +250,6 @@ const el = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Ενημέρωση Αρχικής Σελίδας",
-    "updateFirefoxHomepageInfo": "Για να αλλάξετε και την αρχική σας σελίδα όπως τη νέα καρτέλα, επισκεφθείτε <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">αυτόν τον σύνδεσμο</a> και ακολουθήστε τις οδηγίες.",
+    "updateFirefoxHomepageInfo": "Για να αλλάξετε και την αρχική σας σελίδα όπως τη νέα καρτέλα, επισκεφθείτε <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">αυτόν τον σύνδεσμο</a> και ακολουθήστε τις οδηγίες.",
     "dontShowTips": "Να μην εμφανιστεί ξανά"
 };

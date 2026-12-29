@@ -7,7 +7,7 @@ Share a **JSON pack** to publish a layout, reading collection or Widget Studio d
 Run commands from the repository root with a [supported Node.js version](../package.json). The [CLI](../tools/widget-kit/cli.mjs) uses Node's built-in modules and the same `validatePack` function as the dashboard. It needs no package installation.
 
 ```sh
-node tools/widget-kit/cli.mjs validate docs/packs/garden.mynt.json
+node tools/widget-kit/cli.mjs validate docs/packs/garden.skylight.json
 node tools/widget-kit/cli.mjs validate docs/packs
 ```
 
@@ -30,7 +30,7 @@ The [preview](../tools/widget-kit/preview.js) replaces the host's storage in its
 
 ## Make a pack
 
-Download a dashboard with **Export** or start from [Kitchen garden](packs/garden.mynt.json). A valid version 1 file looks like this.
+Download a dashboard with **Export** or start from [Kitchen garden](packs/garden.skylight.json). Skylight exports `.skylight.json` files and still imports `.mynt.json` files. Both use the same version 1 format.
 
 ```json
 {
@@ -60,7 +60,7 @@ Download a dashboard with **Export** or start from [Kitchen garden](packs/garden
 
 The [catalog](../dashboard/catalog.js) contains the authoritative widget IDs and validation code. Files must be UTF-8 JSON up to 64 KiB, including whitespace. Use a name of 1–48 characters, boolean search and shortcuts flags, a font of `default`, `system`, `serif` or `mono`, an integer gap of 8–32 and up to 32 tiles. The optional boolean `engines` controls the search engine picker. Each tile needs a known type and integer width (1–4), height (1–3), opacity (45–100), blur (0–32) and radius (0–48). An optional boolean `hidden` keeps a card inactive until shown in the layout editor.
 
-Use the optional `title` field on a built-in card to give it a name of 1–48 characters. A custom card keeps its name in `design.title`. The [Reading hour example](packs/reading-hour.mynt.json) includes a custom page counter, a focus timer, a notebook and a renamed reading collection.
+Use the optional `title` field on a built-in card to give it a name of 1–48 characters. A custom card keeps its name in `design.title`. The [Reading hour example](packs/reading-hour.skylight.json) includes a custom page counter, a focus timer, a notebook and a renamed reading collection.
 
 Only three types accept `entries`. Provide 2–32 rows with nonempty plain text cells of at most 200 characters each.
 

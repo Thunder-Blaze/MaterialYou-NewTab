@@ -100,7 +100,7 @@ const styles = `
         justify-items: center;
         gap: .38rem;
     }
-    .forecast .empty svg { width: min(50cqi, 48cqb, 10rem); }
+    .forecast .empty svg { width: min(50cqi, 38cqb, 9rem); }
     .forecast .empty strong { font-size: 1.15em; }
     .forecast .empty small { max-width: 30ch; font-size: .93em; }
     .forecast .no-hours {
@@ -181,7 +181,8 @@ export function mount({ root, signal, locale }) {
                 disabled: ["Weather is off.", "Enable it in Weather settings."],
                 permission: ["Weather is private.", "Allow location sharing to see the forecast."],
                 loading: ["Loading weather…"],
-                unavailable: ["Weather is unavailable.", "Check your connection or weather settings."]
+                setup: [snapshot?.message],
+                unavailable: ["Weather is unavailable.", snapshot?.reason ? snapshot.message : "Check your connection or weather settings."]
             };
             const [title, help] = status[snapshot?.status] ?? status.unavailable;
             const empty = text(panel, "", "empty");
@@ -189,6 +190,12 @@ export function mount({ root, signal, locale }) {
             empty.append(illustration(snapshot?.status === "loading" ? "Partly cloudy" : "Mist"));
             text(empty, title, "", "strong");
             if (help) text(empty, help, "", "small");
+            if (snapshot?.action) {
+                const button = document.createElement("button");
+                button.textContent = snapshot.action;
+                button.onclick = () => window.dispatchEvent(new Event("mynt-weather-recover"));
+                empty.append(button);
+            }
             if (snapshot?.status === "permission") {
                 const button = document.createElement("button");
                 button.textContent = "Online features";
@@ -250,6 +257,12 @@ export function mount({ root, signal, locale }) {
             item.append(horizon(key === "sunrise"));
             text(item, label + " ", "visually-hidden", "span");
             text(item, time, "", "span").dir = "auto";
+        }
+        if (snapshot.meteo) {
+            const credit = text(details, "Open-Meteo ↗", "", "a");
+            credit.href = "https://open-meteo.com/";
+            credit.target = "_blank";
+            credit.rel = "noopener noreferrer";
         }
         if (!details.childElementCount) details.remove();
 

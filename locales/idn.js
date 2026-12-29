@@ -19,6 +19,15 @@ const idn = {
     "disableSettingHint": "Nonaktifkan {setting} terlebih dahulu.",
     "eitherSettingHint": "{first} atau {second}",
     "classicWidgetsTitle": "Widget Classic",
+    "weatherSetup": "Atur cuaca",
+    "meteoTitle": "Gunakan Open-Meteo",
+    "meteoHint": "Dapatkan prakiraan cuaca setempat tanpa kunci API.",
+    "meteoConsent": "Izinkan Skylight mengirim nama kota yang Anda simpan atau perkiraan koordinat Anda ke Open-Meteo untuk prakiraan cuaca? Jika kota belum diatur, Skylight menggunakan IPinfo untuk memperkirakan lokasi Anda. Jika GPS aktif, Skylight membulatkan koordinat sebelum mengirimnya. Izin ini berlaku juga untuk tab baru hingga Anda menonaktifkan Open-Meteo di pengaturan Cuaca.",
+    "meteoGPS": "Gunakan GPS untuk prakiraan cuaca Open-Meteo? Skylight membulatkan koordinat Anda sebelum mengirimnya. Jika GPS tidak berfungsi, IPinfo akan memperkirakan lokasi Anda.",
+    "weatherRetry": "Coba lagi",
+    "weatherCityError": "Kota tidak ditemukan",
+    "weatherKeyError": "Periksa kunci WeatherAPI",
+    "weatherLimit": "Batas WeatherAPI tercapai",
     "weatherUnavailable": "Cuaca tidak tersedia",
     "enableOnlineWeather": "Aktifkan cuaca daring",
     "firefoxAdaptiveText": "Ikuti tema Firefox",
@@ -233,7 +242,7 @@ const idn = {
 
     // WeatherAPI
     "WeatherApiText": "Masukkan kunci WeatherAPI Anda",
-    "WeatherApiSubtext": "Jika fungsionalitas cuaca tidak berfungsi",
+    "WeatherApiSubtext": "Diperlukan untuk prakiraan WeatherAPI",
     "userAPI": "Kunci weatherAPI Anda",
     "LearnMoreButton": "Pelajari lebih lanjut",
 

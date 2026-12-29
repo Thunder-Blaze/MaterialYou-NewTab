@@ -19,6 +19,15 @@ const ar_SA = {
     "disableSettingHint": "أوقف {setting} أولاً.",
     "eitherSettingHint": "{first} أو {second}",
     "classicWidgetsTitle": "أدوات Classic",
+    "weatherSetup": "إعداد الطقس",
+    "meteoTitle": "استخدام Open-Meteo",
+    "meteoHint": "احصل على توقعات الطقس المحلية دون مفتاح API.",
+    "meteoConsent": "هل تسمح بإرسال مدينتك المحفوظة أو إحداثياتك التقريبية إلى Open-Meteo للحصول على توقعات الطقس؟ إذا لم تحدد مدينة، يستخدم Skylight خدمة IPinfo لتقدير موقعك. عند تفعيل GPS، يقرّب Skylight قيم الإحداثيات قبل إرسالها. يسري هذا الإذن على علامات التبويب الجديدة حتى توقف Open-Meteo في إعدادات الطقس.",
+    "meteoGPS": "هل تريد استخدام GPS لتوقعات Open-Meteo؟ يقرّب Skylight قيم إحداثياتك قبل إرسالها. إذا تعذّر استخدام GPS، تقدّر خدمة IPinfo موقعك بدلًا منه.",
+    "weatherRetry": "إعادة المحاولة",
+    "weatherCityError": "لم يتم العثور على المدينة",
+    "weatherKeyError": "تحقق من مفتاح WeatherAPI",
+    "weatherLimit": "تم بلوغ حد WeatherAPI",
     "weatherUnavailable": "الطقس غير متاح",
     "enableOnlineWeather": "تفعيل الطقس عبر الإنترنت",
     "firefoxAdaptiveText": "مطابقة سمة Firefox",
@@ -304,7 +313,7 @@ const ar_SA = {
 
     // WeatherAPI
     "WeatherApiText": "أدخل مفتاح WeatherAPI الخاص بك",
-    "WeatherApiSubtext": "إذا لم تعمل وظيفة الطقس",
+    "WeatherApiSubtext": "مطلوب لتوقعات WeatherAPI",
     "userAPI": "مفتاح WeatherAPI الخاص بك",
     "LearnMoreButton": "تعلم المزيد",
     // Appearance

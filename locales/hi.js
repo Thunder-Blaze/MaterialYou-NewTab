@@ -19,6 +19,15 @@ const hi = {
     "disableSettingHint": "पहले {setting} बंद करें।",
     "eitherSettingHint": "{first} या {second}",
     "classicWidgetsTitle": "Classic के विजेट",
+    "weatherSetup": "मौसम सेट करें",
+    "meteoTitle": "Open-Meteo का उपयोग करें",
+    "meteoHint": "बिना API कुंजी के स्थानीय मौसम का पूर्वानुमान पाएँ।",
+    "meteoConsent": "क्या मौसम के पूर्वानुमान के लिए आपके सहेजे गए शहर का नाम या आपके अनुमानित निर्देशांक Open-Meteo को भेजने की अनुमति है? अगर आपने शहर नहीं चुना है, तो Skylight आपके स्थान का अनुमान लगाने के लिए IPinfo का उपयोग करता है। GPS चालू होने पर Skylight निर्देशांक भेजने से पहले उन्हें कम दशमलव स्थानों तक राउंड करता है। यह अनुमति नए टैब पर भी लागू रहेगी, जब तक आप मौसम की सेटिंग में Open-Meteo बंद नहीं करते।",
+    "meteoGPS": "क्या Open-Meteo के पूर्वानुमान के लिए GPS का उपयोग करें? Skylight आपके निर्देशांक भेजने से पहले उन्हें कम दशमलव स्थानों तक राउंड करता है। अगर GPS काम नहीं करता, तो IPinfo आपके स्थान का अनुमान लगाता है।",
+    "weatherRetry": "फिर से कोशिश करें",
+    "weatherCityError": "शहर नहीं मिला",
+    "weatherKeyError": "WeatherAPI कुंजी जाँचें",
+    "weatherLimit": "WeatherAPI सीमा पूरी हुई",
     "weatherUnavailable": "मौसम की जानकारी उपलब्ध नहीं है",
     "enableOnlineWeather": "ऑनलाइन मौसम चालू करें",
     "firefoxAdaptiveText": "Firefox की थीम अपनाएँ",
@@ -308,7 +317,7 @@ const hi = {
 
     // WeatherAPI
     "WeatherApiText": "अपनी WeatherAPI कुंजी दर्ज करें",
-    "WeatherApiSubtext": "यदि मौसम की सुविधा काम नहीं कर रही है",
+    "WeatherApiSubtext": "WeatherAPI पूर्वानुमान के लिए ज़रूरी",
     "userAPI": "आपकी WeatherAPI कुंजी",
     "LearnMoreButton": "और जानें",
 

@@ -19,6 +19,15 @@ const uz = {
     "disableSettingHint": "Avval {setting} sozlamasini oʻchiring.",
     "eitherSettingHint": "{first} yoki {second}",
     "classicWidgetsTitle": "Classic vidjetlari",
+    "weatherSetup": "Ob-havoni sozlash",
+    "meteoTitle": "Open-Meteo xizmatidan foydalanish",
+    "meteoHint": "API kalitisiz mahalliy ob-havo prognozini oling.",
+    "meteoConsent": "Ob-havo prognozi uchun saqlangan shahringiz nomi yoki taxminiy koordinatalaringizni Open-Meteo xizmatiga yuborishga ruxsat berasizmi? Shahar koʻrsatilmagan boʻlsa, Skylight joylashuvingizni taxmin qilish uchun IPinfo xizmatidan foydalanadi. GPS yoqilgan boʻlsa, Skylight koordinatalarni yuborishdan oldin yaxlitlaydi. Ruxsat ob-havo sozlamalarida Open-Meteo xizmatini oʻchirguningizcha yangi varaqlarga ham amal qiladi.",
+    "meteoGPS": "Open-Meteo prognozlari uchun GPS ishlatilsinmi? Skylight koordinatalaringizni yuborishdan oldin yaxlitlaydi. GPS ishlamasa, joylashuvingizni IPinfo taxmin qiladi.",
+    "weatherRetry": "Qayta urinish",
+    "weatherCityError": "Shahar topilmadi",
+    "weatherKeyError": "WeatherAPI kalitini tekshiring",
+    "weatherLimit": "WeatherAPI limitiga yetildi",
     "weatherUnavailable": "Ob-havo ma’lumoti mavjud emas",
     "enableOnlineWeather": "Onlayn ob-havoni yoqish",
     "firefoxAdaptiveText": "Firefox mavzusiga moslash",
@@ -216,7 +225,7 @@ const uz = {
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPI kalitini kiritish",
-    "WeatherApiSubtext": "Agar ob-havo funksiyasi ishlamasa",
+    "WeatherApiSubtext": "WeatherAPI prognozlari uchun zarur",
     "userAPI": "WeatherAPI kalitingiz",
     "LearnMoreButton": "Batafsil ma'lumot",
 

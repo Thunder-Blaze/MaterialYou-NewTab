@@ -81,7 +81,7 @@ The [live demo](https://thunder-blaze.github.io/Skylight/) runs as a website. Fe
 - **Wallpaper**: Upload your own wallpapers or enable daily random images sourced from [Lorem Picsum](https://picsum.photos).
 - **Personalized Greeting**: Add a custom message or your name, so you're greeted each time you open a new tab.
 - **Clock & Time Display**: Choose between a modern analog or digital clock.
-- **Live Weather Updates**: View real-time temperature, conditions, humidity, feels like, and max-min temperature values. Supports °C and °F with location customization.
+- **Local weather** — Choose **Set up weather → Use Open-Meteo** for key-free forecasts, then review the location prompt. You can also enter a personal WeatherAPI key. Both providers support Celsius and Fahrenheit, humidity, daily highs and lows, and hourly forecasts.
 - **Quick Shortcuts**: Access common platforms (YouTube, Email, WhatsApp, etc.) or add your own shortcuts for instant navigation.
 - **AI Tools**: Open ChatGPT, Gemini, Copilot, Perplexity, Claude, DeepSeek, and more with one click.
 - **To-Do List**: Manage daily tasks, pin important ones, and enjoy automatic cleanup at the start of each day (pinned tasks reset to pending).
@@ -175,7 +175,7 @@ Read the [contribution guide](CONTRIBUTING.md) and [verification guide](tests/RE
 
 - **No commercialization** — absolutely no ads, paid features, or premium tiers
 - **No trackers** — no analytics or background reporting to the project
-- **Local settings** — your browser stores your preferences. Network features contact their respective providers. GPS weather sends coordinates to WeatherAPI. The forecast cache uses a local non-exportable key and omits automatically detected coordinates.
+- **Local settings** — your browser stores your preferences. Network features contact their respective providers. Open-Meteo receives rounded coordinates with your permission. WeatherAPI receives precise coordinates when GPS is enabled. The forecast cache uses a local non-exportable key and omits automatically detected coordinates.
 - **Private backups** exclude the forecast cache and its key. Tasks, personal text, links, proxy addresses, location and your weather key are opt-in categories. Backup files are readable as plain text. Only import backups you trust.
 
 For details, see the [Skylight privacy policy](privacy-policy.html).

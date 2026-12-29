@@ -14,7 +14,7 @@
     let generation = 0;
     let pane;
     const choices = [
-        ["locationInfo","Local weather","Send the city you enter, or a location found through GPS or IPinfo, to WeatherAPI for forecasts and city suggestions. Your saved weather key is used when present."],
+        ["locationInfo","Local weather","WeatherAPI uses your key for forecasts and city suggestions. Open-Meteo requires separate permission. Your provider receives a city or location from GPS or IPinfo."],
         ["searchTerms","Search suggestions","Send text as you type to your selected suggestion service and any enabled proxy. Turning this off keeps ordinary search available."],
         ["browsingActivity","Online icons","Send domains from shortcuts, bookmarks and top sites to Google for icons, or load custom icons from their hosts. Local icons and initials remain available."]
     ];

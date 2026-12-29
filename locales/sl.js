@@ -19,6 +19,15 @@ const sl = {
     "disableSettingHint": "Najprej izklopite {setting}.",
     "eitherSettingHint": "{first} ali {second}",
     "classicWidgetsTitle": "Gradniki v postavitvi Classic",
+    "weatherSetup": "Nastavi vreme",
+    "meteoTitle": "Uporabi Open-Meteo",
+    "meteoHint": "Pridobite lokalno vremensko napoved brez ključa API.",
+    "meteoConsent": "Ali dovolite, da Skylight za vremensko napoved storitvi Open-Meteo pošlje ime shranjenega mesta ali vaše približne koordinate? Če mesta ne navedete, Skylight oceni vašo lokacijo s pomočjo storitve IPinfo. Če je GPS vklopljen, Skylight pred pošiljanjem zaokroži koordinate. Dovoljenje velja tudi za nove zavihke, dokler v nastavitvah vremena ne izklopite storitve Open-Meteo.",
+    "meteoGPS": "Želite za napovedi Open-Meteo uporabljati GPS? Skylight pred pošiljanjem zaokroži vaše koordinate. Če GPS ne deluje, vašo lokacijo oceni IPinfo.",
+    "weatherRetry": "Poskusi znova",
+    "weatherCityError": "Kraja ni mogoče najti",
+    "weatherKeyError": "Preverite ključ WeatherAPI",
+    "weatherLimit": "Dosežena omejitev WeatherAPI",
     "weatherUnavailable": "Vremenski podatki niso na voljo",
     "enableOnlineWeather": "Omogoči spletno vreme",
     "firefoxAdaptiveText": "Uporabi temo Firefoxa",
@@ -157,7 +166,7 @@ const sl = {
 
     // WeatherAPI
     "WeatherApiText": "Vnesite svoj WeatherAPI ključ",
-    "WeatherApiSubtext": "Če vremenska funkcionalnost ne deluje",
+    "WeatherApiSubtext": "Obvezen za napovedi WeatherAPI",
     "userAPI": "Vaš WeatherAPI ključ",
     "LearnMoreButton": "Izvedite več",
 

@@ -19,6 +19,15 @@ const hy = {
     "disableSettingHint": "Նախ անջատեք {setting} տարբերակը։",
     "eitherSettingHint": "{first} կամ {second}",
     "classicWidgetsTitle": "Classic-ի վիջեթներ",
+    "weatherSetup": "Կարգավորել եղանակը",
+    "meteoTitle": "Օգտագործել Open-Meteo",
+    "meteoHint": "Ստացեք տեղական եղանակի կանխատեսում առանց API բանալու։",
+    "meteoConsent": "Թույլատրո՞ւմ եք եղանակի կանխատեսման համար Open-Meteo-ին ուղարկել ձեր պահպանած քաղաքի անունը կամ մոտավոր կոորդինատները։ Եթե քաղաք նշված չէ, Skylight-ը IPinfo-ի միջոցով որոշում է ձեր մոտավոր գտնվելու վայրը։ Եթե GPS-ը միացված է, Skylight-ը կլորացնում է կոորդինատները նախքան ուղարկելը։ Թույլտվությունը գործում է նաև նոր ներդիրներում, մինչև եղանակի կարգավորումներում անջատեք Open-Meteo-ն։",
+    "meteoGPS": "Օգտագործե՞լ GPS-ը Open-Meteo-ի կանխատեսումների համար։ Skylight-ը կլորացնում է ձեր կոորդինատները նախքան ուղարկելը։ Եթե GPS-ը չաշխատի, ձեր մոտավոր գտնվելու վայրը կորոշի IPinfo-ն։",
+    "weatherRetry": "Կրկին փորձել",
+    "weatherCityError": "Քաղաքը չի գտնվել",
+    "weatherKeyError": "Ստուգեք WeatherAPI բանալին",
+    "weatherLimit": "WeatherAPI-ի սահմանաչափը սպառվել է",
     "weatherUnavailable": "Եղանակի տվյալներն անհասանելի են",
     "enableOnlineWeather": "Միացնել եղանակի առցանց տվյալները",
     "firefoxAdaptiveText": "Օգտագործել Firefox-ի թեման",
@@ -235,7 +244,7 @@ const hy = {
 
     // WeatherAPI
     "WeatherApiText": "Մուտքագրեք ձեր WeatherAPI բանալին",
-    "WeatherApiSubtext": "Եթե եղանակի գործառույթը չի աշխատում",
+    "WeatherApiSubtext": "Պահանջվում է WeatherAPI-ի կանխատեսումների համար",
     "userAPI": "Ձեր WeatherAPI բանալին",
     "LearnMoreButton": "Իմանալ ավելին",
 

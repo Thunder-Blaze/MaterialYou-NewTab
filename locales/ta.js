@@ -19,6 +19,15 @@ const ta = {
     "disableSettingHint": "முதலில் {setting} அமைப்பை முடக்கவும்.",
     "eitherSettingHint": "{first} அல்லது {second}",
     "classicWidgetsTitle": "Classic விட்ஜெட்டுகள்",
+    "weatherSetup": "வானிலை அமைக்கவும்",
+    "meteoTitle": "Open-Meteo பயன்படுத்தவும்",
+    "meteoHint": "API விசை இல்லாமல் உள்ளூர் வானிலை முன்னறிவிப்பைப் பெறுங்கள்.",
+    "meteoConsent": "வானிலை முன்னறிவிப்புக்காக நீங்கள் சேமித்த நகரத்தின் பெயர் அல்லது உங்கள் தோராயமான இருப்பிட ஆயங்களை Open-Meteo க்கு அனுப்ப அனுமதிக்கிறீர்களா? நகரத்தைக் குறிப்பிடாவிட்டால், Skylight உங்கள் இருப்பிடத்தைக் கணிக்க IPinfo ஐப் பயன்படுத்தும். GPS இயக்கப்பட்டிருந்தால், Skylight ஆயங்களை அனுப்பும் முன் அவற்றைக் குறைவான தசம இடங்களுக்கு முழுமையாக்கும். வானிலை அமைப்புகளில் Open-Meteo ஐ முடக்கும் வரை இந்த அனுமதி புதிய தாவல்களுக்கும் பொருந்தும்.",
+    "meteoGPS": "Open-Meteo வானிலை முன்னறிவிப்புகளுக்கு GPS ஐப் பயன்படுத்தவா? Skylight உங்கள் ஆயங்களை அனுப்பும் முன் அவற்றைக் குறைவான தசம இடங்களுக்கு முழுமையாக்கும். GPS இயங்காவிட்டால், IPinfo உங்கள் இருப்பிடத்தைக் கணிக்கும்.",
+    "weatherRetry": "மீண்டும் முயலவும்",
+    "weatherCityError": "நகரம் கிடைக்கவில்லை",
+    "weatherKeyError": "WeatherAPI விசையைச் சரிபார்க்கவும்",
+    "weatherLimit": "WeatherAPI வரம்பை அடைந்தது",
     "weatherUnavailable": "வானிலைத் தகவல் கிடைக்கவில்லை",
     "enableOnlineWeather": "இணைய வானிலையை இயக்கு",
     "firefoxAdaptiveText": "Firefox தோற்றத்தைப் பயன்படுத்து",
@@ -206,7 +215,7 @@ const ta = {
 
     // WeatherAPI
     "WeatherApiText": "உங்கள் WeatherAPI விசையை உள்ளிடவும்",
-    "WeatherApiSubtext": "வானிலை செயல்பாடு வேலை செய்யவில்லை என்றால்",
+    "WeatherApiSubtext": "WeatherAPI முன்னறிவிப்புகளுக்குத் தேவை",
     "userAPI": "உங்கள் வானிலைபநிஇ விசை",
     "LearnMoreButton": "மேலும் அறிக",
 

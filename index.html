@@ -72,6 +72,7 @@
     <script defer src="scripts/custom-text.js"></script>
     <script defer src="scripts/clock.js"></script>
     <script defer src="scripts/weather-cache.js"></script>
+    <script defer src="scripts/open-meteo.js"></script>
     <script defer src="scripts/weather.js"></script>
     <script defer src="scripts/search.js"></script>
     <script defer src="scripts/quotes.js"></script>
@@ -1004,7 +1005,11 @@
             <!-- ---weather stuff--------- -->
             <div class="topDiv" id="hideWeather" data-state="loading">
                 <div class="lrectangle bgLightTint">
-                    <div id="conditionText"></div>
+                    <div class="weatherHeadline">
+                        <div id="conditionText" role="status"></div>
+                        <a id="forecastCredit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" hidden>Open-Meteo ↗</a>
+                    </div>
+                    <button id="weatherAction" type="button" hidden></button>
                     <div class="cconnt">
                         <div class="humidityBar">
                             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -2091,6 +2096,17 @@
                                             </label>
                                         </div>
 
+                                        <div class="ttcont">
+                                            <div class="texts">
+                                                <div class="bigText" id="meteoTitle">Use Open-Meteo</div>
+                                                <div class="infoText" id="meteoHint">Get a local forecast without an API key.</div>
+                                            </div>
+                                            <label class="switch">
+                                                <input id="meteoToggle" type="checkbox">
+                                                <span class="toggle"></span>
+                                            </label>
+                                        </div>
+
                                         <div class="ttcont unflex" id="locationCont">
                                             <div class="texts">
                                                 <div class="bigText" id="UserLocText">Enter your Location</div>
@@ -2123,13 +2139,12 @@
                                             </label>
                                         </div>
 
-                                        <div class="ttcont unflex">
+                                        <div class="ttcont unflex" id="weatherKeyField">
                                             <div class="texts">
                                                 <div class="bigText" id="WeatherApiText">Enter your WeatherAPI key</div>
-                                                <div class="infoText" id="WeatherApiSubtext">If the weather
-                                                    functionality isn't working</div>
+                                                <div class="infoText" id="WeatherApiSubtext">Required for WeatherAPI forecasts</div>
                                             </div>
-                                            <input id="userAPI" placeholder="Your weatherAPI key" type="text">
+                                            <input id="userAPI" placeholder="Your WeatherAPI key" type="password" autocomplete="off" spellcheck="false">
                                             <div class="bottom">
                                                 <a href="https://thunder-blaze.github.io/Skylight/docs/Get_WeatherAPI_Key.html"
                                                     id="LearnMoreButton" target="_blank">Learn more</a>

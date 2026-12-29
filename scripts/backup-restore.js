@@ -46,7 +46,8 @@ function privateGroup(key) {
 }
 
 function isIndependentData(key) {
-    return key.startsWith("mynt-lka-") || key === "mynt-theme-mode" ||
+    // A settings file can never grant permission to contact another weather provider.
+    return key === "skylight.meteoConsent.v1" || key.startsWith("mynt-lka-") || key === "mynt-theme-mode" ||
         key.startsWith("mynt.widget.") || key.startsWith("mynt.dashboard.") || key === "mynt.wallpapers.v1";
 }
 
@@ -699,6 +700,7 @@ resetbtn.addEventListener("click", async () => {
     if (await confirmPrompt(confirmationMessage)) {
         try {
             replaceSettings([]);
+            localStorage.removeItem("skylight.meteoConsent.v1");
             cancelWeatherRequests();
             invalidateWallpaper();
             location.reload();

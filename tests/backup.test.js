@@ -32,6 +32,7 @@ test("default exports allow only known preferences and skip private storage and 
         shortcutName1:"private", shortcutURL1:"private", shortcutIcon1:"private",
         "mynt.dashboard.studio.v1":"private", "mynt.widget.one":"private",
         "mynt-lka-drafts-v1":"private", "mynt-theme-mode":"private",
+        "skylight.meteoConsent.v1":"true",
         hasWallpaper:"true", otherToken:"private", arbitrary:"private"
     };
     const backup = await run("createSettingsBackup()", values);
@@ -42,6 +43,10 @@ test("default exports allow only known preferences and skip private storage and 
     const selected = await run('createSettingsBackup(["weatherKey","proxies"])', values);
     expect(selected.localStorage).toEqual({...backup.localStorage, weatherApiKey:"private",
         proxy:"private", fallbackProxy:"private"});
+});
+
+test("legacy backups cannot enable Open-Meteo", () => {
+    expect(run('replaceSettings([["skylight.meteoConsent.v1","true"]]); ({...localStorage})')).toEqual({});
 });
 
 test("settings import rejects bad shapes, unknown versions and undeclared private groups", () => {

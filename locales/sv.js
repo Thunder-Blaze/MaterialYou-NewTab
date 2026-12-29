@@ -19,6 +19,15 @@ const sv = {
     "disableSettingHint": "Inaktivera först {setting}.",
     "eitherSettingHint": "{first} eller {second}",
     "classicWidgetsTitle": "Widgetar i Classic",
+    "weatherSetup": "Ställ in väder",
+    "meteoTitle": "Använd Open-Meteo",
+    "meteoHint": "Få en lokal väderprognos utan API-nyckel.",
+    "meteoConsent": "Tillåter du att Skylight skickar din sparade stad eller dina ungefärliga koordinater till Open-Meteo för väderprognoser? Om du inte har angett en stad använder Skylight IPinfo för att uppskatta din position. Om GPS är aktiverat avrundar Skylight koordinaterna innan de skickas. Tillståndet gäller även för nya flikar tills du stänger av Open-Meteo i väderinställningarna.",
+    "meteoGPS": "Använda GPS för prognoser från Open-Meteo? Skylight avrundar dina koordinater innan de skickas. Om GPS inte fungerar uppskattar IPinfo din position i stället.",
+    "weatherRetry": "Försök igen",
+    "weatherCityError": "Orten hittades inte",
+    "weatherKeyError": "Kontrollera din WeatherAPI-nyckel",
+    "weatherLimit": "WeatherAPI-gränsen är nådd",
     "weatherUnavailable": "Vädret är inte tillgängligt",
     "enableOnlineWeather": "Aktivera väder online",
     "firefoxAdaptiveText": "Använd Firefox-temat",
@@ -210,7 +219,7 @@ const sv = {
 
     // WeatherAPI
     "WeatherApiText": "Ange din WeatherAPI-nyckel",
-    "WeatherApiSubtext": "Om väderfunktionen inte fungerar",
+    "WeatherApiSubtext": "Krävs för prognoser från WeatherAPI",
     "userAPI": "Din WeatherAPI-nyckel",
     "LearnMoreButton": "Läs mer",
 

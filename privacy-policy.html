@@ -184,14 +184,20 @@
             <li><strong>Speech recognition</strong> starts when you use the microphone control or the
                 voice-search command. Your browser handles audio processing. Skylight does not save a recording.
                 Transcribed words appear in the search field and can trigger enabled suggestions.</li>
-            <li><strong>Geolocation:</strong> If you enable GPS and grant browser permission, the extension sends
-                your coordinates to WeatherAPI to request a local forecast. If GPS is unavailable, it falls back
-                to approximate IP-based location. You can enter a city instead or hide the weather widget.</li>
+            <li><strong>Geolocation</strong> is optional. With your browser’s permission, GPS supplies your
+                location for a forecast. WeatherAPI receives precise coordinates. Skylight rounds GPS, IP-based
+                and manually entered coordinates to one decimal place for Open-Meteo. If GPS fails or you have
+                no saved city, IPinfo can estimate your location from your IP address.</li>
             <li><strong>Firefox theme:</strong> When enabled, Skylight reads the active theme's colors locally.
                 It does not change the browser theme.</li>
         </ul>
 
         <h3>Weather storage and backups</h3>
+        <p>Choose a provider in Settings → Weather. Open-Meteo requires your confirmation before the first
+            request. This choice applies to future tabs on this profile and is excluded from backups. Turning it
+            off clears the forecast cache and disables GPS. A previously saved personal WeatherAPI key stays
+            on the device and resumes being used when you turn off Open-Meteo. Without either provider configured,
+            Skylight does not request weather or look up your location.</p>
         <p>Skylight does not write automatically detected coordinates to storage. It reuses an encrypted forecast
             for up to 16 minutes. Its non-exportable key stays in this browser profile. If protected storage is
             unavailable, Skylight skips the cache. Hiding weather clears the cache. Settings backups exclude the cache
@@ -258,6 +264,15 @@
                 </ul>
             </li>
 
+            <li><strong><a href="https://open-meteo.com/">Open-Meteo</a></strong> (opt-in)
+                <ul>
+                    <li><code>https://geocoding-api.open-meteo.com/v1/search</code> receives your saved city to find
+                        the forecast area. The city lookup uses <a href="https://www.geonames.org/">GeoNames</a> data.
+                        Skylight does not send typed suggestions to Open-Meteo.</li>
+                    <li><code>https://api.open-meteo.com/v1/forecast</code> receives the city’s center or rounded
+                        coordinates to retrieve current conditions and hourly and daily forecasts.</li>
+                </ul>
+            </li>
             <li><strong>Weather Updates (<a href="https://www.weatherapi.com/" target="_blank">WeatherAPI</a>):</strong>
                 <ul>
                     <li><code>https://api.weatherapi.com/v1/forecast.json?key=*</code> – retrieves daily forecasts based

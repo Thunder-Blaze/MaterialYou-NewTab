@@ -15,6 +15,10 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 ## Unreleased
 
+- Added key-free Open-Meteo forecasts with explicit location consent. Removed shared WeatherAPI keys. Saved personal keys still work.
+- Added weather setup, provider error messages and retry controls to Classic and weather widgets.
+- Made Settings slide as one panel with a separate backdrop fade and support for reduced motion.
+
 - Moved the [project](https://github.com/Thunder-Blaze/Skylight) and [live demo](https://thunder-blaze.github.io/Skylight/) to Skylight. Added a full-color tab icon and a dedicated [issue tracker](https://github.com/Thunder-Blaze/Skylight/issues).
 
 - Renamed this fork to Skylight and updated the extension icons, settings, support pages and widget tools.

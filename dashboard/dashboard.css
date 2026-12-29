@@ -58,7 +58,7 @@ html:has(#darkTheme:checked) #widgetStudio {
 #firefoxDataChoices p { font-size: .84rem; color: var(--quiet); margin-block: 6px; }
 #firefoxDataChoices section p { grid-column: 1; }
 #firefoxDataChoices section button { grid-area: 1/2/3/3; min-width: 66px; }
-#onlineFeatures, #weatherConsent {
+#onlineFeatures, :is(#weatherConsent, #weatherAction) {
     background: var(--accentLightTint-blue);
     color: var(--textColorDark-blue);
     cursor: pointer;
@@ -68,20 +68,20 @@ html:has(#darkTheme:checked) #widgetStudio {
     font-size: .96rem;
 }
 #onlineFeatures { width: 100%; margin-block: 8px 14px; }
-#hideWeather .lrectangle:has(#weatherConsent:not([hidden])) {
+#hideWeather .lrectangle:has(:is(#weatherConsent, #weatherAction):not([hidden])) {
     align-items: center;
     justify-content: center;
     gap: 14px;
 }
-#weatherConsent {
+:is(#weatherConsent, #weatherAction) {
     background-color: var(--darkerColor-blue);
     color: var(--whitishColor-blue);
     font-size: .9rem;
     padding: 10px 18px;
     border: none;
 }
-.black-theme #weatherConsent { color: var(--darkColor-blue); }
-#weatherConsent:hover { background-color: var(--textColorDark-blue); }
+.black-theme :is(#weatherConsent, #weatherAction) { color: var(--darkColor-blue); }
+:is(#weatherConsent, #weatherAction):hover { background-color: var(--textColorDark-blue); }
 .board-ui button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .board-ui .board-back:dir(rtl) .board-symbol, .board-template:dir(rtl) .board-symbol:last-child { transform: scaleX(-1); }
 .board-ui[hidden], .board-ui [hidden] { display: none !important; }

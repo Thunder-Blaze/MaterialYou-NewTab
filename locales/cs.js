@@ -19,6 +19,15 @@ const cs = {
     "disableSettingHint": "Nejprve vypněte {setting}.",
     "eitherSettingHint": "{first} nebo {second}",
     "classicWidgetsTitle": "Widgety v rozložení Classic",
+    "weatherSetup": "Nastavit počasí",
+    "meteoTitle": "Použít Open-Meteo",
+    "meteoHint": "Získejte místní předpověď počasí bez klíče API.",
+    "meteoConsent": "Povolit odesílání uloženého města nebo přibližných souřadnic službě Open-Meteo pro předpověď počasí? Pokud město nezadáte, Skylight odhadne vaši polohu pomocí služby IPinfo. Při zapnuté GPS Skylight před odesláním souřadnice zaokrouhlí. Souhlas platí i pro nové karty, dokud v nastavení počasí nevypnete Open-Meteo.",
+    "meteoGPS": "Použít GPS pro předpovědi Open-Meteo? Skylight před odesláním vaše souřadnice zaokrouhlí. Pokud GPS selže, vaši polohu odhadne služba IPinfo.",
+    "weatherRetry": "Zkusit znovu",
+    "weatherCityError": "Město nenalezeno",
+    "weatherKeyError": "Zkontrolujte klíč WeatherAPI",
+    "weatherLimit": "Dosažen limit WeatherAPI",
     "weatherUnavailable": "Počasí není k dispozici",
     "enableOnlineWeather": "Zapnout počasí online",
     "firefoxAdaptiveText": "Použít motiv Firefoxu",
@@ -306,7 +315,7 @@ const cs = {
 
     // WeatherAPI
     "WeatherApiText": "Zadejte svůj klíč k WeatherAPI",
-    "WeatherApiSubtext": "Pokud nefunguje funkce počasí",
+    "WeatherApiSubtext": "Povinné pro předpovědi z WeatherAPI",
     "userAPI": "Váš klíč k WeatherAPI",
     "LearnMoreButton": "Zjistit více",
 

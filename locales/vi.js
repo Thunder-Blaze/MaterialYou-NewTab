@@ -19,6 +19,15 @@ const vi = {
     "disableSettingHint": "Tắt {setting} trước.",
     "eitherSettingHint": "{first} hoặc {second}",
     "classicWidgetsTitle": "Tiện ích trong Classic",
+    "weatherSetup": "Thiết lập thời tiết",
+    "meteoTitle": "Sử dụng Open-Meteo",
+    "meteoHint": "Xem dự báo thời tiết địa phương mà không cần khóa API.",
+    "meteoConsent": "Cho phép Skylight gửi tên thành phố đã lưu hoặc tọa độ gần đúng của bạn đến Open-Meteo để nhận dự báo thời tiết? Nếu bạn chưa chọn thành phố, Skylight dùng IPinfo để ước tính vị trí của bạn. Khi GPS được bật, Skylight làm tròn tọa độ trước khi gửi. Quyền này cũng áp dụng cho các thẻ mới cho đến khi bạn tắt Open-Meteo trong phần cài đặt thời tiết.",
+    "meteoGPS": "Sử dụng GPS cho dự báo của Open-Meteo? Skylight làm tròn tọa độ của bạn trước khi gửi. Nếu GPS không hoạt động, IPinfo sẽ ước tính vị trí của bạn.",
+    "weatherRetry": "Thử lại",
+    "weatherCityError": "Không tìm thấy thành phố",
+    "weatherKeyError": "Kiểm tra khóa WeatherAPI",
+    "weatherLimit": "Đã hết hạn mức WeatherAPI",
     "weatherUnavailable": "Không có dữ liệu thời tiết",
     "enableOnlineWeather": "Bật thời tiết trực tuyến",
     "firefoxAdaptiveText": "Dùng chủ đề Firefox",
@@ -162,7 +171,7 @@ const vi = {
 
     // WeatherAPI
     "WeatherApiText": "Nhập khóa WeatherAPI của bạn",
-    "WeatherApiSubtext": "Nếu tính năng thời tiết không hoạt động",
+    "WeatherApiSubtext": "Cần có để xem dự báo từ WeatherAPI",
     "userAPI": "Khóa WeatherAPI của bạn",
     "LearnMoreButton": "Tìm hiểu Thêm",
 

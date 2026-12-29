@@ -19,6 +19,15 @@ const ja = {
     "disableSettingHint": "先に「{setting}」をオフにしてください。",
     "eitherSettingHint": "{first}または{second}",
     "classicWidgetsTitle": "Classic のウィジェット",
+    "weatherSetup": "天気を設定",
+    "meteoTitle": "Open-Meteo を使う",
+    "meteoHint": "API キーなしで地域の天気予報を取得できます。",
+    "meteoConsent": "天気予報を取得するため、保存した都市名またはおおよその位置座標を Open-Meteo に送信してもよろしいですか？都市が未設定の場合、Skylight は IPinfo を使って現在地を推定します。GPS が有効な場合、Skylight は座標の値を丸めてから送信します。この許可は「天気」の設定で Open-Meteo をオフにするまで、新しいタブにも適用されます。",
+    "meteoGPS": "Open-Meteo の天気予報に GPS を使いますか？Skylight は座標の値を丸めてから送信します。GPS が使えない場合は、代わりに IPinfo が現在地を推定します。",
+    "weatherRetry": "再試行",
+    "weatherCityError": "都市が見つかりません",
+    "weatherKeyError": "WeatherAPI キーを確認してください",
+    "weatherLimit": "WeatherAPI の上限に達しました",
     "weatherUnavailable": "天気情報を取得できません",
     "enableOnlineWeather": "オンラインの天気情報を有効にする",
     "firefoxAdaptiveText": "Firefox のテーマに合わせる",
@@ -306,7 +315,7 @@ const ja = {
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPIキーを入力",
-    "WeatherApiSubtext": "天気機能が動作しない場合",
+    "WeatherApiSubtext": "WeatherAPI の予報に必要です",
     "userAPI": "WeatherAPIキー",
     "LearnMoreButton": "詳細情報",
 

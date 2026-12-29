@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from playwright.sync_api import expect, sync_playwright
 
-from browser_smoke import ORIGIN, WEATHER, local_route
+from browser_smoke import ORIGIN, WEATHER, local_route, open_page
 
 
 NOW = datetime(2024, 2, 29, 23, 59, 50, tzinfo=timezone.utc)
@@ -271,7 +271,113 @@ def check_weather(browser):
 
     with dashboard(browser, "weather", settings=settings, weather={"error": {"code": 1006}}) as (page, queries):
         expect(card(page, "weather")).to_contain_text("Weather is unavailable")
+        expect(card(page, "weather")).to_contain_text("City not found")
+        card(page, "weather").get_by_role("button", name="Enter your Location").click()
+        expect(page.locator("#userLoc")).to_be_focused()
         assert len(queries) == 1
+
+
+def check_weather_recovery(browser):
+    settings = {"hideWeatherVisible": "false", "weatherApiKey": "", "weatherLocation": "Test City"}
+    page, queries, errors = open_page(browser, settings=settings, width=360, height=740)
+    page.emulate_media(reduced_motion="reduce")
+    panel = page.locator("#hideWeather")
+    action = panel.locator("#weatherAction")
+    expect(action).to_have_text("Set up weather")
+    assert not queries
+    action.click()
+    expect(page.locator("#meteoToggle")).to_be_focused()
+    key = page.locator("#userAPI")
+    key.focus()
+    expect(key).to_be_in_viewport()
+    key.fill("test-only")
+    with page.expect_navigation():
+        key.press("Enter")
+    expect(panel).to_have_attribute("data-state", "ready")
+    expect(action).to_be_hidden()
+    assert queries == ["Test City"]
+
+    endpoint = "https://api.weatherapi.com/v1/forecast.json**"
+    for code, message in [(2006, "Check your WeatherAPI key"), (2007, "WeatherAPI limit reached")]:
+        page.route(endpoint, lambda route: route.fulfill(
+            status=403, json={"error": {"code": code}}, headers={"Access-Control-Allow-Origin": "*"}))
+        page.evaluate("weatherCache.clear()")
+        page.reload()
+        expect(panel.locator("#conditionText")).to_have_text(message)
+        action.click()
+        expect(key).to_be_focused()
+        page.unroute(endpoint)
+    page.route(endpoint, lambda route: route.abort())
+    page.reload()
+    expect(action).to_have_text("Try again")
+    page.unroute(endpoint)
+    action.click()
+    expect(panel).to_have_attribute("data-state", "ready")
+    expect(panel.locator("#temp")).to_contain_text("21")
+    assert not errors, errors
+    page.close()
+
+
+def check_meteo_consent(browser):
+    settings = {"hideWeatherVisible": "false", "weatherApiKey": "", "weatherLocation": "Porto"}
+    page, queries, errors = open_page(browser, settings=settings)
+    page.emulate_media(reduced_motion="reduce")
+    requests = []
+    cors = {"Access-Control-Allow-Origin": "*"}
+
+    def meteo(route):
+        url = urlsplit(route.request.url)
+        requests.append((url.hostname, parse_qs(url.query)))
+        if url.hostname == "geocoding-api.open-meteo.com":
+            return route.fulfill(headers=cors, json={"results": [
+                {"name": "Porto", "latitude": 41.15, "longitude": -8.61}
+            ]})
+        route.fulfill(headers=cors, json={
+            "current": {"temperature_2m": 17, "relative_humidity_2m": 57, "apparent_temperature": 15,
+                        "weather_code": 2, "is_day": 1, "time": 1709204400},
+            "daily": {"temperature_2m_min": [9], "temperature_2m_max": [21]},
+            "timezone": "Europe/Lisbon"
+        })
+
+    page.route("https://*.open-meteo.com/**", meteo)
+    page.locator("#weatherAction").click()
+    toggle = page.locator("#meteoToggle")
+    expect(toggle).to_be_focused()
+    page.keyboard.press("Space")
+    expect(page.locator("#prompt-modal-message")).to_contain_text("Open-Meteo")
+    page.locator(".prompt-modal-cancel").click()
+    expect(toggle).not_to_be_checked()
+    assert not requests and not queries
+    toggle.focus()
+    page.keyboard.press("Space")
+    page.locator(".prompt-modal-ok").click()
+    expect(page.locator("#temp")).to_contain_text("17°C")
+    expect(page.locator("#location")).to_have_text("Porto")
+    expect(page.locator("#forecastCredit")).to_be_visible()
+    assert len(requests) == 2 and requests[0][1]["name"] == ["Porto"] and not queries
+    page.wait_for_function("!!localStorage.weatherCacheV1")
+    page.reload()
+    expect(page.locator("#temp")).to_contain_text("17°C")
+    assert len(requests) == 2
+    page.evaluate("localStorage.removeItem('weatherLocation')")
+    page.reload()
+    expect(page.locator("#temp")).to_contain_text("17°C")
+    assert len(requests) == 3 and requests[-1][1]["latitude"] == ["1.2"]
+    assert requests[-1][1]["longitude"] == ["5.7"] and not queries
+    page.locator("#menuButton").click()
+    header = page.locator(".sectionHeader:has(#weatherSectionTitle)")
+    if header.get_attribute("aria-expanded") == "false":
+        header.click()
+    expect(toggle).to_be_checked()
+    toggle.focus()
+    expect(toggle).to_be_focused()
+    page.keyboard.press("Space")
+    expect(toggle).not_to_be_checked()
+    assert page.evaluate("!localStorage.weatherCacheV1")
+    page.reload()
+    expect(page.locator("#weatherAction")).to_have_text("Set up weather")
+    assert len(requests) == 3 and not errors, errors
+    page.close()
 
 
 def check_compact_layouts(browser):
@@ -448,7 +554,8 @@ if __name__ == "__main__":
             browser = getattr(playwright, engine).launch()
             try:
                 for check in (check_clock_and_progress, check_countdown, check_pomodoro,
-                              check_weather, check_compact_layouts, check_visibility_and_gps, check_unmount):
+                              check_weather, check_weather_recovery, check_meteo_consent, check_compact_layouts,
+                              check_visibility_and_gps, check_unmount):
                     check(browser)
                     print(engine, check.__name__, "passed", flush=True)
             finally:

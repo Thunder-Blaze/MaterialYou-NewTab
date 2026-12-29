@@ -65,6 +65,8 @@ test("every supported locale is selectable, importable and has new settings and 
         "systemLanguage", "editPalette", "palette_primary", "palette_secondary", "palette_background",
         "palette_accent", "palette_text", "palette_highlight", "generatePalette", "loadPalette",
         "paletteContrast", "firefoxAdaptiveText", "classicBackdropText", "classicWidgetsTitle", "weatherUnavailable",
+        "meteoTitle", "meteoHint", "meteoConsent", "meteoGPS",
+        "weatherSetup", "weatherRetry", "weatherCityError", "weatherKeyError", "weatherLimit",
         "enableOnlineWeather", "fallbackProxyText", "GPSDisclaimer", "enableSettingHint", "disableSettingHint",
         "eitherSettingHint", "selectWallpaperHint", "shortcutMinimumHint"
     ];

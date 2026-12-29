@@ -19,6 +19,15 @@ const es = {
     "disableSettingHint": "Desactiva primero {setting}.",
     "eitherSettingHint": "{first} o {second}",
     "classicWidgetsTitle": "Widgets de Classic",
+    "weatherSetup": "Configurar el tiempo",
+    "meteoTitle": "Usar Open-Meteo",
+    "meteoHint": "Obtén el pronóstico local sin una clave de API.",
+    "meteoConsent": "¿Permites que Skylight envíe tu ciudad guardada o tus coordenadas aproximadas a Open-Meteo para obtener el pronóstico? Si no indicas una ciudad, Skylight usa IPinfo para estimar tu ubicación. Si el GPS está activado, Skylight redondea las coordenadas antes de enviarlas. El permiso se aplica a las nuevas pestañas hasta que desactives Open-Meteo en los ajustes de Clima.",
+    "meteoGPS": "¿Usar el GPS para los pronósticos de Open-Meteo? Skylight redondea tus coordenadas antes de enviarlas. Si el GPS falla, IPinfo estima tu ubicación.",
+    "weatherRetry": "Reintentar",
+    "weatherCityError": "Ciudad no encontrada",
+    "weatherKeyError": "Revisa tu clave de WeatherAPI",
+    "weatherLimit": "Límite de WeatherAPI alcanzado",
     "weatherUnavailable": "Tiempo no disponible",
     "enableOnlineWeather": "Activar el tiempo en línea",
     "firefoxAdaptiveText": "Usar el tema de Firefox",
@@ -233,7 +242,7 @@ const es = {
 
     // WeatherAPI
     "WeatherApiText": "Ingresa tu clave de WeatherAPI",
-    "WeatherApiSubtext": "Si hay un problema con la funcionalidad del clima",
+    "WeatherApiSubtext": "Necesaria para los pronósticos de WeatherAPI",
     "userAPI": "Tu clave de WeatherAPI",
     "LearnMoreButton": "Más información",
 

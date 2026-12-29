@@ -19,6 +19,15 @@ const en = {
     "disableSettingHint": "Turn off {setting} first.",
     "eitherSettingHint": "{first} or {second}",
     "classicWidgetsTitle": "Classic widgets",
+    "weatherSetup": "Set up weather",
+    "meteoTitle": "Use Open-Meteo",
+    "meteoHint": "Get a local forecast without an API key.",
+    "meteoConsent": "Allow Open-Meteo to receive your saved city or approximate coordinates for forecasts? Without a city, Skylight uses IPinfo to estimate your location. If GPS is enabled, Skylight rounds coordinates before sharing. This applies to future tabs until you turn off Open-Meteo in Weather settings.",
+    "meteoGPS": "Use GPS for Open-Meteo forecasts? Skylight rounds your coordinates before sharing them. If GPS fails, IPinfo estimates your location instead.",
+    "weatherRetry": "Try again",
+    "weatherCityError": "City not found",
+    "weatherKeyError": "Check your WeatherAPI key",
+    "weatherLimit": "WeatherAPI limit reached",
     "weatherUnavailable": "Weather unavailable",
     "enableOnlineWeather": "Enable online weather",
     "firefoxAdaptiveText": "Match Firefox theme",
@@ -307,7 +316,7 @@ const en = {
 
     // WeatherAPI
     "WeatherApiText": "Enter your WeatherAPI key",    // For 'WeatherAPI' string, only transliterate
-    "WeatherApiSubtext": "If the weather functionality isn't working",
+    "WeatherApiSubtext": "Required for WeatherAPI forecasts",
     "userAPI": "Your weatherAPI key",
     "LearnMoreButton": "Learn more",
 

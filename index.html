@@ -1402,17 +1402,20 @@
     <!-- -----------AI-Tools------------------ -->
     <div class="aiToolsCont" id="aiToolsCont">
 
-        <div class="hangno" id="aiToolsIcon" aria-labelledby="ai_tools">
-            <div class="icon">
+        <button type="button" class="hangno" id="aiToolsIcon" aria-labelledby="ai_tools" aria-expanded="false" aria-controls="toolsCont">
+            <span class="icon" aria-hidden="true">
                 <svg height="100%" viewBox="0 0 280 280" width="100%" xmlns="http://www.w3.org/2000/svg">
                     <path id="aiIcon" class="accentColor"
                         d="M152 178c0-14.359 11.641-26 26-26h76c14.359 0 26.275 11.76 23.393 25.827-10.238 49.97-49.596 89.328-99.566 99.566C163.76 280.275 152 268.359 152 254v-76Zm-24 5.26c0 23.163-28.006 34.764-44.385 18.385L8.782 126.811c-5.35-5.35-8.252-12.794-6.994-20.255 8.778-52.04 48.96-93.412 100.382-103.949C116.237-.275 128 11.641 128 26v157.26ZM0 214.74c0-23.163 28.006-34.764 44.385-18.385l83.609 83.609c.004.004.006.01.006.015a.02.02 0 0 1-.021.021H26c-14.36 0-26-11.641-26-26v-39.26ZM152 26c0-14.36 11.641-26 26-26h76c14.359 0 26 11.64 26 26v76c0 14.359-11.641 26-26 26h-76c-14.359 0-26-11.641-26-26V26Z" />
                 </svg>
-            </div>
-        </div>
+            </span>
+            <svg class="ai-tools-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+                <path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+        </button>
         <!-- --------tools-------- -->
 
-        <div class="toolsCont" id="toolsCont">
+        <nav class="toolsCont" id="toolsCont" aria-labelledby="ai_tools" inert>
             <!-- ---------------- -->
             <a href="https://chatgpt.com/">
                 <div class="tIcon">
@@ -1503,7 +1506,7 @@
                 </div>
                 <div class="tLabel" id="metaAI">Meta AI</div>
             </a>
-        </div>
+        </nav>
     </div>
     <span class="tooltip-text aiToolsTooltip" id="ai_tools">AI Tools</span>
 

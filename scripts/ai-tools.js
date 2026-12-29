@@ -25,7 +25,6 @@ const aiTools = aiToolsRaw.map(tool => ({
 
 // DOM Elements
 const aiToolName = document.getElementById("toolsCont");
-const shortcuts = document.getElementById("shortcutsContainer");
 const aiToolsIcon = document.getElementById("aiToolsIcon");
 const aiToolsSettingsModal = document.getElementById("aiToolsSettingsModal");
 const aiToolsSettingsOverlay = document.getElementById("aiToolsSettingsOverlay");
@@ -191,6 +190,7 @@ function createCustomToolLink(tool) {
     const label = document.createElement("div");
     label.className = "tLabel";
     label.textContent = tool.name;
+    link.title = tool.name;
 
     link.append(icon, label);
     return link;
@@ -474,6 +474,7 @@ function submitAIToolEditor() {
 
 // Function to show AI Tools settings modal
 function showAIToolsSettings() {
+    setAIToolsOpen(false);
     customToolsDraft = getCustomTools();
     closeAIToolEditor();
     updateAddToolButtonState();
@@ -513,52 +514,39 @@ function closeAIToolsSettings() {
     closeAIToolEditor();
 }
 
-// Function to toggle AI Tools panel
-let isAIToolsTransitioning = false;
+// Fit beside the compact cards when there is room. On phones and with
+// wrapped shortcuts, lift the flyout above the occupied rows instead.
+function positionAITools() {
+    if (!aiToolsCont.dataset.open) return;
+    const anchor = aiToolsIcon.getBoundingClientRect();
+    const rtl = aiToolsCont.matches(":dir(rtl)");
+    const panelHeight = aiToolName.offsetHeight;
+    let width = 268;
+    let bottom = anchor.top;
+    for (const item of document.querySelectorAll("#shortcutsContainer, #classicWidgets .classic-widget:not([hidden])")) {
+        const rect = item.getBoundingClientRect();
+        if (!rect.width || rect.top >= bottom || rect.bottom <= bottom - panelHeight - 12) continue;
+        const room = (rtl ? anchor.right - rect.right : rect.left - anchor.left) - 12;
+        if (room >= 224) width = Math.min(width, room);
+        else if (rect.top >= 120) bottom = rect.top;
+    }
+    aiToolName.style.setProperty("--ai-width", width + "px");
+    aiToolName.style.setProperty("--dock-clearance", (anchor.top - bottom) + "px");
+}
 
-function toggleAITools(event) {
-    if (isAIToolsTransitioning) return;
-    isAIToolsTransitioning = true;
-
-    const shortcutsCheckbox = document.getElementById("shortcutsCheckbox");
-    const isAIToolVisible = aiToolName.style.display === "flex";
-
-    // Prevent outside click handler from triggering
-    if (event) event.stopPropagation();
-
-    if (isAIToolVisible) {
-        // Hide AI Tool panel
-        if (shortcutsCheckbox.checked) {
-            shortcuts.style.display = "flex";
-        } else {
-            shortcuts.style.display = "none";
-        }
-
+// AI Tools is a separate layer. Only the shortcut controller owns the dock.
+// The same state drives the transition, keyboard shortcuts and accessibility.
+function setAIToolsOpen(open) {
+    if (open === (aiToolsCont.dataset.open === "true")) return;
+    aiToolsIcon.setAttribute("aria-expanded", String(open));
+    aiToolName.inert = !open;
+    if (open) {
+        aiToolName.scrollTop = 0;
+        aiToolsCont.dataset.open = "true";
+        positionAITools();
+    } else {
         delete aiToolsCont.dataset.open;
         aiToolName.classList.remove("show-shortcut-numbers");
-        aiToolName.style.opacity = "0";
-        aiToolName.style.gap = "0";
-        aiToolName.style.transform = "translateX(-100%)";
-
-        setTimeout(() => {
-            aiToolName.style.display = "none";
-            isAIToolsTransitioning = false;
-        }, 500);
-    } else {
-        // Show AI Tool panel
-        shortcuts.style.display = "none";
-        aiToolName.style.display = "flex";
-        aiToolsCont.dataset.open = "true";
-
-        requestAnimationFrame(() => {
-            aiToolName.style.opacity = "1";
-            aiToolName.style.transform = "translateX(0)";
-        });
-
-        setTimeout(() => {
-            aiToolName.style.gap = "12px";
-            isAIToolsTransitioning = false;
-        }, 300);
     }
 }
 
@@ -567,20 +555,28 @@ document.addEventListener("DOMContentLoaded", function () {
     // Apply saved settings
     applyAIToolsSettings();
 
-    // Allow horizontal scrolling with the mouse wheel
-    aiToolsCont.addEventListener("wheel", (event) => {
-        // Check if the container is scrollable in x-axis
-        if (aiToolsCont.scrollWidth > aiToolsCont.clientWidth) {
-            if (event.deltaY !== 0) {
-                event.preventDefault(); // Prevent vertical scrolling
-                // Apply the deltaY from the wheel event to horizontal scroll
-                aiToolsCont.scrollLeft += event.deltaY;
-            }
+    aiToolsIcon.addEventListener("click", () => {
+        if (!aiToolName.querySelector("a[data-shortcut]")) {
+            showAIToolsSettings();
+            return;
         }
-    }, { passive: false });
+        setAIToolsOpen(aiToolsCont.dataset.open !== "true");
+    });
 
-    // AI Tools icon click handler
-    aiToolsIcon.addEventListener("click", toggleAITools);
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || aiToolsCont.dataset.open !== "true") return;
+        event.preventDefault();
+        setAIToolsOpen(false);
+        aiToolsIcon.focus({preventScroll: true});
+    });
+    const dismissOutside = event => {
+        if (!aiToolsCont.contains(event.target)) setAIToolsOpen(false);
+    };
+    document.addEventListener("click", dismissOutside, true);
+    document.addEventListener("focusin", dismissOutside);
+    window.addEventListener("resize", positionAITools);
+    window.addEventListener("scroll", positionAITools, {passive:true});
+    window.addEventListener("mynt-layout", () => setAIToolsOpen(false));
 
     // AI Tools icon right-click handler
     aiToolsIcon.addEventListener("contextmenu", function (e) {
@@ -725,6 +721,7 @@ document.addEventListener("DOMContentLoaded", function () {
             saveDisplayStatus("aiToolsDisplayStatus", "flex");
             aiToolsEditField.classList.remove("inactive");
         } else {
+            setAIToolsOpen(false);
             aiToolsCont.style.display = "none";
             saveDisplayStatus("aiToolsDisplayStatus", "none");
             aiToolsEditField.classList.add("inactive");
@@ -740,11 +737,4 @@ document.addEventListener("DOMContentLoaded", function () {
         aiToolsEditField.classList.add("inactive");
     }
 
-    // Collapse when clicking outside toolsCont (but not if settings modal is open)
-    document.addEventListener("click", (event) => {
-        const isSettingsModalOpen = aiToolsSettingsModal.style.display === "block";
-        if (!aiToolName.contains(event.target) && aiToolName.style.display === "flex" && !isSettingsModalOpen) {
-            toggleAITools();
-        }
-    });
 });

@@ -12,7 +12,12 @@ const en = {
     "generatePalette": "Generate from primary",
     "loadPalette": "Load saved palette",
     "paletteContrast": "Low contrast. Try changing the text or background color.",
-    "classicBackdropText": "Waterfall background in Classic",
+    "classicBackdropText": "Waterfall background",
+    "selectWallpaperHint": "Select a custom wallpaper first.",
+    "shortcutMinimumHint": "Keep at least one shortcut.",
+    "enableSettingHint": "Turn on {setting} first.",
+    "disableSettingHint": "Turn off {setting} first.",
+    "eitherSettingHint": "{first} or {second}",
     "classicWidgetsTitle": "Classic widgets",
     "weatherUnavailable": "Weather unavailable",
     "enableOnlineWeather": "Enable online weather",
@@ -259,7 +264,7 @@ const en = {
 
     // Quotes
     "motivationalQuotesText": "Motivational Quotes",
-    "motivationalQuotesInfo": "Show quotes below the searchbar",
+    "motivationalQuotesInfo": "Quotes and search engine buttons share the space below the search bar.",
     "newQuoteOnRefreshText": "Daily Quote",
     "newQuoteOnRefreshInfo": "Show one quote per day instead of refreshing each time",
 

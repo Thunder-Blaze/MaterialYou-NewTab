@@ -1,9 +1,8 @@
 /* Material You New Tab · GPL-3.0
-   Classic uses the native clock, weather and search. Dashboard cards keep
-   their own grid and wallpaper choices. */
+   The backdrop and native header are shared by Classic and saved dashboards. */
 #menuButton > .settings-gear { display: none; }
 
-body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBackdropToggle:checked) {
+body[data-bg="color"]:has(#classicBackdropToggle:checked) {
     --classic-shadow: 0 6px 24px #0f17271c;
     --classic-edge: inset 0 0 0 1px #fff6;
 
@@ -96,7 +95,7 @@ body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBackdropToggle:checked) {
 
 /* Coordinate the default blue preset with the waterfall on the home page,
    shortcuts and Settings. Switching palettes or backgrounds lifts the tint. */
-body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBackdropToggle:checked):has(#dfChecked:checked) {
+body[data-bg="color"]:has(#classicBackdropToggle:checked):has(#dfChecked:checked) {
     --bg-color-blue: #c2d3e4;
     --accentLightTint-blue: #d4dfed;
     --textColorDark-blue: #101824;
@@ -116,7 +115,7 @@ body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBackdropToggle:checked):h
 
 /* The existing dark theme inverts color-mode pages. Keep the wallpaper
    and the white lettering over it in their original color space. */
-html:not(.black-theme) body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBackdropToggle:checked):is(
+html:not(.black-theme) body[data-bg="color"]:has(#classicBackdropToggle:checked):is(
     :has(#themeSegment[data-active="dark"]),
     [sysTheme="systemDark"]:has(#themeSegment[data-active="system"])
 ) {
@@ -131,7 +130,7 @@ html:not(.black-theme) body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBa
     & #searchbar { background-color: color-mix(in srgb, var(--accentLightTint-blue) 85%, transparent); }
 }
 
-.mynt-dashboard #classicBackdropField, body[data-bg="wallpaper"] #classicBackdropField { display: none; }
+body[data-bg="wallpaper"] #classicBackdropField { display: none; }
 .black-theme #menuButton > .settings-gear { color: var(--darkerColor-blue); }
 
 /* A single dial at every size. Keep tick marks, hands, centre and seconds
@@ -158,7 +157,7 @@ html:not(.black-theme) body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBa
     background: radial-gradient(circle closest-side, var(--accentLightTint-blue) 34%, var(--darkerColor-blue) 40%);
 }
 
-body:not(.mynt-dashboard) {
+body {
     & .ttteexxtt { text-align: center; }
     & #userText, & #date { margin-inline: auto; max-width: 100%; overflow-wrap: anywhere; }
     & #userText {
@@ -196,6 +195,9 @@ body:not(.mynt-dashboard) {
 @media (min-width: 1001px) {
     body:not(.mynt-dashboard) {
         display: flex;
+        & .centerDiv { padding: 0 0 clamp(26px, 7vh, 86px); margin: auto; }
+    }
+    body:where(:not(.mynt-dashboard), .board-native) {
         & .centerDiv {
             position: relative;
             display: grid;
@@ -203,10 +205,8 @@ body:not(.mynt-dashboard) {
             align-items: center;
             justify-content: space-between;
             width: min(87%, 1650px);
-            padding: 0 0 clamp(26px, 7vh, 86px);
-            margin: auto;
         }
-        & .leftDiv, & .rightDiv { transform: none; margin: 0; }
+        & #leftDiv, & #rightDiv { transform: none; margin: 0; }
         & .leftDiv { position: relative; }
         & :is(#analogClock, #digitalClock) {
             width: clamp(228px, 18vw, 282px);
@@ -228,13 +228,14 @@ body:not(.mynt-dashboard) {
 @media (min-width: 501px) and (max-width: 1000px) {
     body:not(.mynt-dashboard) {
         display: flex;
+        & .centerDiv { padding: 60px 0 94px; margin: auto; }
+    }
+    body:where(:not(.mynt-dashboard), .board-native) {
         & .centerDiv {
             display: flex;
             flex-direction: column;
             align-items: center;
             width: min(640px, 94vw);
-            padding: 60px 0 94px;
-            margin: auto;
         }
         & #leftDiv, & #rightDiv {
             margin: 0;
@@ -269,11 +270,12 @@ body:not(.mynt-dashboard) {
 @media (max-width: 500px) {
     body:not(.mynt-dashboard) {
         padding-top: 0;
+        & .centerDiv { margin: 0 auto; padding: clamp(62px, 9vh, 100px) 0 98px; }
+    }
+    body:where(:not(.mynt-dashboard), .board-native) {
         & .centerDiv {
             display: grid;
             width: min(92vw, 420px);
-            margin: 0 auto;
-            padding: clamp(62px, 9vh, 100px) 0 98px;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             grid-template-areas: "clock sky" "greeting greeting" "search search" "weather weather";
             gap: 16px;
@@ -291,7 +293,7 @@ body:not(.mynt-dashboard) {
             bottom: auto;
         }
         & #rightDiv #hideWeather .rAndakar { grid-area: sky; }
-        & .centerDiv:has(.weather-hidden) .clock {
+        & .centerDiv:has(.weather-hidden) .clock, &.board-no-weather .centerDiv .clock {
             grid-column: 1 / -1;
             width: min(51vw, 210px);
         }
@@ -312,6 +314,7 @@ body:not(.mynt-dashboard) {
         & #hideWeather .lrectangle { grid-area: weather; height: 166px; }
         & #motivationalQuotesCont { display: none; }
         & #menuButton { scale: none; width: 44px; height: 44px; }
+        &.board-no-clock .centerDiv { grid-template-areas: "sky sky" "search search" "weather weather"; }
     }
 }
 

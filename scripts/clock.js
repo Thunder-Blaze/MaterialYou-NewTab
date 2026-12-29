@@ -79,7 +79,8 @@ function initializeClock() {
 
     function initializeClockType() {
         const savedClockType = localStorage.getItem("clocktype");
-        clocktype = savedClockType ? savedClockType : "analog"; // Default to "analog" if nothing is saved
+        clocktype = savedClockType === "digital" || (!savedClockType && localStorage.getItem("digitalCheckboxState") === "checked")
+            ? "digital" : "analog";
         localStorage.setItem("clocktype", clocktype); // Ensure it's set in local storage
     }
 
@@ -524,9 +525,9 @@ function initializeClock() {
             updatedigiClock();
         });
 
-        loadCheckboxState("digitalCheckboxState", digitalCheckbox);
+        digitalCheckbox.checked = clocktype === "digital";
         loadCheckboxState("hourcheckboxState", hourcheckbox);
-        loadActiveStatus("timeformatField", timeformatField);
-        loadActiveStatus("greetingField", greetingField);
+        timeformatField.classList.toggle("inactive", !digitalCheckbox.checked);
+        greetingField.classList.toggle("inactive", !digitalCheckbox.checked);
     });
 }

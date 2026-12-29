@@ -1,6 +1,6 @@
 """Verify the quiet new-tab surface separately from the settings and edit modes."""
 from playwright.sync_api import expect, sync_playwright
-from browser_smoke import open_page
+from browser_smoke import ROOT, open_page
 from dashboard import click
 
 
@@ -85,7 +85,7 @@ def check_classic(browser):
     expect(page.locator("#searchQ")).to_be_focused()
     expect(page.locator("#searchbar")).to_have_css("outline-width", "3px")
     page.locator("#menuButton").click()
-    toggle = page.get_by_label("Waterfall background in Classic")
+    toggle = page.get_by_label("Waterfall background")
     toggle.uncheck()
     assert "classic-waterfall.webp" not in backdrop(page)
     page.reload()
@@ -98,6 +98,70 @@ def check_classic(browser):
     expect(page.locator("#lightThemed")).to_have_attribute("aria-pressed", "true")
     assert "classic-waterfall.webp" in backdrop(page)
     page.evaluate("document.body.dataset.bg = 'wallpaper'")
+    assert "classic-waterfall.webp" not in backdrop(page)
+    assert not errors,errors
+    page.close()
+
+
+def check_custom_backdrop(browser):
+    page, _, errors = open_page(browser,settings={"hideWeatherVisible":"false","weatherLocation":"Test City"})
+    page.emulate_media(reduced_motion="reduce")
+    expect(page.locator("#classicWidgets")).to_be_visible()
+    scene = backdrop(page)
+    assert "classic-waterfall.webp" in scene
+    page.locator("#menuButton").click()
+    page.locator("#openGallery").click()
+    click(page, "Add Custom widget")
+    expect(page.locator("#boardBar")).to_be_visible()
+    assert backdrop(page) == scene
+    click(page, "Save")
+    card = page.locator('mynt-widget[data-type="custom"]')
+    expect(card).to_be_visible()
+    assert backdrop(page) == scene
+    page.reload()
+    expect(card).to_be_visible()
+    assert backdrop(page) == scene
+    for width in [1440, 1100, 1001, 1000, 820, 580, 501, 500, 390, 320]:
+        page.set_viewport_size({"width": width, "height": 820})
+        page.evaluate("document.fonts.ready")
+        bounds = page.evaluate("""() => {
+            const parts = ['#analogClock','#userText','#date','.lrectangle','.rAndakar',
+                '#searchbar','#widgetGrid','#menuButton'].map(q=>document.querySelector(q).getBoundingClientRect());
+            const separate = (a,b) => a.bottom <= b.top+1 || b.bottom <= a.top+1 ||
+                a.right <= b.left+1 || b.right <= a.left+1;
+            return {
+                fit: document.documentElement.scrollWidth <= innerWidth+1,
+                visible: parts.every(a=>a.width && a.height && a.left>=-1 && a.right<=innerWidth+1),
+                apart: parts.every((a,i)=>parts.slice(i+1).every(b=>separate(a,b)))
+            };
+        }""")
+        assert all(bounds.values()),(width,bounds)
+    page.locator("#menuButton").click()
+    toggle = page.locator("#classicBackdropToggle")
+    toggle.uncheck()
+    assert "classic-waterfall.webp" not in backdrop(page)
+    page.keyboard.press("Escape")
+    click(page,"Switch dashboard")
+    click(page,"Classic")
+    expect(card).to_have_count(0)
+    assert "classic-waterfall.webp" not in backdrop(page)
+    page.locator("#menuButton").click()
+    toggle.check()
+    page.keyboard.press("Escape")
+    assert backdrop(page) == scene
+    page.locator("#imageUpload").set_input_files(ROOT / "favicon/icon128.png")
+    # The wallpaper controller swaps the image element after decoding.
+    ready = """() => {
+        const image = document.querySelector('#bg-img');
+        return document.body.dataset.bg === 'wallpaper' && image.complete && image.naturalWidth === 128;
+    }"""
+    page.wait_for_function(ready)
+    click(page,"Switch dashboard")
+    click(page,"My dashboard")
+    expect(card).to_be_visible()
+    page.reload()
+    expect(card).to_be_visible()
+    page.wait_for_function(ready)
     assert "classic-waterfall.webp" not in backdrop(page)
     assert not errors,errors
     page.close()
@@ -130,7 +194,7 @@ def check_layout(browser):
     click(page,"Productivity")
     click(page,"Create dashboard")
     ordinary_tab(page)
-    assert "classic-waterfall.webp" not in backdrop(page)
+    assert "classic-waterfall.webp" in backdrop(page)
     for name in ["#analogClock","#userText","#location","#searchQ","#shortcutsContainer","#widgetGrid"]:
         expect(page.locator(name)).to_be_visible()
     assert queries == ["Test City"],queries
@@ -176,4 +240,5 @@ if __name__ == "__main__":
             with engine.launch() as browser:
                 check_classic(browser)
                 check_layout(browser)
+                check_custom_backdrop(browser)
                 print(engine.name,"home, settings, and original widgets passed",flush=True)

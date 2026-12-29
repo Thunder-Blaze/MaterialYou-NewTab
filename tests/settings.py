@@ -209,6 +209,54 @@ def check_dependencies(browser):
     page.close()
 
 
+def check_locked_settings(browser):
+    page, _, errors = open_page(browser,settings={"searchsuggestionscheckboxState":"checked"})
+    page.emulate_media(reduced_motion="reduce")
+    open_settings(page)
+    for row, dependency in [
+        ("adaptiveIconField", "Shortcuts or Most Visited"),
+        ("aiToolsEditField", "AI Tools"),
+        ("timeformatField", "Digital Clock"),
+        ("greetingField", "Digital Clock"),
+        ("proxyField", "Proxy Bypass"),
+        ("quotesToggle", "Hide Search Engines"),
+    ]:
+        hint = page.locator("#" + row + "Reason")
+        expect(hint).to_be_visible()
+        expect(hint).to_contain_text(dependency)
+    jump(page, "Motivational Quotes")
+    reason = page.locator("#quotesToggleReason")
+    expect(reason).to_be_focused()
+    expect(reason).to_be_in_viewport()
+    quotes = page.locator("#motivationalQuotesCheckbox")
+    switch = page.locator("#shortcut_switchcheckbox")
+    expect(quotes).to_be_disabled()
+    expect(quotes).not_to_be_checked()
+    switch.press("Space")
+    expect(reason).to_be_hidden()
+    expect(quotes).to_be_checked()
+    expect(page.locator("#motivationalQuotesCont")).to_be_visible()
+    quotes.press("Space")
+    switch.press("Space")
+    expect(reason).to_be_visible()
+    switch.press("Space")
+    expect(quotes).not_to_be_checked()
+    expect(page.locator("#search-with-container")).to_be_hidden()
+    page.locator("#digitalCheckbox").press("Space")
+    expect(page.locator("#greetingFieldReason")).to_be_hidden()
+    expect(page.locator("#timeformatFieldReason")).to_be_hidden()
+    page.locator("#shortcutsCheckbox").press("Space")
+    expect(page.locator("#adaptiveIconFieldReason")).to_be_hidden()
+    page.locator("#aiToolsCheckbox").press("Space")
+    expect(page.locator("#aiToolsEditFieldReason")).to_be_hidden()
+    page.reload()
+    open_settings(page)
+    expect(quotes).not_to_be_checked()
+    expect(reason).to_be_hidden()
+    assert not errors, errors
+    page.close()
+
+
 def check_subdialogs(browser):
     page, _, errors = open_page(browser, settings={"searchsuggestionscheckboxState": "checked"})
     page.emulate_media(reduced_motion="reduce")
@@ -309,7 +357,7 @@ if __name__ == "__main__":
         for engine in (playwright.chromium, playwright.firefox):
             browser = engine.launch()
             try:
-                for check in (check_navigation, check_editor, check_shortcut_order, check_dependencies,
+                for check in (check_navigation, check_editor, check_shortcut_order, check_dependencies, check_locked_settings,
                               check_subdialogs, check_location, check_appearance):
                     check(browser)
                     print(f"{engine.name} {check.__name__} passed", flush=True)

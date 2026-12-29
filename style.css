@@ -2044,7 +2044,13 @@ body #bookmarkButton.bookmark-button.rotate {
 	background: none;
 }
 
-#bookmarkRecentCountRow.disabled {
+#bookmarkRecentCountRow.disabled #recentCount {
+	white-space: normal;
+	overflow-wrap: anywhere;
+	font-size: .82rem;
+}
+
+#bookmarkRecentCountRow.disabled .bookmark-stepper {
 	opacity: 0.45;
 	pointer-events: none;
 }

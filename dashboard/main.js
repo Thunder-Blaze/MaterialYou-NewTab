@@ -4,6 +4,7 @@ import {catalog, presets, preset, tile, fonts, install, share, validatePack, par
 import {el, button, action, field, input, range, row, show, dialog, announce, preview, download, readPack} from "./ui.js";
 import {glyph} from "./icons.js";
 import {studioArt} from "./art.js";
+import {searchRequirement} from "./requirements.js";
 
 const grid = document.getElementById("widgetGrid");
 const toolbar = document.getElementById("boardBar");
@@ -444,8 +445,6 @@ function layoutSettings() {
     const shortcuts = input("checkbox",draft.shortcuts);
     const engines = input("checkbox",draft.engines !== false);
     const classic = input("checkbox",originals(draft));
-    engines.disabled = !search.checked;
-    search.onchange = () => engines.disabled = !search.checked;
     const font = el("select");
     for (const value of Object.keys(fonts)) font.add(new Option(value,value));
     font.value = draft.font;
@@ -460,7 +459,8 @@ function layoutSettings() {
             }
         });
     });
-    body.append(field("Dashboard name",name),field("Search",search),field("Search engines",engines),field("Shortcuts",shortcuts),
+    body.append(field("Dashboard name",name),field("Search",search),field("Search engines",engines),
+        searchRequirement(search, engines, "layoutSearchHint"),field("Shortcuts",shortcuts),
         field("Original clock and weather",classic),
         field("Typeface",font),range("Spacing",gap,8,32,v => gap=v),
         reset,

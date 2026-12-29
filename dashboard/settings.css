@@ -96,6 +96,34 @@ body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden
 }
 
 #menuBar .sectionInner .texts { min-width: 0; overflow-wrap: anywhere; }
+#menuBar .ttcont.inactive:has(.setting-reason) {
+    opacity: 1;
+    pointer-events: auto;
+}
+#menuBar .ttcont.inactive > [inert] { opacity: .45; }
+#shortcutLimitHint:not([hidden]) { margin-bottom: 12px; }
+#menuBar .setting-reason:not([hidden]) {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    width: fit-content;
+    margin-block-start: 6px;
+    padding: 6px 9px;
+    border-radius: 12px;
+    font-size: .82rem;
+    line-height: 1.45;
+    color: var(--textColorDark-blue);
+    background: color-mix(in srgb, var(--darkerColor-blue) 12%, transparent);
+}
+#menuBar .setting-reason::before {
+    content: "";
+    flex: none;
+    width: 15px;
+    height: 15px;
+    margin-block-start: 2px;
+    background: currentColor;
+    mask: url("../svgs/setting-lock.svg") center / contain no-repeat;
+}
 #menuBar .sectionChevron { flex: none; }
 #menuBar #menuCloseButton:focus-visible { width: 100%; }
 #menuBar #menuCloseButton:focus-visible::after {

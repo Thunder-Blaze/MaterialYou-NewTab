@@ -55,7 +55,9 @@ Classic keeps the center of the waterfall in view. The clock and search stay whe
 | **Focus timer** | Start or pause with one click. Open the timer to change session lengths or take a break. |
 | **Quick notes** | Read the first line of a note, then open the notebook to type, pin or switch notes. Changes save locally. |
 
-Open **Settings → Classic widgets** to add **Calendar** or **Year progress**, or hide any of the five. Turning off the entire row leaves your saved data intact. Select the greeting to edit it. Choose **Appearance** to change the theme, upload a wallpaper or switch off **Waterfall background in Classic**.
+Open **Settings → Classic widgets** to add **Calendar** or **Year progress**, or hide any of the five. Turning off the entire row leaves your saved data intact. Select the greeting to edit it. **Settings → Appearance** controls the theme and background across Classic and all dashboards. Turn off **Waterfall background** for a solid color, or upload your own image.
+
+When a setting depends on another option, a lock and a short explanation show what to change. For example, turn on **Hide Search Engines** to make room for **Motivational Quotes** under the search bar.
 
 ## Widget gallery
 

@@ -65,7 +65,8 @@ test("every supported locale is selectable, importable and has new settings and 
         "systemLanguage", "editPalette", "palette_primary", "palette_secondary", "palette_background",
         "palette_accent", "palette_text", "palette_highlight", "generatePalette", "loadPalette",
         "paletteContrast", "firefoxAdaptiveText", "classicBackdropText", "classicWidgetsTitle", "weatherUnavailable",
-        "enableOnlineWeather", "fallbackProxyText", "GPSDisclaimer"
+        "enableOnlineWeather", "fallbackProxyText", "GPSDisclaimer", "enableSettingHint", "disableSettingHint",
+        "eitherSettingHint", "selectWallpaperHint", "shortcutMinimumHint"
     ];
     for (const name of locales) {
         const { code, data } = parseLocale(read("locales/" + name), name);

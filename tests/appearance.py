@@ -111,6 +111,7 @@ def check_wallpapers(browser):
     page, _, errors = open_page(browser, settings={"selectedTheme": "green"})
     page.emulate_media(color_scheme="light", reduced_motion="reduce")
     panel = open_panel(page)
+    expect(panel.locator("#wallpaperRequirement")).to_have_text("Select a custom wallpaper first.")
     remote = []
     page.on("request", lambda req: remote.append(req.url) if req.url.startswith("https://") and
             not req.url.startswith("https://mynt.test/") else None)
@@ -129,6 +130,7 @@ def check_wallpapers(browser):
     assert sorted(panel.locator("h4").all_text_contents()) == ["Evening", "Sun & <b>sky</b>"]
     assert page.evaluate("document.body.dataset.bg === 'color'")
     act(panel, "Use Day.png for both modes")
+    expect(panel.locator("#wallpaperRequirement")).to_be_hidden()
     assert page.locator("#bg-img").evaluate("img => img.naturalWidth") == 20
     assert page.evaluate("localStorage.selectedTheme === 'green'")
     panel.get_by_label("Dark wallpaper").select_option(label="Night.png")

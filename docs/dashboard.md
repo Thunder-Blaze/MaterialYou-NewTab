@@ -20,7 +20,7 @@ The first three are on by default. Select a card to open it. Press **Escape** or
 
 ## Choose a starting layout
 
-Classic starts with a locally bundled waterfall background and dark controls. Your saved theme and any wallpaper you upload take priority. Clear an uploaded wallpaper to see the built-in scene again. For a solid color, turn off **Settings → Appearance → Waterfall background in Classic**. This switch leaves your other dashboards alone.
+Classic starts with a locally bundled waterfall background and dark controls. The background stays in place when you add cards, edit a dashboard or switch layouts. Your saved theme and any wallpaper you upload take priority. Clear an uploaded wallpaper to see the built-in scene again. For a solid color, turn off **Settings → Appearance → Waterfall background**. This preference applies to every layout.
 
 The analog clock greets you in the current language. Select the greeting to edit it. Clearing the text and leaving the field brings back the automatic greeting.
 

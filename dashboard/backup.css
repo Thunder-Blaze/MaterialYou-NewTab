@@ -1,0 +1,251 @@
+/* Loaded only when a backup or restore dialog opens. Keep actions legible
+   even when the current user palette has insufficient contrast. */
+#backupDialog {
+    --backup-surface: #f8faff;
+    --backup-ink: #202b3b;
+    --backup-muted: #48576c;
+    --backup-accent: #24589d;
+    --backup-action: #fff;
+    --backup-tint: #e3eeff;
+    --backup-soft: #edf2f9;
+    --backup-error: #a3261c;
+    color-scheme: light;
+    margin: auto;
+    border: 0;
+    border-radius: 28px;
+    width: min(540px, calc(100vw - 24px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    background: var(--backup-surface);
+    color: var(--backup-ink);
+    box-shadow: 0 20px 70px #0d1b3440;
+    font-size: .9rem;
+    line-height: 1.45;
+    text-align: start;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+:is(html.black-theme, html:has(.themeSegment[data-active="dark"]),
+    body[sysTheme="systemDark"]:has(.themeSegment[data-active="system"])) #backupDialog {
+    --backup-surface: #1b2431;
+    --backup-ink: #f0f4ff;
+    --backup-muted: #bfccde;
+    --backup-accent: #a5caff;
+    --backup-action: #102e53;
+    --backup-tint: #293f60;
+    --backup-soft: #273344;
+    --backup-error: #ffb4a8;
+    color-scheme: dark;
+}
+
+#backupDialog::backdrop {
+    background: #0d172d80;
+    backdrop-filter: blur(4px);
+}
+
+#backupDialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+#backupDialog [hidden] { display: none; }
+
+#backupDialog .backup-header { padding: 24px 26px 12px; }
+
+#backupDialog h2 {
+    font-size: 1.44rem;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    margin-block-end: 8px;
+    font-weight: 600;
+}
+
+#backupDialog p { color: var(--backup-muted); }
+
+#backupDialog .backup-modes {
+    margin-block-start: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--backup-soft);
+    padding: 4px;
+    border-radius: 24px;
+}
+
+#backupDialog .backup-modes label { position: relative; }
+
+#backupDialog .backup-modes input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+#backupDialog .backup-modes span {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    height: 100%;
+    min-height: 40px;
+    padding: 6px;
+    border-radius: 22px;
+    font-weight: 500;
+}
+
+#backupDialog .backup-modes input:checked + span {
+    background: var(--backup-surface);
+    color: var(--backup-accent);
+    box-shadow: 0 1px 4px #0d172d20;
+}
+
+#backupDialog .backup-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 8px 26px 12px;
+}
+
+#backupDialog .backup-body:focus-visible {
+    outline: 2px solid var(--backup-accent);
+    outline-offset: -2px;
+}
+
+#backupDialog .backup-body strong, #backupDialog legend {
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+#backupDialog .backup-body p { margin-block-start: 5px; }
+#backupDialog .backup-body p + p { margin-block-start: 12px; }
+#backupDialog .backup-list { padding-inline-start: 22px; margin-block-start: 12px; }
+#backupDialog .backup-list li + li { margin-block-start: 4px; }
+
+#backupDialog fieldset {
+    min-width: 0;
+    border: 0;
+    margin-block: 18px 12px;
+}
+
+#backupDialog legend { margin-block-end: 6px; }
+
+#backupDialog .backup-choice {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 9px 12px;
+    min-height: 42px;
+    margin: 2px -4px;
+    cursor: pointer;
+    border-radius: 13px;
+}
+
+#backupDialog .backup-choice:has(input:disabled) {
+    color: var(--backup-muted);
+    cursor: default;
+}
+
+#backupDialog .backup-choice small {
+    margin-inline-start: auto;
+    flex-shrink: 0;
+}
+
+#backupDialog .backup-choice:has(input:enabled):hover,
+#backupDialog .backup-cancel:hover { background: var(--backup-soft); }
+
+#backupDialog .backup-choice:has(input:checked),
+#backupDialog .backup-choice:has(input:checked):hover { background: var(--backup-tint); }
+
+#backupDialog .backup-choice input {
+    flex: none;
+    width: 19px;
+    height: 19px;
+    accent-color: var(--backup-accent);
+    cursor: inherit;
+}
+
+#backupDialog .backup-note {
+    font-size: .82rem;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--backup-soft);
+}
+
+#backupDialog .backup-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 26px 20px;
+    border-block-start: 1px solid color-mix(in srgb, var(--backup-ink) 12%, transparent);
+}
+
+#backupDialog .backup-summary {
+    flex: 1 1 120px;
+    font-size: .8rem;
+}
+
+#backupDialog .backup-error:empty { display: none; }
+#backupDialog .backup-error { flex-basis: 100%; color: var(--backup-error); }
+
+#backupDialog button {
+    border: 0;
+    border-radius: 24px;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    min-height: 44px;
+    max-width: 100%;
+    background: transparent;
+    color: var(--backup-accent);
+}
+
+#backupDialog .backup-submit {
+    background: var(--backup-accent);
+    color: var(--backup-action);
+}
+
+#backupDialog .backup-submit:hover { filter: brightness(.92); }
+#backupDialog button:disabled { opacity: .55; cursor: default; }
+
+#backupDialog button:focus-visible,
+#backupDialog .backup-choice:has(input:focus-visible),
+#backupDialog .backup-modes input:focus-visible + span {
+    outline: 3px solid var(--backup-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 500px), (max-height: 560px) {
+    #backupDialog { border-radius: 22px; font-size: .85rem; max-height: calc(100dvh - 16px); }
+    #backupDialog .backup-header { padding: 16px 18px 8px; }
+    #backupDialog .backup-body { padding-inline: 18px; }
+    #backupDialog .backup-footer { padding: 10px 18px 14px; }
+    #backupDialog .backup-summary { flex-basis: 100%; }
+    #backupDialog button { padding-inline: 12px; }
+}
+
+@media (max-height: 420px) {
+    #backupDialog[open] { display: block; overflow-y: auto; overscroll-behavior: contain; }
+    #backupDialog .backup-body { overflow: visible; }
+}
+
+@media (forced-colors: active) {
+    #backupDialog button, #backupDialog .backup-modes input:checked + span {
+        border: 2px solid ButtonText;
+    }
+}
+#backupDialog .backup-panel select {
+    display: block;
+    width: 100%;
+    background: var(--backup-soft);
+    color: var(--backup-ink);
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid currentColor;
+    border-radius: 16px;
+    cursor: pointer;
+}

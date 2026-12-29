@@ -1,0 +1,38 @@
+{
+  "format": "mynt-layout",
+  "version": 1,
+  "name": "Kitchen garden",
+  "search": true,
+  "shortcuts": true,
+  "font": "serif",
+  "gap": 18,
+  "tiles": [
+    {
+      "type": "facts",
+      "width": 2,
+      "height": 1,
+      "opacity": 96,
+      "blur": 8,
+      "radius": 32,
+      "entries": [
+        ["Seedlings", "Turn a windowsill tray every few days so the stems grow towards light from different sides."],
+        ["Basil", "Pinch the tip just above a pair of leaves to encourage side shoots."],
+        ["Containers", "Use a pot with drainage holes and empty its saucer after watering."],
+        ["Mint", "Give mint its own pot. Its spreading stems take root wherever they touch moist soil."]
+      ]
+    },
+    {
+      "type": "vocabulary",
+      "width": 2,
+      "height": 1,
+      "opacity": 96,
+      "blur": 8,
+      "radius": 32,
+      "entries": [
+        ["cotyledon", "noun", "A seed leaf, part of the embryo in a seed.", "The two cotyledons opened before the first true leaves appeared."],
+        ["germinate", "verb", "To begin growing from a seed.", "Radishes germinate quickly in damp soil."],
+        ["tendril", "noun", "A slender plant structure that coils around a support.", "A pea tendril curled around the string."]
+      ]
+    }
+  ]
+}

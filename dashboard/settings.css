@@ -1,0 +1,281 @@
+/* Classic drawer only. Hidden pages leave the tab order as soon as they
+   start sliding out. Browsers without discrete transitions swap them directly. */
+#menuBar {
+    transition: opacity .4s, display .4s;
+    transition-behavior: allow-discrete;
+}
+
+#menuBar:not([inert]), #menuBar:not([inert]) #optCont {
+    opacity: 1;
+}
+
+#menuBar:not([inert]) :is(#menuCont, #optCont) {
+    transform: translateX(0);
+}
+
+#menuBar .page {
+    /* Keep the incoming page's height available to keyboard navigation even
+       while its contents are translated outside the scrollport. */
+    position: relative;
+    transition: transform .4s, opacity .3s, display .4s;
+    transition-behavior: allow-discrete;
+}
+
+#menuBar #overviewPage { --exit: -120%; }
+#menuBar #shortcutEditPage { --exit: 120%; }
+
+#menuBar .page[hidden] {
+    position: absolute;
+    inset-block-start: 0;
+    transform: translateX(var(--exit));
+    opacity: 0;
+}
+
+@starting-style {
+    #menuBar:not([inert]), #menuBar:not([inert]) #optCont { opacity: 0; }
+    #menuBar:not([inert]) :is(#menuCont, #optCont) { transform: translateX(100%); }
+    #menuBar .page:not([hidden]) {
+        transform: translateX(var(--exit));
+        opacity: 0;
+    }
+}
+
+/* The switch track is still painted by the original adjacent span. */
+#menuBar .switch input {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#menuButton:focus-visible,
+#menuBar :focus-visible,
+#menuBar .switch input:focus-visible + .toggle {
+    outline: 3px solid var(--textColorDark-blue);
+    outline-offset: 2px;
+}
+
+#menuButton:focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+#menuBar .sectionHeader { border-radius: 18px; }
+#menuBar #backButton { border-radius: 50%; padding: 5px; }
+#menuBar #backButton:dir(rtl) svg { transform: scaleX(-1); }
+#menuBar #opacitySlider:focus-visible { outline-offset: -4px; }
+body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden; }
+#menuBar #optCont { overscroll-behavior: contain; scroll-padding-block: 10px; }
+#menuBar #shortcutList :focus { scroll-margin-block-start: 52px; }
+#menuBar #settingsMoveShortcut {
+    display: block;
+    margin-block-start: 8px;
+    font-size: inherit;
+    font-style: normal;
+    text-align: start;
+}
+
+/* Leave room for longer translations, text zoom, and focus outlines. */
+#menuBar .section.expanded .sectionInner,
+#menuBar :is(.weatherOptions, .proxyOptions, .clockOptions, .shortcutsOptions, .mostVisitedOptions, .quotesOptions):not(.not-applicable) {
+    max-height: max-content;
+    interpolate-size: allow-keywords;
+}
+
+/* A direct jump to a child needs the final height now, before focus scrolls. */
+#menuBar .sectionInner:focus-within,
+#menuBar .sectionInner :is(.weatherOptions, .proxyOptions, .clockOptions, .shortcutsOptions, .mostVisitedOptions, .quotesOptions):focus-within {
+    transition-property: opacity;
+}
+
+#menuBar .sectionInner .texts { min-width: 0; overflow-wrap: anywhere; }
+#menuBar .sectionChevron { flex: none; }
+#menuBar #menuCloseButton:focus-visible { width: 100%; }
+#menuBar #menuCloseButton:focus-visible::after {
+    width: 100%;
+    opacity: 1;
+    padding-inline-end: 11px;
+    transform: translateX(0);
+}
+
+/* The title and finder share the existing 140px header, outside the scroll area. */
+#menuBar .topDiv { z-index: 1; }
+#menuBar .topDiv h1 {
+    inset-block: 12px auto;
+    font-size: 1.35rem;
+    transform: none;
+}
+
+#menuBar #settingsDismiss {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-block-start: 7px;
+    inset-inline-end: 14px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    color: var(--textColorDark-blue);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#menuBar #settingsDismiss::before, #menuBar #settingsDismiss::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 18px;
+    border-top: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+#menuBar #settingsDismiss::after { transform: rotate(-45deg); }
+#menuBar #settingsDismiss:hover { background: var(--accentLightTint-blue); }
+#menuBar .topDiv:has(.settingsFinder[hidden]) h1 { inset-block-start: 36px; }
+
+#menuBar .settingsFinder {
+    --settings-surface: var(--whitishColor-blue);
+    position: absolute;
+    z-index: 1;
+    inset-inline: var(--gap);
+    inset-block-start: 53px;
+    color: var(--textColorDark-blue);
+}
+
+.black-theme #menuBar .settingsFinder {
+    --settings-surface: var(--darkColor-dark);
+    color-scheme: dark;
+}
+
+#menuBar #settingsSearch {
+    height: 42px;
+    width: 100%;
+    padding-inline: 44px 18px;
+    border: none;
+    border-radius: 24px;
+    background: var(--settings-surface);
+    color: inherit;
+    font-size: 1rem;
+}
+
+#menuBar #settingsSearch::placeholder { color: inherit; opacity: .78; }
+#menuBar .settingsFinder kbd {
+    position: absolute;
+    inset-inline-end: 13px;
+    inset-block-start: 10px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    width: 22px;
+    line-height: 20px;
+    font-size: .8rem;
+    text-align: center;
+    opacity: .68;
+    pointer-events: none;
+}
+
+#menuBar .settingsFinder:focus-within kbd { display: none; }
+#menuBar #settingsSearch:not(:focus) { padding-inline-end: 42px; }
+#menuBar .settingsFinder::before, #menuBar .settingsFinder::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset-block-start: 12px;
+    inset-inline-start: 16px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+#menuBar .settingsFinder::after {
+    inset-block-start: 26px;
+    inset-inline-start: 27px;
+    width: 7px;
+    height: 0;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    transform: rotate(45deg);
+}
+
+#menuBar .settingsFinder:dir(rtl)::after { transform: rotate(-45deg); }
+
+#menuBar #settingsResults, #menuBar .settingsFinder [role=status]:not(:empty) {
+    margin-block-start: 8px;
+    padding: 6px;
+    max-height: min(380px, 55dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--settings-surface);
+    border-radius: 20px;
+    box-shadow: 0 5px 24px #0003;
+    scrollbar-width: thin;
+}
+
+#menuBar .settingsFinder [role=status]:not(:empty) { padding: 14px 18px; }
+#menuBar #settingsResults [role=option] {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+#menuBar #settingsResults small { opacity: .8; text-align: end; }
+#menuBar #settingsResults [role=option]:hover { background: var(--accentLightTint-blue); }
+#menuBar #settingsResults [aria-selected=true] {
+    background: var(--bg-color-blue);
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+    #menuBar .settingsFinder kbd { display: none; }
+    #menuBar #settingsSearch:not(:focus) { padding-inline-end: 18px; }
+}
+
+@media (max-height: 480px) {
+    #menuBar .topDiv { height: 85px; }
+    #menuBar #optCont { height: calc(100% - 85px); }
+    #menuBar .topDiv:not(:has(.settingsFinder[hidden])) h1 { display: none; }
+    #menuBar .topDiv:has(.settingsFinder[hidden]) h1 { inset-block-start: 12px; }
+    #menuBar .settingsFinder { inset-block-start: 7px; inset-inline-end: 64px; }
+    #menuBar .settingsFinder kbd { display: none; }
+    #menuBar #settingsSearch:not(:focus) { padding-inline-end: 18px; }
+}
+
+@media (forced-colors: active) {
+    #menuBar .switch .toggle {
+        forced-color-adjust: none;
+        background: Canvas;
+        box-shadow: inset 0 0 0 2px ButtonText;
+    }
+    #menuBar .switch .toggle::before { background: ButtonText; }
+    #menuBar .switch input:checked + .toggle { background: Highlight; }
+    #menuBar .switch input:checked + .toggle::before { background: HighlightText; }
+    #menuBar .switch input:focus-visible + .toggle { outline-color: Highlight; }
+    #menuButton {
+        forced-color-adjust: none;
+        background: ButtonText;
+        border-color: Canvas;
+        box-shadow: inset 0 0 0 4px ButtonText, inset 0 0 0 10px Canvas;
+    }
+    #menuButton:focus-visible { outline-color: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #menuBar, #menuBar *, #menuBar *::before, #menuBar *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}

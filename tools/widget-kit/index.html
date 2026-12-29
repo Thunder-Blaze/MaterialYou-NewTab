@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Widget kit · MYNT</title>
+    <link rel="stylesheet" href="../../dashboard/dashboard.css">
+    <link rel="stylesheet" href="./preview.css">
+    <script type="module" src="./preview.js"></script>
+</head>
+<body>
+    <header class="masthead">
+        <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="16" height="16" rx="5" fill="currentColor"/>
+            <circle cx="28" cy="8" r="8" fill="var(--pop)"/>
+            <path d="M0 20h6a10 10 0 0 1 10 10v6h-6A10 10 0 0 1 0 26Z" fill="var(--pop)"/>
+            <rect x="20" y="20" width="16" height="16" rx="5" fill="currentColor"/>
+        </svg>
+        <h1>MYNT <span>Widget kit</span></h1>
+        <a href="../../docs/widget-development.md" target="_blank" rel="noopener">Developer guide ↗</a>
+    </header>
+    <main>
+        <aside aria-label="Preview controls">
+            <div class="line">
+                <label for="widget">Widget</label>
+                <button id="open" type="button" class="quiet">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1H7L3 19ZM3 19h15l4-9"/></svg>
+                    Open pack
+                </button>
+                <input hidden type="file" id="pack" accept=".json,application/json" aria-label="Open a JSON pack">
+            </div>
+            <select id="widget" aria-describedby="description access">
+                <optgroup id="packChoices" label="Pack" hidden></optgroup>
+            </select>
+            <p id="problem" role="alert" hidden></p>
+            <p id="description"></p>
+            <span id="access"></span>
+            <button id="options" type="button" aria-expanded="false" aria-controls="settings">
+                Size and test settings
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="settings">
+                <hr>
+                <h2>Card size</h2>
+                <div class="sizes" role="group" aria-label="Size presets">
+                    <button type="button" id="narrow">Narrow</button>
+                    <button type="button" id="initial">Default</button>
+                    <button type="button" id="wide">Wide</button>
+                </div>
+                <div class="line">
+                    <label for="width">Width</label>
+                    <output for="width" id="widthLabel"></output>
+                </div>
+                <input type="range" id="width" min="230" max="1180" value="283">
+                <div class="line">
+                    <label for="height">Height</label>
+                    <output for="height" id="heightLabel"></output>
+                </div>
+                <input type="range" id="height" min="160" max="1080" value="338">
+                <hr>
+                <div class="line">
+                    <label for="count">Instances</label>
+                    <select id="count"><option>1</option><option>2</option><option>3</option></select>
+                </div>
+                <label class="line toggle">Dark mode <input type="checkbox" role="switch" id="dark"></label>
+                <label class="line toggle">Right-to-left <input type="checkbox" role="switch" id="rtl"></label>
+                <label class="line toggle">Block writes <input type="checkbox" role="switch" id="block"></label>
+            </div>
+        </aside>
+        <section class="workbench" aria-labelledby="previewTitle">
+            <div class="toolbar">
+                <h2 id="previewTitle">Preview</h2>
+                <button type="button" id="remount" title="Restart widgets and keep their data">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+                    Remount
+                </button>
+                <button type="button" id="clear" title="Restart widgets with empty storage">Clear data</button>
+            </div>
+            <div class="viewport" tabindex="0" role="region" aria-label="Widget previews">
+                <div id="tray"></div>
+            </div>
+            <div class="footnote">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+                <p id="message" role="status">Storage lives in memory. Switching widgets or reloading clears it.</p>
+            </div>
+            <noscript>Enable JavaScript to mount bundled widgets.</noscript>
+        </section>
+    </main>
+    <template id="instance">
+        <div class="instance">
+            <div class="line caption"><span></span><span class="bytes" title="Stored JSON in bytes">0 B</span></div>
+            <section class="board-ui widget-card">
+                <div class="board-row"><h3></h3></div>
+            </section>
+        </div>
+    </template>
+</body>
+</html>

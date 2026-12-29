@@ -1,0 +1,100 @@
+.appearance-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    overflow-wrap: anywhere;
+}
+.appearance-panel h3:not(:first-child) {
+    margin-block-start: 4px;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--outline);
+}
+.appearance-panel .board-field {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+}
+.appearance-panel .board-field:has(input[type=text]) { flex: 1 1 260px; }
+.appearance-panel .appearance-pair { gap: 12px; }
+.appearance-panel .appearance-pair .board-field {
+    display: grid;
+    flex: 1 1 210px;
+    grid-template-columns: minmax(0, 1fr);
+}
+.appearance-panel .appearance-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    max-height: 36dvh;
+    overflow: auto;
+    scrollbar-width: thin;
+    padding: 5px;
+}
+.appearance-panel .appearance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
+    gap: 12px;
+    margin-block-end: 6px;
+}
+.appearance-panel .appearance-tile { position: relative; min-width: 0; }
+.appearance-panel .appearance-image {
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    text-align: start;
+    padding: 4px 4px 9px;
+    border-radius: 18px;
+}
+.appearance-panel .appearance-image[aria-current=true] {
+    background: var(--ink);
+    color: var(--surface);
+}
+.appearance-panel .appearance-image img {
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    object-fit: cover;
+}
+.appearance-panel .appearance-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-inline-end: 6px;
+    font-size: .82rem;
+}
+.appearance-panel .appearance-swatch {
+    margin-inline-start: 6px;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--outline);
+}
+.appearance-panel .appearance-remove {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    background: var(--surface);
+    width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.15rem;
+}
+.appearance-panel .appearance-status { font-size: .85rem; }
+.appearance-panel .appearance-status[role=alert] { font-weight: 600; }
+.appearance-panel[aria-busy=true] { cursor: progress; }
+
+/* Undo Classic's dark-mode filter for the photo and its sampled color. */
+html:not(.black-theme):has(.themeSegment[data-active=dark],
+    body[sysTheme=systemDark] .themeSegment[data-active=system])
+    .appearance-panel :is(.appearance-image img, .appearance-swatch) {
+    filter: invert(1) hue-rotate(180deg);
+}
+@media (forced-colors: active) {
+    .appearance-panel .appearance-image[aria-current=true] { border: 2px solid Highlight; }
+    .appearance-panel .appearance-swatch { forced-color-adjust: none; }
+}

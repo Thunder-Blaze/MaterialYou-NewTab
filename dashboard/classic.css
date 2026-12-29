@@ -1,0 +1,607 @@
+/* Material You New Tab · GPL-3.0
+   Classic uses the native clock, weather and search. Dashboard cards keep
+   their own grid and wallpaper choices. */
+#menuButton > .settings-gear { display: none; }
+
+body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBackdropToggle:checked) {
+    --classic-shadow: 0 6px 24px #0f17271c;
+    --classic-edge: inset 0 0 0 1px #fff6;
+
+    &::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background: url("../images/classic-waterfall.webp") 48% center / cover no-repeat;
+    }
+
+    & .centerDiv, & #classicWidgets {
+        --classic-glass: color-mix(in srgb, var(--accentLightTint-blue) 78%, transparent);
+        --classic-chip: color-mix(in srgb, var(--whitishColor-blue) 65%, transparent);
+        color: var(--textColorDark-blue);
+    }
+
+    & .clock > svg, & .rAndakar > svg {
+        filter: drop-shadow(var(--classic-shadow));
+    }
+
+    & .clock .bgLightTint, & .rAndakar .bgLightTint {
+        fill: color-mix(in srgb, var(--accentLightTint-blue) 85%, transparent);
+        stroke: #fff5;
+        stroke-width: 1.5;
+    }
+
+    & .ttteexxtt {
+        color: white;
+        text-shadow: 0 1px 5px #071427c9, 0 3px 18px #08152373;
+    }
+
+    & :is(#userText, #date) { background-color: transparent; }
+    & #userText:is(:hover, :focus) { background: #1023376e; }
+
+    & .lrectangle, & #searchbar, & #search-with-container::before {
+        background: var(--classic-glass);
+        box-shadow: var(--classic-edge), var(--classic-shadow);
+        backdrop-filter: blur(22px);
+    }
+
+    & #searchbar {
+        background-color: color-mix(in srgb, var(--accentLightTint-blue) 59%, var(--whitishColor-blue) 32%);
+    }
+
+    & #search-with-container {
+        padding-inline: 5px;
+        gap: 6px;
+        margin-top: 17px;
+        margin-bottom: 5px;
+    }
+
+    & #search-with-container::before {
+        content: "";
+        position: absolute;
+        inset: -5px 0;
+        z-index: -1;
+        border-radius: 32px;
+    }
+
+    & #search-with-container .hint {
+        background-color: var(--classic-chip);
+        border-radius: 24px;
+    }
+
+    & #search-with-container .search-engine:not(:has(:checked)) { background-color: transparent; }
+    & #search-with-container :is(.search-engine:not(:has(:checked)),.hint):hover { background-color: var(--classic-chip); }
+    & #search-with-container .search-engine:has(:checked) { border-radius: 24px; }
+
+    & #search-with-container .searchEnginesContainer { gap: 2px; }
+    & #search-with-container .search-engine { padding-inline: 2px; }
+
+    & #menuButton {
+        display: grid;
+        place-items: center;
+        border: 0;
+        color: var(--darkColor-blue);
+        box-shadow: var(--classic-edge), var(--classic-shadow);
+        background-color: color-mix(in srgb, var(--accentLightTint-blue) 84%, transparent);
+        backdrop-filter: blur(16px);
+    }
+    & #menuButton > .settings-gear { display: block; pointer-events: none; }
+    & #menuButton:hover { background-color: var(--accentLightTint-blue); }
+    @media (prefers-reduced-motion: no-preference) {
+        & #menuButton > .settings-gear { transition: transform .35s var(--md-motion-decelerate); }
+        & #menuButton:hover > .settings-gear { transform: rotate(45deg); }
+    }
+}
+
+/* Coordinate the default blue preset with the waterfall on the home page,
+   shortcuts and Settings. Switching palettes or backgrounds lifts the tint. */
+body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBackdropToggle:checked):has(#dfChecked:checked) {
+    --bg-color-blue: #c2d3e4;
+    --accentLightTint-blue: #d4dfed;
+    --textColorDark-blue: #101824;
+    --darkColor-blue: #79344e;
+    --darkerColor-blue: #293c53;
+    & .centerDiv { --classic-chip: #fff8; }
+    & #second::after { background-color: #94405e; }
+    & #temp, & #search-with-container .hint { color: var(--textColorDark-blue); }
+    & #search-with-container { --picker-accent: var(--darkerColor-blue); }
+    & .tilesContainer .tiles, & .micIcon {
+        background-color: var(--classic-chip);
+        color: var(--textColorDark-blue);
+    }
+    & .location-icon { filter: brightness(0); }
+    & .tilesContainer .location:hover { background-color: color-mix(in srgb, var(--darkColor-blue) 18%, var(--accentLightTint-blue)); }
+}
+
+/* The existing dark theme inverts color-mode pages. Keep the wallpaper
+   and the white lettering over it in their original color space. */
+html:not(.black-theme) body:not(.mynt-dashboard)[data-bg="color"]:has(#classicBackdropToggle:checked):is(
+    :has(#themeSegment[data-active="dark"]),
+    [sysTheme="systemDark"]:has(#themeSegment[data-active="system"])
+) {
+    --classic-edge: inset 0 0 0 1px #0003;
+    --classic-shadow: 0 6px 22px #fff2;
+    &::before, & .ttteexxtt { filter: invert(1) hue-rotate(180deg); }
+    & .centerDiv, & #classicWidgets {
+        --classic-glass: color-mix(in srgb, var(--accentLightTint-blue) 70%, transparent);
+        --classic-chip: #151e3424;
+    }
+    & .clock .bgLightTint, & .rAndakar .bgLightTint { stroke: #0004; }
+    & #searchbar { background-color: color-mix(in srgb, var(--accentLightTint-blue) 85%, transparent); }
+}
+
+.mynt-dashboard #classicBackdropField, body[data-bg="wallpaper"] #classicBackdropField { display: none; }
+.black-theme #menuButton > .settings-gear { color: var(--darkerColor-blue); }
+
+/* A single dial at every size. Keep tick marks, hands, centre and seconds
+   on the same coordinate system, including very small phone clocks. */
+#analogClock .dial-marks {
+    color: color-mix(in srgb, var(--darkerColor-blue) 58%, var(--accentLightTint-blue));
+}
+
+#analogClock .centerPoint {
+    width: 6.6667%;
+    height: 6.6667%;
+}
+
+#analogClock .centerPoint .sui { width: 100%; height: 500%; top: -450%; border-radius: 99px; }
+#analogClock .centerPoint #hour { height: 400%; top: -350%; }
+#analogClock .centerPoint :is(#minute,#hour)::after { display: none; }
+#analogClock #second::after { width: 100%; height: 20%; top: -27%; }
+#analogClock .centerPoint::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    z-index: 10;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, var(--accentLightTint-blue) 34%, var(--darkerColor-blue) 40%);
+}
+
+body:not(.mynt-dashboard) {
+    & .ttteexxtt { text-align: center; }
+    & #userText, & #date { margin-inline: auto; max-width: 100%; overflow-wrap: anywhere; }
+    & #userText {
+        font-size: 1.85rem;
+        font-weight: 600;
+        line-height: 1.28;
+        margin-bottom: 3px;
+        max-height: 2.8em;
+        border-radius: 14px;
+        cursor: text;
+    }
+    & #userText:focus { outline: 2px solid currentColor; min-width: 65%; }
+    & #date { font-size: 1.06rem; }
+    & #searchQ { min-width: 0; color: var(--textColorDark-blue); font-size: 1.06rem; }
+    & #searchQ::placeholder { color: color-mix(in srgb, var(--textColorDark-blue) 79%, transparent); }
+    & #searchbar { height: 66px; border-radius: 40px; }
+    & #searchbar:has(#searchQ:focus-visible) {
+        outline: 3px solid var(--darkerColor-blue);
+        outline-offset: 3px;
+    }
+    & #searchbar.active:not(:focus-within) { outline-color: transparent; }
+    & .tilesContainer .location:focus-visible {
+        outline: 2px solid var(--textColorDark-blue);
+        outline-offset: 3px;
+    }
+    & #searchbar:has(.dropdown-content[style*="display: block"]) { z-index: 4; }
+    & #searchbar .searchIcon { width: 26px; height: 26px; margin-top: 20px; margin-inline-start: 20px; }
+    & #enterBtn { height: 46px; font-size: 1rem; padding-inline: 24px; }
+    & #rightDiv .topDiv .rAndakar { margin-inline-start: 22px; }
+    & #hideWeather.weather-hidden { display: none !important; }
+    & #hideWeather.weather-hidden + #searchbar { margin-top: 0; }
+}
+
+/* Allow the wallpaper to breathe between the two groups on wide displays. */
+@media (min-width: 1001px) {
+    body:not(.mynt-dashboard) {
+        display: flex;
+        & .centerDiv {
+            position: relative;
+            display: grid;
+            grid-template-columns: 300px min(640px, 52vw);
+            align-items: center;
+            justify-content: space-between;
+            width: min(87%, 1650px);
+            padding: 0 0 clamp(26px, 7vh, 86px);
+            margin: auto;
+        }
+        & .leftDiv, & .rightDiv { transform: none; margin: 0; }
+        & .leftDiv { position: relative; }
+        & :is(#analogClock, #digitalClock) {
+            width: clamp(228px, 18vw, 282px);
+            height: auto;
+            aspect-ratio: 1;
+            margin-inline: auto;
+        }
+        & .clock > svg { display: block; }
+        & .ttteexxtt { position: static; margin: 18px auto 0; width: 100%; }
+        & #rightDiv { width: 100%; padding: 0; }
+        & #rightDiv .topDiv { height: clamp(176px, 15vw, 196px); }
+        & #searchbar { margin-top: 22px; }
+        & .centerDiv:has(.clock-hidden-left) { grid-template-columns: min(640px, 86vw); justify-content: center; }
+    }
+}
+
+/* Smaller screens keep the same controls at readable sizes, without scaling
+   text and tap targets down with the original 640px desktop column. */
+@media (min-width: 501px) and (max-width: 1000px) {
+    body:not(.mynt-dashboard) {
+        display: flex;
+        & .centerDiv {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: min(640px, 94vw);
+            padding: 60px 0 94px;
+            margin: auto;
+        }
+        & #leftDiv, & #rightDiv {
+            margin: 0;
+            padding: 0;
+            top: auto;
+            transform: none;
+            scale: none;
+            width: 100%;
+        }
+        & #leftDiv:not(.clock-hidden-left) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4vw;
+            margin-bottom: 24px;
+        }
+        & #leftDiv.clock-hidden-left { display: none; }
+        & :is(#analogClock,#digitalClock) {
+            flex: none;
+            width: clamp(165px, min(28vw, 28vh), 230px);
+            height: auto;
+            aspect-ratio: 1;
+        }
+        & .ttteexxtt { position: static; display: block; margin: 0; min-width: 0; max-width: 300px; }
+        & #userText { font-size: clamp(1.5rem, 4vw, 1.85rem); }
+        & #hideWeather { height: clamp(158px, 25vw, 190px); }
+        & #rightDiv .topDiv .rAndakar { margin-inline-start: 16px; }
+        & #searchbar { margin-top: 18px; }
+    }
+}
+
+@media (max-width: 500px) {
+    body:not(.mynt-dashboard) {
+        padding-top: 0;
+        & .centerDiv {
+            display: grid;
+            width: min(92vw, 420px);
+            margin: 0 auto;
+            padding: clamp(62px, 9vh, 100px) 0 98px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-areas: "clock sky" "greeting greeting" "search search" "weather weather";
+            gap: 16px;
+        }
+        & #leftDiv, & #rightDiv, & #hideWeather:not(.weather-hidden) { display: contents; }
+        & :is(#analogClock,#digitalClock), & #rightDiv #hideWeather .rAndakar {
+            grid-area: clock;
+            justify-self: center;
+            position: relative;
+            margin: 0;
+            width: min(100%, 185px);
+            height: auto;
+            aspect-ratio: 1;
+            scale: none;
+            bottom: auto;
+        }
+        & #rightDiv #hideWeather .rAndakar { grid-area: sky; }
+        & .centerDiv:has(.weather-hidden) .clock {
+            grid-column: 1 / -1;
+            width: min(51vw, 210px);
+        }
+        & .ttteexxtt { grid-area: greeting; display: block; position: static; margin: 0 auto; width: 100%; }
+        & #userText { font-size: 1.55rem; line-height: 1.3; margin-bottom: 0; }
+        & #date { font-size: .96rem; }
+        & #searchbar, & #resultBox {
+            grid-area: search;
+            width: 100%;
+            margin: 0;
+            scale: none;
+        }
+        & #searchbar { height: 58px; }
+        & #searchbar .searchIcon { margin-top: 15px; margin-inline-start: 15px; }
+        & #searchQ { margin-inline-start: 53px; font-size: 1rem; }
+        & #resultBox { inset: 100% auto auto 0; margin-top: 6px; }
+        & #resultBox.show { transform: none; }
+        & #hideWeather .lrectangle { grid-area: weather; height: 166px; }
+        & #motivationalQuotesCont { display: none; }
+        & #menuButton { scale: none; width: 44px; height: 44px; }
+    }
+}
+
+#wIcon:empty,
+#hideWeather:not([data-state="ready"]) .wInfo::after {
+    background-color: var(--darkerColor-blue);
+    mask: url("../svgs/defaultWeather.svg") center / contain no-repeat;
+}
+
+#hideWeather:not([data-state="ready"]) {
+    & .cconnt, & #temp, & #wIcon { display: none; }
+    & .lrectangle { justify-content: center; }
+    & #conditionText { font-size: 1.2rem; text-align: center; white-space: normal; }
+    & .wInfo::after {
+        content: "";
+        width: 42%;
+        height: 42%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #analogClock .sui, #hideWeather .rAndakar, #analogClock > svg, #searchbar { transition: none; animation: none; }
+}
+
+/* Both rows participate in normal flow. Long shortcut collections can scroll
+   without covering a widget, search results or the Settings button. */
+body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 100dvh;
+    height: auto;
+    & .centerDiv {
+        flex: none;
+        margin-block: auto;
+        padding-block: clamp(62px, 8vh, 92px) clamp(30px, 4.5vh, 64px);
+    }
+    & #shortcuts-section { position: relative; inset: auto; margin: 0; flex: none; }
+    & #classicWidgets:has(+ #shortcuts-section[style*="display: flex"]) { margin-bottom: 0; }
+    & .centerDiv:has(.resultBox.show,.dropdown-content[style*="display: block"]) { z-index: 2; }
+}
+
+#classicWidgets:not([hidden]) {
+    container: classic-row / inline-size;
+    width: min(1240px, calc(100% - 202px));
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0 auto clamp(26px, 4vh, 54px);
+}
+
+.classic-widget:not([hidden]) {
+    --widget-accent: var(--darkerColor-blue);
+    --widget-on: var(--whitishColor-blue);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 1 1 176px;
+    max-width: 238px;
+    border-radius: 27px;
+    box-shadow: var(--classic-edge, inset 0 0 0 1px transparent), var(--classic-shadow, 0 3px 12px #1624380a);
+    background-color: var(--classic-glass, var(--accentLightTint-blue));
+    backdrop-filter: blur(22px);
+}
+
+body[data-bg="wallpaper"] .classic-widget {
+    background: color-mix(in srgb, var(--accentLightTint-blue) var(--transparency), transparent);
+}
+.classic-widget[data-type="pomodoro"] { --widget-accent: var(--darkColor-blue); }
+.black-theme .classic-widget {
+    --widget-on: var(--darkColor-blue);
+    --widget-accent: var(--darkerColor-blue);
+}
+body[data-bg="color"]:has(#classicBackdropToggle:checked):has(#dfChecked:checked) {
+    & .classic-widget[data-type="today"] { --widget-accent: #286156; }
+    & .classic-widget[data-type="notes"] { --widget-accent: #765332; }
+}
+
+.classic-widget button {
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    border: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-radius: inherit;
+    &:focus-visible { outline: 3px solid var(--widget-accent); outline-offset: 2px; }
+}
+.classic-open {
+    min-width: 0;
+    flex: 1;
+    gap: 13px;
+    text-align: start;
+    padding: 17px 20px;
+    height: 100%;
+}
+.classic-widget[data-type="pomodoro"] .classic-open { padding-inline-end: 4px; }
+.classic-mark {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--widget-accent);
+}
+.classic-year {
+    background: conic-gradient(currentColor var(--elapsed), color-mix(in srgb, currentColor 20%, transparent) 0);
+    border-radius: 50%;
+    mask: radial-gradient(closest-side, transparent 68%, black 71%);
+}
+.classic-day {
+    background: color-mix(in srgb, currentColor 16%, transparent);
+    border-block-start: 6px solid;
+    border-radius: 12px;
+    font-size: 1.28rem;
+    font-weight: bold;
+}
+.classic-copy { display: grid; gap: 2px; min-width: 0; flex: 1; line-height: 1.4; }
+.classic-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.classic-copy strong { font-size: .98rem; }
+.classic-value { opacity: .83; font-size: .83rem; }
+.classic-tally {
+    display: flex;
+    align-items: center;
+    justify-content: inherit;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+    &::after {
+        content: "";
+        width: 45%;
+        height: 6px;
+        border-radius: 8px;
+        background: linear-gradient(to right, var(--widget-accent) var(--complete),
+            color-mix(in srgb, var(--widget-accent) 22%, transparent) 0);
+    }
+    &:dir(rtl)::after { transform: scaleX(-1); }
+}
+.classic-value[role="timer"] {
+    font-size: 1.32rem;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.035em;
+    opacity: 1;
+}
+#classicTimerToggle {
+    flex: none;
+    justify-content: center;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    margin-inline-end: 15px;
+    color: var(--widget-on);
+    background: var(--widget-accent);
+    &.running .play, &:not(.running) .pause { display: none; }
+}
+@media (hover: hover) {
+    .classic-widget:hover { background-color: var(--accentLightTint-blue); }
+    #classicTimerToggle:hover { background-color: var(--textColorDark-blue); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .classic-widget { transition: background-color .2s; }
+    .classic-mark, #classicTimerToggle { transition: transform .2s var(--md-motion-decelerate); }
+    .classic-open:hover .classic-mark { transform: translateY(-2px); }
+    #classicTimerToggle:active { transform: scale(.92); }
+}
+@media (max-width: 900px) {
+    #classicWidgets:not([hidden]) { width: min(92%, 680px); gap: 10px; margin-bottom: 0; }
+    body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) #menuButton {
+        position: relative;
+        inset: auto;
+        align-self: flex-end;
+        margin: 12px var(--gap) 16px;
+    }
+}
+@media (min-width: 501px) and (max-width: 1000px) and (max-height: 850px) {
+    body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) {
+        & .centerDiv { padding-block: 50px 20px; }
+        & :is(#analogClock,#digitalClock) { width: clamp(150px, 24vh, 200px); }
+        & #hideWeather { height: clamp(158px, 22vh, 182px); }
+    }
+}
+@media (max-width: 500px) {
+    body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) .centerDiv { padding-block: 58px 16px; }
+    #classicWidgets:not([hidden]) { width: min(92vw, 420px); gap: 8px; }
+}
+@media (max-width: 500px) and (max-height: 750px) {
+    body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) {
+        & .centerDiv { padding-block: 48px 12px; gap: 10px; }
+        & :is(#analogClock,#digitalClock), & #rightDiv #hideWeather .rAndakar { max-width: max(110px, 19vh); }
+        & #userText { font-size: 1.35rem; min-height: 0; }
+        & #date { line-height: 1.25; }
+        & #hideWeather .lrectangle { height: 148px; padding-block: 12px; }
+    }
+}
+@media (max-width: 500px) and (max-height: 675px) {
+    body:not(.mynt-dashboard):has(#classicWidgets:not([hidden])) {
+        & .centerDiv { padding-block: 40px 10px; }
+        & #menuButton { margin-block: 6px 8px; }
+    }
+}
+@container classic-row (width < 704px) {
+    .classic-widget .classic-open { padding: 14px 11px; gap: 8px; }
+    .classic-mark { width: 36px; height: 36px; }
+    #classicTimerToggle { margin-inline-end: 10px; }
+}
+@container classic-row (width < 585px) {
+    .classic-widget:not([hidden]) { flex-basis: 27%; max-width: 158px; border-radius: 22px; }
+    .classic-widget .classic-open {
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 5px;
+        text-align: center;
+        width: 100%;
+    }
+    .classic-copy { flex: none; width: 100%; }
+    .classic-tally { justify-content: center; }
+    .classic-copy strong { font-size: .81rem; }
+    .classic-value { font-size: .72rem; }
+    .classic-value[role="timer"] { font-size: 1rem; }
+    .classic-widget[data-type="pomodoro"] .classic-mark { display: none; }
+    .classic-widget[data-type="pomodoro"] .classic-open { padding: 56px 5px 12px; }
+    #classicTimerToggle {
+        position: absolute;
+        top: 9px;
+        inset-inline: 0;
+        margin: auto;
+    }
+}
+
+#classicWidgetSettings {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    & summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px;
+        border-radius: 14px;
+        cursor: pointer;
+    }
+    & summary::-webkit-details-marker { display: none; }
+    & summary::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        margin: -4px 5px 0;
+    }
+    &[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+}
+#classicWidgetCount { margin-inline-start: auto; color: var(--quiet); font-size: .8rem; }
+#classicWidgetOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 2px 2px;
+    & label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: .8rem;
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+    }
+    & label:has(:checked) { background: var(--bg-color-blue); border-color: transparent; }
+    & input { min-height: 0; width: 16px; height: 16px; padding: 0; }
+}
+#classicWidgetDialog {
+    border: none;
+    margin: auto;
+    background: var(--surface);
+    border-radius: 30px;
+    width: min(410px, 94vw);
+    padding: 18px;
+    max-height: 92dvh;
+    overscroll-behavior: contain;
+    &::backdrop { background: #0b182c55; backdrop-filter: blur(7px); }
+    & header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px 6px; }
+    & header h2 { font-size: 1.2rem; }
+    & header button { width: 40px; height: 40px; padding: 0; }
+    & mynt-widget { display: block; height: 100%; user-select: text; }
+    &[data-type="calendar"] { width: min(520px, 94vw); }
+    &[data-type="calendar"] #classicWidgetContent { height: min(610px, 72dvh); }
+}
+#classicWidgetContent { height: min(368px, 68dvh); min-height: 190px; }

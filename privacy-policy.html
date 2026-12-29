@@ -151,32 +151,86 @@
         </p>
 
         <h2>Data Collection and Permissions</h2>
-        <p>MYNT: Material You New Tab prioritizes your privacy and is focused solely on providing a better browsing
-            experience. This extension does <strong>not collect</strong>, <strong>store</strong>, or
-            <strong>share</strong> any personal data. All processing is done locally within your browser. No analytics,
-            tracking scripts, or remote logging systems are included.
+        <p>MYNT saves preferences in your browser. Features such as weather, search suggestions and online
+            icons contact the services listed below. The extension includes no analytics, tracking scripts
+            or remote logging systems.
         </p>
 
         <h3>Permissions</h3>
-        <p> We only request the minimal permissions needed to deliver a rich, dynamic browsing experience. Below is a
-            breakdown of the permissions used and what they are for:</p>
+        <p>In Firefox, open <strong>Settings → Online features</strong> to manage three optional
+            <a href="https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/">data permissions</a>.
+            Location enables weather requests. Search terms enables suggestions as you type.
+            Browsing activity enables online icons. Each starts off on a fresh install. Turning off a grant
+            stops future transfers for that feature. You can still submit a search or follow a link.
+            These transfers stay off in Firefox versions without data permission support.</p>
+        <p>Browser API access is separate from these choices.</p>
 
         <ul>
             <li><strong>Search:</strong> Enables integration with the browser’s default search engine.</li>
-            <li><strong>Bookmarks</strong> (optional): If granted, allows optional display of your bookmarks directly on
-                the new tab page.</li>
-            <li><strong>Favicon</strong> (optional): Used to retrieve bookmark favicons from the browser cache. It only
-                returns icons the browser already has cached and does not expose browsing history or page content.</li>
+            <li><strong>Bookmarks</strong> displays saved pages in the sidebar. This permission is optional on
+                Chromium and included in the Firefox manifest.</li>
+            <li><strong>Top sites</strong> optionally populates the Most Visited section from your browser.</li>
+            <li><strong>Reading List</strong> optionally displays and updates saved articles in supported Chromium browsers.</li>
+            <li><strong>Favicon</strong> lets Chromium provide cached icons. If an icon is unavailable, MYNT may
+                request one from Google as explained below.</li>
         </ul>
 
         <h3>Browser APIs</h3>
         <ul>
-            <li><strong>Speech Recognition (Web Speech API):</strong> Enables voice search. Microphone access is
-                triggered only when the mic icon is clicked and is handled entirely by your browser. No voice data is
-                collected or stored.</li>
-            <li><strong>Geolocation:</strong> Used to improve weather accuracy. Access is browser-managed and is not
-                tracked or shared.</li>
+            <li><strong>Speech recognition</strong> starts when you use the microphone control or the
+                voice-search command. Your browser handles audio processing. MYNT does not save a recording.
+                Transcribed words appear in the search field and can trigger enabled suggestions.</li>
+            <li><strong>Geolocation:</strong> If you enable GPS and grant browser permission, the extension sends
+                your coordinates to WeatherAPI to request a local forecast. If GPS is unavailable, it falls back
+                to approximate IP-based location. You can enter a city instead or hide the weather widget.</li>
+            <li><strong>Firefox theme:</strong> When enabled, MYNT reads the active theme's colors locally.
+                It does not change the browser theme.</li>
         </ul>
+
+        <h3>Weather storage and backups</h3>
+        <p>MYNT does not write automatically detected coordinates to storage. It reuses an encrypted forecast
+            for up to 16 minutes. Its non-exportable key stays in this browser profile. If protected storage is
+            unavailable, MYNT skips the cache. Hiding weather clears the cache. Settings backups exclude the cache
+            and its key. The weather key, saved location and GPS preference are included only when you select
+            the corresponding private categories. Older backups may include them in plain text.</p>
+
+        <h3>Dashboards and local files</h3>
+        <p>Layouts, installed packs and widget data are kept in this browser profile. This includes notes,
+            snippets, calendar events, sketches, colors, time zones, meeting times, lap splits, breathing
+            duration, daily water counts and cached results from connected widgets.
+            Classic shows task counts and the first line of a saved note on the new tab. You can hide
+            these previews in Settings → Classic widgets.
+            General settings backups and resets leave dashboard data separate. Today uses the existing task
+            list, which can be included in a settings backup. Other private categories include shortcuts,
+            custom tools, proxies, personal text, favorite bookmark IDs and the active wallpaper. All start
+            unchecked. Dashboard data archives can include notes, events, habits, Kanban cards, countdowns,
+            code snippets, sketches, palettes, water counts and goals, meeting times and zones, and paused
+            stopwatch snapshots. Keep both types of backup private.</p>
+        <p>Layout exports include dashboard names, card choices, styles, custom widget text, link targets,
+            HTML, CSS, initial counter values and reading collections. Review the file before sharing it. Studio drafts
+            and gallery favorites stay in your profile. Discover packs works offline. When you confirm
+            a public pack URL, your browser requests that address directly without cookies or redirects.
+            The host receives the request and your IP address. Previewing the downloaded file does not open
+            its links or connect to its widgets’ providers.</p>
+        <p>Code widgets use a sandboxed frame. JavaScript requires a separate opt-in in supported Chromium
+            browsers. A script you enable is stored locally with the installed pack or dashboard card and runs
+            in an isolated worker. The worker can respond to clicks and set text inside that card. Shared JSON
+            files, saved Studio drafts and regular backups exclude the script. Firefox renders only HTML and CSS.
+            To remove all local copies of a script, disable it on each card and uninstall the matching pack.</p>
+        <p>Removing a card and saving its layout removes the card’s local settings and contents.
+            Shared tasks and saved photo albums remain. To remove an album, choose Clear on its photo frame.
+            Removed frames can be recovered under Saved albums. Wallpaper collections and photos are stored
+            locally in IndexedDB. Audio files play locally. Calendar imports read the selected file locally.
+            Code tools and the color palette write to your clipboard only when you choose Copy.
+            Sketchpad creates PNG downloads locally. The meeting planner does not send invitations.</p>
+        <h3>Connected widgets</h3>
+        <p>Connected cards fetch results when you choose to load or refresh them. GitHub sends a public
+            username and the requested view to api.github.com. Hacker News sends the selected category to
+            hn.algolia.com. Currency sends a currency pair to api.frankfurter.dev. RSS and service status
+            contact the HTTPS address you select. Quick search sends the submitted query to the selected
+            search provider or opens a web address. Shortcut collections show manually saved links and
+            use local initials. The destination receives your IP address and request.
+            Use public addresses and avoid private feed links. Weather uses the WeatherAPI settings above.</p>
 
         <h3>External APIs</h3>
         <p>We use the following external services to improve the user experience:</p>
@@ -186,6 +240,7 @@
                     <li>Google: <code>https://www.google.com/complete/search?client=*</code></li>
                     <li>DuckDuckGo: <code>https://duckduckgo.com/ac/?q=*</code></li>
                     <li>Brave: <code>https://search.brave.com/api/suggest?q=*</code></li>
+                    <li>Reddit: <code>https://www.reddit.com/search.json</code></li>
                     <li>Wikipedia: <code>https://*.wikipedia.org/w/api.php?action=opensearch&search=*</code></li>
                 </ul>
                 <p>These are used to provide auto-complete suggestions while typing in the search bar. You can control
@@ -218,7 +273,8 @@
             <li><strong>Quotes (<a href="https://github.com/prem-k-r/multilingual-quotes-api"
                         target="_blank">Multilingual Quotes API</a>):</strong>
                 <ul>
-                    <li><code>https://github.com/prem-k-r/multilingual-quotes-api</code> – used to fetch quotes.
+                    <li><code>https://prem-k-r.github.io/multilingual-quotes-api/</code> supplies quotes for
+                        the optional Classic feature. The dashboard quote card uses bundled or imported text.
                     </li>
                 </ul>
             </li>
@@ -228,7 +284,8 @@
                     <li><code>https://s2.googleusercontent.com/s2/favicons*</code></li>
                     <li><code>https://www.google.com/s2/favicons*</code></li>
                 </ul>
-                These are used to fetch favicons of websites for shortcuts and bookmarks.
+                These endpoints receive website domains to fetch icons for shortcuts, top sites and bookmarks.
+                A custom icon address loads an image directly from that host.
             </li>
         </ul>
 
@@ -246,6 +303,8 @@
             If enabled and left at the default setting, search suggestion requests will be routed through the public
             proxy at: <code>https://mynt-proxy.rhythmcorehq.com</code>.
         </p>
+        <p>If you enter a second proxy URL, MYNT can retry failed suggestion requests through that service.
+            Both proxies can see the search text. Leave the second URL blank to disable retries.</p>
 
         <h2>Transparency and Security</h2>
         <p>While we strive to keep our code secure, we acknowledge that no project is entirely immune to potential

@@ -1,5 +1,24 @@
 // Ukrainian
 const uk = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Мова системи",
+    "editPalette": "Змінити палітру",
+    "palette_primary": "Основний",
+    "palette_secondary": "Додатковий",
+    "palette_background": "Тло",
+    "palette_accent": "Акцент",
+    "palette_text": "Текст",
+    "palette_highlight": "Поверхня",
+    "generatePalette": "Створити з основного кольору",
+    "loadPalette": "Завантажити збережену палітру",
+    "paletteContrast": "Низький контраст. Змініть колір тексту або тла.",
+    "classicBackdropText": "Тло з водоспадом у Classic",
+    "classicWidgetsTitle": "Віджети Classic",
+    "weatherUnavailable": "Дані про погоду недоступні",
+    "enableOnlineWeather": "Увімкнути прогноз погоди онлайн",
+    "firefoxAdaptiveText": "Використовувати тему Firefox",
+    "fallbackProxyText": "У разі помилки повторити запит підказок через інший проксі",
+
     // Title
     "newTabTitle": "Нова вкладка",
 
@@ -205,7 +224,7 @@ const uk = {
     // GPS
     "useGPS": "Використовувати GPS",
     "useGPSInfo": "Включити GPS для оновлення локації в реальному часі",
-    "GPSDisclaimer": "Ваші дані про місцезнаходження використовуються виключно для надання точних прогнозів погоди. Вони тимчасово зберігаються в браузері і не передаються стороннім сервісам, а також недоступні для нас.\n\nУвімкнувши GPS, ви даєте згоду на передачу вашого місцезнаходження розширенню на місцевому рівні.",
+    "GPSDisclaimer": "Надіслати GPS-координати до WeatherAPI для місцевого прогнозу погоди? Якщо GPS недоступний, MYNT визначить приблизне розташування за IP-адресою. Автоматично визначені координати не зберігаються.",
 
     // WeatherAPI
     "WeatherApiText": "Введіть ваш WeatherAPI ключ",

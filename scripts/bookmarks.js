@@ -37,15 +37,10 @@ const BOOKMARK_SORT_METHODS = ["default", "title", "title-desc", "date", "date-d
 let currentSortMethod = localStorage.getItem("bookmarkSortMethod");
 if (!BOOKMARK_SORT_METHODS.includes(currentSortMethod)) currentSortMethod = "default"; // first load: browser order
 
-var bookmarksAPI;
-if (isFirefox) {
-    bookmarksAPI = browser.bookmarks;
-} else if (isChromiumBased) {
-    bookmarksAPI = chrome.bookmarks;
-}
+const bookmarkBrowser = isFirefox ? globalThis.browser : (isChromiumBased ? globalThis.chrome : null);
+let bookmarksAPI = bookmarkBrowser?.bookmarks;
 
 let bookmarkListenersAttached = false;
-let readingListListenersAttached = false;
 let bookmarkSyncTimer = 0;
 
 function scheduleBookmarkSync() {
@@ -69,16 +64,7 @@ function attachBookmarkListeners() {
     bookmarkListenersAttached = true;
 }
 
-function attachReadingListListeners() {
-    if (readingListListenersAttached || !isChromiumBased || isOpera || !chrome?.readingList) return;
-    ["onEntryAdded", "onEntryUpdated", "onEntryRemoved"].forEach(eventName => {
-        chrome.readingList[eventName]?.addListener(scheduleReadingListSync);
-    });
-    readingListListenersAttached = true;
-}
-
 attachBookmarkListeners();
-attachReadingListListeners();
 
 updateSortButtons();
 
@@ -108,6 +94,7 @@ const FAVORITES_KEY = "bookmarkFavorites"; // JSON array of bookmark ids
 const SHOW_RECENT_KEY = "bookmarkShowRecentCheckboxState";
 const SHOW_FAVORITES_KEY = "bookmarkShowFavoritesCheckboxState";
 const SHOW_READING_LIST_KEY = "bookmarkShowReadingListCheckboxState";
+const READING_LIST_PERMISSION = { permissions: ["readingList"] };
 const SHOW_FOLDER_COUNT_KEY = "bookmarkShowFolderCountCheckboxState";
 const RECENT_COUNT_KEY = "bookmarkRecentCount";
 const RECENT_COUNT_DEFAULT = 8;
@@ -128,7 +115,16 @@ const bookmarkCollapsedSections = new Set(); // "favorites" | "recent" | "folder
 
 // Icons live in one <svg> sprite in index.html (#bmi-<name>)
 function bmIcon(name, extraClass = "") {
-    return `<svg class="bm-icon ${extraClass}" viewBox="0 0 52 52" aria-hidden="true"><use href="#bmi-${name}"></use></svg>`;
+    const svgNS = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(svgNS, "svg");
+    icon.classList.add("bm-icon");
+    if (extraClass) icon.classList.add(extraClass);
+    icon.setAttribute("viewBox", "0 0 52 52");
+    icon.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS(svgNS, "use");
+    use.setAttribute("href", `#bmi-${name}`);
+    icon.appendChild(use);
+    return icon;
 }
 
 // URL as shown under the name: only http:// and https:// are dropped (chrome://, about:, file:// etc. and www. stay), plus a trailing slash
@@ -295,6 +291,11 @@ function syncBookmarkMenuState() {
     loadCheckboxState(SHOW_RECENT_KEY, bookmarkShowRecent, true);
     loadCheckboxState(SHOW_FAVORITES_KEY, bookmarkShowFavorites, true);
     loadCheckboxState(SHOW_READING_LIST_KEY, bookmarkShowReadingList, false);
+    if (!readingListPermissions) {
+        bookmarkShowReadingList.checked = false;
+        bookmarkShowReadingList.disabled = true;
+        bookmarkShowReadingListRow.style.display = "none";
+    }
     loadCheckboxState(SHOW_FOLDER_COUNT_KEY, bookmarkShowFolderCount, false);
     updateRecentCountUI();
 }
@@ -340,29 +341,120 @@ bookmarkShowFavorites.addEventListener("change", function () {
     loadBookmarks();
 });
 
-async function ensureReadingListPermission() {
-    if (!isChromiumBased || isOpera) {
-        await alertPrompt(getTranslation("readingListUnsupported"));
-        return false;
+// Chromium can expose the namespace only after the optional permission is granted.
+// Check whether we can request it separately from whether we can use it now.
+function getReadingListPermissions() {
+    if (isFirefox || !isChromiumBased || isOpera) return null;
+    try {
+        const permissions = bookmarkBrowser?.permissions;
+        if (typeof permissions?.request !== "function") return null;
+        const manifest = bookmarkBrowser.runtime?.getManifest?.();
+        if (manifest && !manifest.optional_permissions?.includes("readingList")) return null;
+        return permissions;
+    } catch (err) {
+        console.warn("Unable to check reading list support:", err);
+        return null;
     }
-    const granted = await requestOptionalPermission({ permissions: ["readingList"] }, "readingListUnsupported");
-    if (!granted) return false;
-    if (chrome.readingList?.query) {
-        attachReadingListListeners();
-        return true;
+}
+
+const readingListPermissions = getReadingListPermissions();
+let readingListSource = null;
+let readingListLoaded = false; // Duplicate checks require a successful query, even if the list is empty.
+let readingListRevision = 0; // Ignore a late grant or permission check after a revocation.
+
+function getReadingListAPI() {
+    if (!readingListPermissions || !bookmarkShowReadingList.checked || bookmarkShowReadingList.disabled) return null;
+    try {
+        const api = bookmarkBrowser.readingList;
+        return typeof api?.query === "function" ? api : null;
+    } catch (err) {
+        console.warn("Reading list is unavailable:", err);
+        return null;
     }
-    await alertPrompt(getTranslation("readingListUnsupported"));
-    return false;
+}
+
+function watchReadingList(api) {
+    if (api === readingListSource) return;
+    for (const name of ["onEntryAdded", "onEntryUpdated", "onEntryRemoved"]) {
+        try {
+            readingListSource?.[name]?.removeListener?.(scheduleReadingListSync);
+            api?.[name]?.addListener?.(scheduleReadingListSync);
+        } catch (err) {
+            // A revoked namespace may already have invalidated its event objects.
+            console.warn("Unable to update reading list listeners:", err);
+        }
+    }
+    readingListSource = api;
+}
+
+function disableReadingList() {
+    readingListRevision++;
+    readingListLoaded = false;
+    watchReadingList(null);
+    bookmarkShowReadingList.checked = false;
+    bookmarkShowReadingList.disabled = !readingListPermissions;
+    saveCheckboxState(SHOW_READING_LIST_KEY, bookmarkShowReadingList);
+
+    // Drop stale rows immediately, even if a browser query is still in flight.
+    const section = bookmarkList.querySelector('[data-section="readingList"]');
+    if (section?.contains(document.activeElement) || bookmarkReadingListMenu.classList.contains("open") ||
+        bookmarkItemMenuNode?.isReadingList || bookmarkItemMenuNode?.isVirtualFolder ||
+        document.activeElement?.dataset.action === "addReading") {
+        closeBookmarkItemMenu();
+        bookmarkMenuButton.focus({ preventScroll: true });
+    }
+    bookmarkItemMenu.classList.remove("can-add-reading");
+    section?.querySelectorAll("li[data-id]").forEach(row => bookmarkNodeMap.delete(row.dataset.id));
+    section?.remove();
+}
+
+readingListPermissions?.onRemoved?.addListener?.(({ permissions }) => {
+    if (permissions?.includes("readingList") && bookmarkShowReadingList.checked) disableReadingList();
+});
+
+async function getPermittedReadingList() {
+    if (!readingListPermissions || !bookmarkShowReadingList.checked || bookmarkShowReadingList.disabled) return null;
+    const revision = readingListRevision;
+    const granted = typeof readingListPermissions.contains !== "function" ||
+        await readingListPermissions.contains(READING_LIST_PERMISSION);
+    if (revision !== readingListRevision) return null;
+    const api = granted ? getReadingListAPI() : null;
+    if (!api) disableReadingList();
+    else watchReadingList(api);
+    return api;
+}
+
+async function changeReadingList(change) {
+    try {
+        const api = await getPermittedReadingList();
+        if (!api) return;
+        await change(api);
+    } catch (err) {
+        console.warn("Unable to change reading list:", err);
+    }
+    loadBookmarks();
+}
+
+async function changeReadingListItems(items, change) {
+    const results = await Promise.allSettled(items.map(async item => change(item)));
+    const failed = results.filter(result => result.status === "rejected").length;
+    if (failed) console.warn(`Unable to change ${failed} reading list item(s).`);
 }
 
 bookmarkShowReadingList.addEventListener("change", async function () {
-    if (bookmarkShowReadingList.checked) {
-        const allowed = await ensureReadingListPermission();
-        if (!allowed) {
-            bookmarkShowReadingList.checked = false;
-            saveCheckboxState(SHOW_READING_LIST_KEY, bookmarkShowReadingList);
-            return;
-        }
+    if (!readingListPermissions || !bookmarkShowReadingList.checked) {
+        disableReadingList();
+        return;
+    }
+    const revision = ++readingListRevision;
+    bookmarkShowReadingList.disabled = true;
+    const granted = await requestOptionalPermission(READING_LIST_PERMISSION, "readingListUnsupported");
+    if (revision !== readingListRevision) return;
+    bookmarkShowReadingList.disabled = false;
+    if (!granted || !getReadingListAPI()) {
+        disableReadingList();
+        if (granted) await alertPrompt(getTranslation("readingListUnsupported"));
+        return;
     }
     saveCheckboxState(SHOW_READING_LIST_KEY, bookmarkShowReadingList);
     loadBookmarks();
@@ -446,7 +538,8 @@ function syncBookmarkItemMenuState(node, context = {}) {
     const isReadingList = Boolean(node.isReadingList);
     const isVirtualFolder = Boolean(node.isVirtualFolder);
     const favorite = !isReadingList && !isVirtualFolder && isFavorite(node.id);
-    const canAddReading = !isReadingList && !isVirtualFolder && Boolean(node.url) && bookmarkShowReadingList.checked && Boolean(chrome?.readingList?.addEntry);
+    const readingList = readingListLoaded ? getReadingListAPI() : null;
+    const canAddReading = !isReadingList && !isVirtualFolder && Boolean(node.url) && typeof readingList?.addEntry === "function";
     bookmarkItemMenu.classList.toggle("is-favorite", favorite);
     bookmarkItemMenu.classList.toggle("is-folder", !isReadingList && !isVirtualFolder && !node.url);
     bookmarkItemMenu.classList.toggle("is-reading-list", isReadingList);
@@ -468,16 +561,14 @@ function syncBookmarkItemMenuState(node, context = {}) {
     const isHttpUrl = /^https?:\/\//i.test(node.url || "");
     bookmarkItemMenu.querySelector('[data-action="shortcut"]').disabled = !isHttpUrl;
     const addReadingBtn = bookmarkItemMenu.querySelector('[data-action="addReading"]');
-    addReadingBtn.disabled = !isHttpUrl;
-    if (canAddReading && isHttpUrl && chrome?.readingList?.query) {
-        chrome.readingList.query({ url: node.url })
-            .then(matches => {
-                if (bookmarkItemMenuNode === node && bookmarkItemMenu.classList.contains("open") && matches?.length) {
-                    addReadingBtn.disabled = true;
-                }
-            })
-            .catch(() => {});
-    }
+    // The full list is already indexed by URL, including entries in collapsed folders.
+    addReadingBtn.disabled = !canAddReading || !isHttpUrl || bookmarkNodeMap.has(`rl:${node.url}`);
+    const canUpdate = typeof readingList?.updateEntry === "function";
+    const canRemove = typeof readingList?.removeEntry === "function";
+    bookmarkItemMenu.querySelector('[data-action="toggleRead"]').disabled = !canUpdate;
+    bookmarkItemMenu.querySelector('[data-action="markAllRead"]').disabled = !canUpdate;
+    bookmarkItemMenu.querySelector('[data-action="removeReading"]').disabled = !canRemove;
+    bookmarkItemMenu.querySelector('[data-action="clearAllRead"]').disabled = !canRemove;
 
     // Folder actions: new bookmarks can't go into read-only folders, and top folders can't be deleted
     bookmarkItemMenu.querySelector('[data-action="addHere"]').disabled = Boolean(node.unmodifiable);
@@ -532,18 +623,11 @@ bookmarkItemMenu.addEventListener("click", async function (event) {
             addBookmarkToShortcuts(node);
             break;
         case "addReading":
-            if (chrome?.readingList?.addEntry) {
-                try {
-                    await chrome.readingList.addEntry({
-                        title: node.title || bmHost(node.url),
-                        url: node.url,
-                        hasBeenRead: false
-                    });
-                    loadBookmarks();
-                } catch (err) {
-                    console.warn("Unable to add to reading list:", err);
-                }
-            }
+            await changeReadingList(api => api.addEntry({
+                title: node.title || bmHost(node.url),
+                url: node.url,
+                hasBeenRead: false
+            }));
             break;
         case "edit":
             openBookmarkModal("edit", node);
@@ -561,56 +645,30 @@ bookmarkItemMenu.addEventListener("click", async function (event) {
             openBookmarkModal("add", node);
             break;
         case "toggleRead":
-            if (chrome?.readingList?.updateEntry) {
-                try {
-                    await chrome.readingList.updateEntry({ url: node.url, hasBeenRead: !node.hasBeenRead });
-                    loadBookmarks();
-                } catch (err) {
-                    console.warn("Unable to update reading list item:", err);
-                }
-            }
+            await changeReadingList(api => api.updateEntry({ url: node.url, hasBeenRead: !node.hasBeenRead }));
             break;
         case "removeReading":
-            if (chrome?.readingList?.removeEntry) {
-                try {
-                    await chrome.readingList.removeEntry({ url: node.url });
-                    loadBookmarks();
-                } catch (err) {
-                    console.warn("Unable to remove reading list item:", err);
-                }
-            }
+            await changeReadingList(api => api.removeEntry({ url: node.url }));
             break;
         case "markAllRead":
-            if (chrome?.readingList?.updateEntry && node.children?.length) {
-                const results = await Promise.allSettled(node.children.map(item =>
-                    chrome.readingList.updateEntry({ url: item.url, hasBeenRead: true })));
-                const failed = results.filter(r => r.status === "rejected").length;
-                if (failed > 0) {
-                    console.warn(`Unable to mark ${failed} reading list item(s) as read.`);
-                }
-                loadBookmarks();
+            if (node.children?.length) {
+                await changeReadingList(api => changeReadingListItems(node.children,
+                    item => api.updateEntry({ url: item.url, hasBeenRead: true })));
             }
             break;
         case "clearAllRead":
-            if (chrome?.readingList?.removeEntry && node.children?.length) {
+            if (node.children?.length) {
+                const revision = readingListRevision;
                 const msg = getTranslation("clearAllReadConfirm")
                     .replace("{count}", localizeNumbers(String(node.children.length), currentLanguage));
-                if (!(await confirmPrompt(msg))) break;
-                try {
+                if (!(await confirmPrompt(msg)) || revision !== readingListRevision) break;
+                await changeReadingList(async api => {
                     const snapshotUrls = new Set(node.children.map(item => item.url));
-                    const stillRead = chrome.readingList.query
-                        ? (await chrome.readingList.query({ hasBeenRead: true })).filter(e => snapshotUrls.has(e.url))
-                        : node.children;
-                    const results = await Promise.allSettled(stillRead.map(item =>
-                        chrome.readingList.removeEntry({ url: item.url })));
-                    const failed = results.filter(r => r.status === "rejected").length;
-                    if (failed > 0) {
-                        console.warn(`Unable to remove ${failed} read reading list item(s).`);
-                    }
-                } catch (err) {
-                    console.warn("Unable to clear read reading list items:", err);
-                }
-                loadBookmarks();
+                    const entries = await api.query({ hasBeenRead: true });
+                    if (revision !== readingListRevision || api !== getReadingListAPI()) return;
+                    const stillRead = entries.filter(item => snapshotUrls.has(item.url));
+                    await changeReadingListItems(stillRead, item => api.removeEntry({ url: item.url }));
+                });
             }
             break;
     }
@@ -698,10 +756,7 @@ bookmarkReadingListMenu.addEventListener("click", function (event) {
     event.stopPropagation();
 
     if (actionButton.dataset.action === "hideReadingList") {
-        closeBookmarkItemMenu();
-        bookmarkShowReadingList.checked = false;
-        saveCheckboxState(SHOW_READING_LIST_KEY, bookmarkShowReadingList);
-        loadBookmarks();
+        disableReadingList();
     }
 });
 
@@ -714,7 +769,7 @@ function bookmarksCall(method, ...args) {
     if (isFirefox) return bookmarksAPI[method](...args);
     return new Promise((resolve, reject) => {
         bookmarksAPI[method](...args, result => {
-            if (chrome.runtime.lastError) reject(chrome.runtime.lastError);
+            if (bookmarkBrowser.runtime.lastError) reject(bookmarkBrowser.runtime.lastError);
             else resolve(result);
         });
     });
@@ -1331,11 +1386,7 @@ function updateBookmarkUI(enabled) {
 }
 
 async function verifyBookmarkPermission() {
-    let bookmarksPermission;
-    if (isFirefox) bookmarksPermission = browser.permissions;
-    else if (isChromiumBased) bookmarksPermission = chrome.permissions;
-
-    if (!bookmarksPermission) {
+    if (!bookmarkBrowser?.permissions) {
         await alertPrompt(translations[currentLanguage]?.UnsupportedBrowser ||
             translations['en'].UnsupportedBrowser);
         updateBookmarkUI(false);
@@ -1357,7 +1408,7 @@ async function verifyBookmarkPermission() {
     }
 
     if (!bookmarksAPI) {
-        bookmarksAPI = chrome.bookmarks; // Initialize if just granted
+        bookmarksAPI = bookmarkBrowser.bookmarks; // Initialize if just granted
         attachBookmarkListeners();
     }
 
@@ -1378,7 +1429,29 @@ async function toggleBookmarkSidebar() {
     }
 }
 
-// Order in the list: Favorites, Recent, then the Folders (bookmarks bar first)
+async function loadReadingListEntries() {
+    try {
+        const api = await getPermittedReadingList();
+        if (!api) return null;
+        const entries = await api.query({});
+        if (api !== getReadingListAPI()) return null;
+        return entries.slice()
+            .sort((a, b) => b.creationTime - a.creationTime)
+            .map(entry => ({
+                id: `rl:${entry.url}`,
+                title: entry.title,
+                url: entry.url,
+                dateAdded: entry.creationTime,
+                hasBeenRead: Boolean(entry.hasBeenRead),
+                isReadingList: true
+            }));
+    } catch (err) {
+        console.warn("Unable to load reading list:", err);
+        return null;
+    }
+}
+
+// Order in the list: Favorites, Recent, Folders (bookmarks bar first), and Reading List.
 async function loadBookmarks() {
     if (!bookmarksAPI?.getTree) {
         console.info("Bookmarks API is unavailable. Please check permissions or context.");
@@ -1399,37 +1472,14 @@ async function loadBookmarks() {
             }
         }
 
-        let readingListEntries = [];
-        if (bookmarkShowReadingList.checked && isChromiumBased && !isOpera && chrome?.readingList?.query) {
-            try {
-                const entries = await chrome.readingList.query({});
-                readingListEntries = entries
-                    .slice()
-                    .sort((a, b) => b.creationTime - a.creationTime)
-                    .map(entry => ({
-                        id: `rl:${entry.url}`,
-                        title: entry.title,
-                        url: entry.url,
-                        dateAdded: entry.creationTime,
-                        hasBeenRead: Boolean(entry.hasBeenRead),
-                        isReadingList: true
-                    }));
-            } catch (err) {
-                console.warn("Unable to load reading list:", err);
-            }
-        }
-
         // A newer loadBookmarks() call started while we were waiting; let that one render
         if (token !== bookmarkLoadToken) return;
 
-        const reopenRecentMenu = bookmarkRecentMenu.classList.contains("open");
-        const reopenItemMenu = bookmarkItemMenu.classList.contains("open");
-        const reopenItemId = reopenItemMenu && bookmarkItemMenuNode ? String(bookmarkItemMenuNode.id) : null;
-        const reopenItemSection = reopenItemMenu ? bookmarkItemMenuAnchor?.closest(".bm-section")?.dataset.section : null;
         const previousScroll = bookmarkList.scrollTop;
         bookmarkMenuIgnoreScrollUntil = performance.now() + 250;
-        bookmarkList.innerHTML = "";
+        bookmarkList.replaceChildren();
         bookmarkNodeMap.clear();
+        readingListLoaded = false;
         bookmarkRootId = bookmarkTreeNodes[0]?.id != null ? String(bookmarkTreeNodes[0].id) : null;
 
         // 1. Favorites (bookmarks and folders, in the order the user arranged them)
@@ -1477,28 +1527,12 @@ async function loadBookmarks() {
             ));
         }
 
-        // 4. Reading List (at the bottom, split into Unread and Read folders)
-        if (readingListEntries.length > 0) {
-            const unreadItems = readingListEntries.filter(entry => !entry.hasBeenRead);
-            const readItems = readingListEntries.filter(entry => entry.hasBeenRead);
-            const readingListFolders = [
-                { id: "rl-unread", title: getTranslation("readingListUnread"), isVirtualFolder: true, children: unreadItems },
-                { id: "rl-read", title: getTranslation("readingListRead"), isVirtualFolder: true, children: readItems }
-            ].filter(folder => folder.children.length > 0);
-
-            bookmarkList.appendChild(createBookmarkSection(
-                "readingList",
-                getTranslation("readingListSection"),
-                readingListEntries.length,
-                displayBookmarks(readingListFolders, { sort: false, section: "readingList" }),
-                { hasMenu: true }
-            ));
-        }
-
+        updateFoldersChevron();
+        if (bookmarkSearch.value) applyBookmarkSearch();
         bookmarkList.scrollTo({ top: previousScroll, behavior: "instant" });
 
         // Keep the Recent menu open (e.g. while stepping the count) by moving it to the new button
-        if (reopenRecentMenu) {
+        if (bookmarkRecentMenu.classList.contains("open")) {
             const recentButton = bookmarkList.querySelector('.bm-section[data-section="recent"] .bm-section-more');
             if (recentButton) {
                 bookmarkItemMenuAnchor = recentButton;
@@ -1509,8 +1543,38 @@ async function loadBookmarks() {
             }
         }
 
+        // 4. The optional query must never hold up the regular bookmarks or their search results.
+        if (bookmarkShowReadingList.checked) {
+            const foldersScroll = bookmarkList.scrollTop;
+            const readingListEntries = await loadReadingListEntries();
+            if (token !== bookmarkLoadToken) return;
+            readingListLoaded = bookmarkShowReadingList.checked && readingListEntries !== null;
+            if (readingListLoaded && readingListEntries.length > 0) {
+                const readingListFolders = [
+                    { id: "rl-unread", title: getTranslation("readingListUnread"), isVirtualFolder: true,
+                        children: readingListEntries.filter(entry => !entry.hasBeenRead) },
+                    { id: "rl-read", title: getTranslation("readingListRead"), isVirtualFolder: true,
+                        children: readingListEntries.filter(entry => entry.hasBeenRead) }
+                ].filter(folder => folder.children.length > 0);
+                bookmarkList.appendChild(createBookmarkSection(
+                    "readingList",
+                    getTranslation("readingListSection"),
+                    readingListEntries.length,
+                    displayBookmarks(readingListFolders, { sort: false, section: "readingList" }),
+                    { hasMenu: true }
+                ));
+                if (bookmarkSearch.value) applyBookmarkSearch();
+                // Restore a position in the final section only if the user hasn't scrolled in the meantime.
+                if (foldersScroll !== previousScroll && bookmarkList.scrollTop === foldersScroll) {
+                    bookmarkList.scrollTo({ top: previousScroll, behavior: "instant" });
+                }
+            }
+        }
+
         // Keep the item menu anchored to the newly rendered row (or close & restore focus if removed)
-        if (reopenItemMenu) {
+        if (bookmarkItemMenu.classList.contains("open")) {
+            const reopenItemId = bookmarkItemMenuNode ? String(bookmarkItemMenuNode.id) : null;
+            const reopenItemSection = bookmarkItemMenuAnchor?.closest(".bm-section")?.dataset.section;
             const escapedId = reopenItemId ? CSS.escape(reopenItemId) : null;
             const selector = escapedId ? `li[data-id="${escapedId}"] > .bookmark-more-button, li[data-id="${escapedId}"] > .folder-row > .bookmark-more-button` : null;
             const newButton = selector
@@ -1532,27 +1596,26 @@ async function loadBookmarks() {
                 if (hadFocus) bookmarkMenuButton.focus({ preventScroll: true });
             }
         }
-
-        updateFoldersChevron();
-
-        // Keep an active search filter applied after re-rendering
-        if (bookmarkSearch.value) applyBookmarkSearch();
     } catch (err) {
         console.warn("Unable to load bookmarks:", err);
     }
 }
 
 function setBookmarkFavicon(faviconElement, pageUrl) {
-    const offlineFallback = () => faviconElement.src = "./svgs/offline.svg";
+    const offlineFallback = () => {
+        faviconElement.onerror = null;
+        faviconElement.src = "./svgs/offline.svg";
+    };
 
     const googleFallback = () => {
+        if (window.myntDataChoices?.allowed("browsingActivity") === false) return offlineFallback();
         faviconElement.src = `https://www.google.com/s2/favicons?domain=${new URL(pageUrl).hostname}&sz=32`;
         faviconElement.onerror = offlineFallback;
     };
 
     // Fallback chain: browser favicon (Chromium only) -> Google -> local offline icon
-    if (!isFirefox && !isOpera) {
-        faviconElement.src = `chrome-extension://${chrome.runtime.id}/_favicon/?pageUrl=${encodeURIComponent(pageUrl)}&size=32`;
+    if (isChromiumBased && !isOpera && bookmarkBrowser?.runtime?.id) {
+        faviconElement.src = `chrome-extension://${bookmarkBrowser.runtime.id}/_favicon/?pageUrl=${encodeURIComponent(pageUrl)}&size=32`;
         faviconElement.onerror = googleFallback;
     } else {
         googleFallback();
@@ -1572,7 +1635,7 @@ function createMoreButton() {
         button.classList.add("bookmark-more-button");
         button.setAttribute("aria-label", "Bookmark options");
         button.setAttribute("aria-haspopup", "true");
-        button.innerHTML = bmIcon("dots");
+        button.appendChild(bmIcon("dots"));
         bookmarkMoreButtonTemplate = button;
     }
     return bookmarkMoreButtonTemplate.cloneNode(true);
@@ -1584,7 +1647,7 @@ function createChevronButton(isOpen) {
         button.type = "button";
         button.className = "bm-chevron-btn";
         button.setAttribute("aria-label", "Expand / collapse");
-        button.innerHTML = bmIcon("chevrondown", "bm-chevron");
+        button.appendChild(bmIcon("chevrondown", "bm-chevron"));
         bookmarkChevronButtonTemplate = button;
     }
     const button = bookmarkChevronButtonTemplate.cloneNode(true);
@@ -1605,9 +1668,13 @@ function createBookmarkSection(key, title, count, list, { hasMenu = false } = {}
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "bm-section-toggle";
-    toggle.innerHTML = '<span class="bm-section-title"></span><span class="bm-badge"></span>';
-    toggle.querySelector(".bm-section-title").textContent = title;
-    toggle.querySelector(".bm-badge").textContent = localizeNumbers(String(count), currentLanguage);
+    const label = document.createElement("span");
+    label.className = "bm-section-title";
+    label.textContent = title;
+    const badge = document.createElement("span");
+    badge.className = "bm-badge";
+    badge.textContent = localizeNumbers(String(count), currentLanguage);
+    toggle.append(label, badge);
     header.appendChild(toggle);
 
     if (hasMenu) {
@@ -1667,8 +1734,16 @@ function createFolderItem(node, section) {
     toggle.type = "button";
     toggle.className = "folder-toggle";
     toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.innerHTML = `<span class="bm-folder-tile">${bmIcon("folder")}</span><span class="bm-text"><span class="bm-title"></span></span>`;
-    toggle.querySelector(".bm-title").textContent = node.title;
+    const tile = document.createElement("span");
+    tile.className = "bm-folder-tile";
+    tile.appendChild(bmIcon("folder"));
+    const text = document.createElement("span");
+    text.className = "bm-text";
+    const title = document.createElement("span");
+    title.className = "bm-title";
+    title.textContent = node.title;
+    text.appendChild(title);
+    toggle.append(tile, text);
     if (bookmarkShowFolderCount?.checked) {
         const folderCount = node.isVirtualFolder
             ? (node.children?.length || 0)

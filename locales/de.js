@@ -1,5 +1,24 @@
 // German
 const de = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Systemsprache",
+    "editPalette": "Palette bearbeiten",
+    "palette_primary": "Primärfarbe",
+    "palette_secondary": "Sekundärfarbe",
+    "palette_background": "Hintergrund",
+    "palette_accent": "Akzent",
+    "palette_text": "Text",
+    "palette_highlight": "Oberfläche",
+    "generatePalette": "Aus Primärfarbe erzeugen",
+    "loadPalette": "Gespeicherte Palette laden",
+    "paletteContrast": "Geringer Kontrast. Ändere die Text- oder Hintergrundfarbe.",
+    "classicBackdropText": "Wasserfall-Hintergrund in Classic",
+    "classicWidgetsTitle": "Classic-Widgets",
+    "weatherUnavailable": "Wetter nicht verfügbar",
+    "enableOnlineWeather": "Online-Wetter aktivieren",
+    "firefoxAdaptiveText": "Firefox-Theme übernehmen",
+    "fallbackProxyText": "Bei Fehlern Vorschläge über einen zweiten Proxy abrufen",
+
     // Body - Weather
     "conditionText": "Hallo! Wie geht's dir heute?",
     "humidityLevel": "Luftfeuchtigkeit",
@@ -178,7 +197,7 @@ const de = {
     // GPS
     "useGPS": "GPS verwenden",
     "useGPSInfo": "GPS für Live-Standortaktualisierungen aktivieren",
-    "GPSDisclaimer": "Ihre Standortdaten werden ausschließlich für die Bereitstellung von genauen Wetter-Updates verwendet. Sie werden vorübergehend im Browser gespeichert und weder an Drittanbieterdienste weitergegeben noch für uns zugänglich gemacht.\n\nIndem Sie GPS aktivieren, stimmen Sie der lokalen Weitergabe Ihres Standorts an die Erweiterung zu.",
+    "GPSDisclaimer": "GPS-Koordinaten für das lokale Wetter an WeatherAPI senden? Ohne GPS ermittelt MYNT deinen ungefähren Standort über die IP-Adresse. Automatisch ermittelte Koordinaten werden nicht gespeichert.",
 
     // WeatherAPI
     "WeatherApiText": "Geben Sie Ihren WeatherAPI-Schlüssel ein",

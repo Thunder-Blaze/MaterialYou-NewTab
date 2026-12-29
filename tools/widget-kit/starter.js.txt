@@ -1,0 +1,25 @@
+// @ts-check
+/** @param {import("../dashboard/api").WidgetContext<number>} context */
+export function mount({root, signal, locale, read, write}) {
+    if (signal.aborted) return;
+    const number = new Intl.NumberFormat(locale);
+    const counter = document.createElement("button");
+    counter.type = "button";
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    const saved = read();
+    let count = typeof saved === "number" && Number.isSafeInteger(saved) && saved >= 0 ? saved : 0;
+
+    function render() {
+        counter.textContent = "Count " + number.format(count);
+        counter.disabled = count === Number.MAX_SAFE_INTEGER;
+    }
+
+    counter.addEventListener("click", () => {
+        status.textContent = write(++count) ? "" : "Could not save this count.";
+        render();
+    }, {signal});
+    root.classList.add("stack");
+    root.append(counter, status);
+    render();
+}

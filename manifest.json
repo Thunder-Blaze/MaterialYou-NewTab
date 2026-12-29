@@ -1,8 +1,14 @@
 {
 	"manifest_version": 3,
-	"name": "MYNT: Material You New Tab",
-	"version": "3.3.1209",
-	"description": "A Simple New Tab (browser's home page) inspired by Google's 'Material You' design.",
+	"sandbox": {"pages": ["widgets/frame.html"]},
+	"content_security_policy": {
+		"extension_pages": "script-src 'self'; object-src 'self'",
+		"sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"
+	},
+	"name": "__MSG_extensionName__",
+	"version": "3.4.0",
+	"description": "__MSG_extensionDescription__",
+	"default_locale": "en",
 	"permissions": ["search"],
 	"optional_permissions": ["bookmarks", "favicon", "readingList", "topSites"],
 	"optional_host_permissions": [
@@ -55,6 +61,9 @@
 		},
 		"voice-search": {
 			"description": "Start voice search"
+		},
+		"random-wallpaper": {
+			"description": "Set a random wallpaper"
 		}
 	},
 	"incognito": "split"

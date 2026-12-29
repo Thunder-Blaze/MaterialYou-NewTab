@@ -6,8 +6,9 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Translation data
-const translations = {
+// Built packages defer JSON parsing until a locale is used. The source tree
+// keeps direct classic scripts so it can still load without a build.
+const translations = typeof packedLocales !== "undefined" ? packedLocales : {
     en: en, // English
     pt: pt, // Portuguese-BR (Brazil)
     zh: zh, // Chinese (Simplified)
@@ -42,6 +43,31 @@ const translations = {
     sv: sv, // Swedish
     hy: hy, // Armenian
 };
+
+// Resolve the language before the clock, menu and other deferred scripts
+// read selectedLanguage. Existing explicit selections stay manual.
+function getDetectedLanguage(languages = navigator.languages) {
+    for (const tag of languages?.length ? languages : [navigator.language]) {
+        const [base, ...parts] = tag.toLowerCase().split(/[-_]/);
+        if (base === "zh") {
+            const traditional = parts.includes("hant") ||
+                (!parts.includes("hans") && parts.some(part => ["tw", "hk", "mo"].includes(part)));
+            return traditional ? "zh_TW" : "zh";
+        }
+        if (base === "ar") return "ar_SA";
+        if (base === "id") return "idn";
+        if (Object.hasOwn(translations, base)) return base;
+    }
+    return "en";
+}
+
+const savedLanguage = localStorage.getItem("selectedLanguage");
+const useSystemLanguage = !savedLanguage || savedLanguage === "system" ||
+    localStorage.getItem("selectedLanguageMode") === "system";
+const resolvedLanguage = useSystemLanguage ? getDetectedLanguage() :
+    (Object.hasOwn(translations, savedLanguage) ? savedLanguage : "en");
+saveLanguageStatus("selectedLanguageMode", useSystemLanguage ? "system" : "manual");
+saveLanguageStatus("selectedLanguage", resolvedLanguage);
 
 // Define the width of the menu container for each language
 const menuWidths = {
@@ -274,6 +300,15 @@ function applyLanguage(lang) {
         "lightThemed",
         "darkThemed",
         "systemThemed",
+        "systemLanguage",
+        "editPalette",
+        "generatePalette",
+        "loadPalette",
+        "paletteContrast",
+        "classicBackdropText",
+        "classicWidgetsTitle",
+        "firefoxAdaptiveText",
+        "fallbackProxyText",
         "switchSearchModes",
         "switchSearchModesInfo",
         "adjustZoom",
@@ -309,6 +344,10 @@ function applyLanguage(lang) {
 
     // Mapping of elements and their different translation keys
     const elementsMap = [
+        { id: "paletteTitle", key: "editPalette" },
+        { id: "saveCustomTheme", key: "saveAPI" },
+        { id: "closeCustomThemeModal", key: "cancelText" },
+        { id: "resetColors", key: "resetAISettingsBtn" },
         { id: "todoListHeading", key: "todoListText" },
         { id: "defaultEngineDD", key: "defaultEngine" },
         { id: "googleEngineDD", key: "googleEngine" },
@@ -386,16 +425,10 @@ function applyLanguage(lang) {
     applyTranslations(elementsMap, false);          // For innerTexts with different IDs and keys
     applyTranslations(translationMap, false);       // For innerTexts with same ID and keys
 
-    // For userText
+    // The clock supplies the visible greeting when there is no personal text.
     const userTextDiv = document.getElementById("userText");
-    if (translations[lang]) {
-        const placeholder = translations[lang]?.userText || translations["en"].userText;
-        userTextDiv.dataset.placeholder = placeholder; // Update the placeholder in data attribute
-        // Only set the text content if there's nothing in localStorage
-        if (!localStorage.getItem("userText")) {
-            userTextDiv.innerText = placeholder;
-        }
-    }
+    userTextDiv.title = translations[lang]?.userText || translations.en.userText;
+    userTextDiv.setAttribute("aria-label", translations[lang]?.userTextTitle || translations.en.userTextTitle);
 
     // Update placeholders on already-rendered shortcut inputs
     document.querySelectorAll(".shortcutSettingsEntry .shortcutName")
@@ -412,24 +445,7 @@ function applyLanguage(lang) {
         menuCloseButton.setAttribute("data-lang", hoverText);
     }
 
-    // Update the width of the menu container based on the language
-    const menuCont = document.querySelector(".menuBar .menuCont");
-    if (menuCont) {
-        menuCont.style.width = menuWidths[lang] || menuWidths["en"];
-        let widthh = window.innerWidth / parseInt(menuWidths[lang] || menuWidths["en"]);
-        if (window.innerWidth < 523) {
-            let menuStyle = document.getElementById("menuStyle") || document.createElement("style");
-            menuStyle.id = "menuStyle";
-            menuStyle.innerHTML = `
-                .menuCont {
-                    scale: ${widthh} !important;
-                    height: ${(100 / widthh).toString()}dvh !important;
-                    transform-origin: top right !important;
-                }
-            `;
-            document.head.append(menuStyle);
-        }
-    }
+    fitLanguageMenu(lang);
 
     // Function to dynamically load Google Fonts
     function loadFont(fontUrl) {
@@ -463,8 +479,8 @@ function applyLanguage(lang) {
     // Apply the direction attribute to specific selectors for RTL languages
     const isRTL = rtlLanguages.includes(lang);
     const rtlSelectors = [".topDiv", ".searchbar", ".searchWithCont", ".resultBox", ".quotesCont",
-        ".leftDiv", ".shortcutsContainer", ".page", "#prompt-modal-box", ".todo-container",
-        ".bookmark-search-container", ".bookmark-controls-container", "#editBookmarkModal", ".liquidGlass-toast"];
+        ".leftDiv", ".shortcutsContainer", ".page", "#prompt-modal-box", ".todo-container", "#classicWidgets", "#classicWidgetDialog",
+        ".bookmark-search-container", ".bookmark-controls-container", "#editBookmarkModal", "#customThemeModal"];
 
     rtlSelectors.forEach(selector => {
         document.querySelectorAll(selector).forEach(el => {
@@ -483,31 +499,44 @@ function applyLanguage(lang) {
     // quotesText.style.textAlign = isRTL ? "right" : "left";
     quotesText.style.fontFamily = commonFontStack;
 
-    // Save the selected language in localStorage
-    document.documentElement.lang = lang;
-    saveLanguageStatus("selectedLanguage", lang);
+    document.documentElement.lang = lang === "idn" ? "id" : lang.replace("_", "-");
 }
 
-// Detect language from navigator.language
-document.getElementById("languageSelector").addEventListener("change", (event) => {
-    applyLanguage(event.target.value);
+// Keep translated controls inside the viewport after zoom and rotation.
+function fitLanguageMenu(lang) {
+    const panel = document.getElementById("menuCont");
+    const width = menuWidths[lang] || menuWidths.en;
+    const scale = Math.min(1, Math.max(window.innerWidth, 1) / parseInt(width, 10));
+    panel.style.width = width;
+    panel.style.scale = String(scale);
+    panel.style.height = (100 / scale) + "dvh";
+    panel.style.transformOrigin = "top right";
+}
+window.addEventListener("resize", () => fitLanguageMenu(resolvedLanguage));
+
+const languageSelector = document.getElementById("languageSelector");
+languageSelector.value = useSystemLanguage ? "system" : resolvedLanguage;
+languageSelector.addEventListener("change", (event) => {
+    const value = event.target.value;
+    saveLanguageStatus("selectedLanguageMode", value === "system" ? "system" : "manual");
+    saveLanguageStatus("selectedLanguage", value === "system" ? getDetectedLanguage() : value);
     location.reload();
 });
 
-// Function to apply the language when the page loads
-window.onload = function () {
-    const savedLanguage = getLanguageStatus("selectedLanguage") || "en"; // Default language is English
-    document.getElementById("languageSelector").value = savedLanguage;
-    applyLanguage(savedLanguage);
-};
+document.addEventListener("DOMContentLoaded", () => applyLanguage(resolvedLanguage));
 
 // Function to save the language status in localStorage
 function saveLanguageStatus(key, languageStatus) {
-    localStorage.setItem(key, languageStatus);
+    try {
+        if (localStorage.getItem(key) !== languageStatus) localStorage.setItem(key, languageStatus);
+    } catch {
+        // A full profile must still be able to open a localized tab.
+    }
 }
 
 // Function to get the language status from localStorage
 function getLanguageStatus(key) {
+    if (key === "selectedLanguage") return resolvedLanguage;
     return localStorage.getItem(key);
 }
 

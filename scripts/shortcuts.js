@@ -150,16 +150,21 @@ const iconUtils = (() => {
         let hostname;
 
         function createLetterFallback() {
+            // String iteration keeps a non-BMP initial (such as an emoji) intact.
+            function initial(text) {
+                const [first = "?"] = text.trim();
+                return /^[\uD800-\uDFFF]$/.test(first) ? "?" : first.toUpperCase();
+            }
             let letter = "?";
 
             if (name.trim()) {
-                letter = name.trim().charAt(0).toUpperCase();
+                letter = initial(name);
             } else {
                 try {
                     hostname = new URL(normalizeUrl(url)).hostname.replace(/^www\./, "");
-                    letter = hostname.charAt(0).toUpperCase() || "?";
+                    letter = initial(hostname);
                 } catch {
-                    letter = (url.trim()?.charAt(0) || "?").toUpperCase();
+                    letter = initial(url);
                 }
             }
 
@@ -181,22 +186,24 @@ const iconUtils = (() => {
             const img = document.createElement("img");
             img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
             img.alt = "";
-            return img;
+            return setIconType(img, "letter");
         }
 
-        if (customIcon && isValidCustomIconUrl(customIcon)) {
-            const customIconImg = document.createElement("img");
-            customIconImg.src = customIcon.trim();
-            customIconImg.alt = "";
-            customIconImg.referrerPolicy = "no-referrer";
-            setIconType(customIconImg, "custom");
-            customIconImg.addEventListener("error", () => {
-                customIconImg.src = createLetterFallback().src;
-                setIconType(customIconImg, "letter");
-            }, { once: true });
-
-            return customIconImg;
+        // Show a local icon immediately, including while a slow or offline
+        // request is pending. No connectivity probe or extra proxy is needed.
+        function loadIcon(src, type) {
+            const fallback = createLetterFallback();
+            if (!src.startsWith("data:") && window.myntDataChoices?.allowed("browsingActivity") === false) return fallback;
+            const img = new Image();
+            img.alt = "";
+            img.referrerPolicy = "no-referrer";
+            setIconType(img, type);
+            img.addEventListener("load", () => fallback.replaceWith(img), { once: true });
+            img.src = src;
+            return fallback;
         }
+
+        if (customIcon && isValidCustomIconUrl(customIcon)) return loadIcon(customIcon.trim(), "custom");
 
         try {
             hostname = new URL(normalizeUrl(url)).hostname.replace(/^www\./, "");
@@ -207,19 +214,7 @@ const iconUtils = (() => {
         const presetLogo = getPresetLogo?.(hostname);
         if (presetLogo) return presetLogo;
 
-        // Fetch favicon from Google
-        const img = document.createElement("img");
-
-        img.src = `https://s2.googleusercontent.com/s2/favicons?domain_url=https://${hostname}&sz=256`;
-        img.alt = "";
-        img.referrerPolicy = "no-referrer";
-        setIconType(img, "default");
-        img.addEventListener("error", () => {
-            img.src = createLetterFallback().src;
-            setIconType(img, "letter");
-        }, { once: true });
-
-        return img;
+        return loadIcon(`https://s2.googleusercontent.com/s2/favicons?domain_url=https://${hostname}&sz=256`, "default");
     }
 
     return { normalizeUrl, validateIconInput, readIconFile, setIconType, getLogoHtml };
@@ -273,53 +268,51 @@ document.addEventListener("DOMContentLoaded", function () {
             name: "YouTube",
             url: "youtube.com",
             domains: ["youtube.com", "m.youtube.com", "youtu.be"],
-            svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" class="accentColor shortcutDarkColor"/><g style="transform: scale(0.6); transform-origin: center;"><path class="bgLightTint" id="darkLightTint" fill-rule="evenodd"
-                    d="M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z"/></g></svg>`
+            template: "shortcutLogo1"
         },
         {
             name: "Gmail",
             url: "mail.google.com",
             domains: ["gmail.com", "mail.google.com"],
-            svg: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" class="accentColor shortcutDarkColor"/><g style="transform: scale(0.58); transform-origin: center;"><path class="bgLightTint" id="darkLightTint" 
-                    d="m8.606 13.6 3.396 2.323 3.274-2.259 7.338 7.24q-.29.095-.614.096H2c-.264 0-.516-.052-.747-.144zM24 7.652V19a2 2 0 0 1-.18.83l-7.193-7.097zM0 7.715l7.25 4.958-7.123 7.03A2.04 2.04 0 0 1 0 19ZM22 3a2 2 0 0 1 2 2v.704l-12.002 8.274L0 5.772V5a2 2 0 0 1 2-2Z"/></g></svg>`
+            template: "shortcutLogo2"
         },
         {
             name: "Telegram",
             url: "web.telegram.org",
             domains: ["telegram.org", "t.me", "web.telegram.org"],
-            svg: `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path class="accentColor shortcutDarkColor"
-                    d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0Zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38Z"/></svg>`
+            template: "shortcutLogo3"
         },
         {
             name: "WhatsApp",
             url: "web.whatsapp.com",
             domains: ["whatsapp.com", "web.whatsapp.com", "api.whatsapp.com"],
-            svg: `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path class="accentColor shortcutDarkColor"
-                    d="M10 0c5.523 0 10 4.477 10 10s-4.477 10-10 10a9.953 9.953 0 0 1-5.03-1.355L.004 20l1.352-4.968A9.953 9.953 0 0 1 0 10C0 4.477 4.477 0 10 0ZM6.592 5.3l-.2.008a.961.961 0 0 0-.372.1 1.293 1.293 0 0 0-.294.228c-.12.113-.188.211-.261.306a2.73 2.73 0 0 0-.566 1.678c.002.49.13.967.33 1.413.409.902 1.082 1.857 1.97 2.742.214.213.424.427.65.626a9.448 9.448 0 0 0 3.84 2.046l.568.087c.185.01.37-.004.556-.013a1.99 1.99 0 0 0 .833-.231c.131-.067.259-.14.383-.22 0 0 .043-.028.125-.09.135-.1.218-.171.33-.288.083-.086.155-.187.21-.302.078-.163.156-.474.188-.733.024-.198.017-.306.014-.373-.004-.107-.093-.218-.19-.265l-.582-.261s-.87-.379-1.402-.621a.497.497 0 0 0-.176-.041.482.482 0 0 0-.378.127c-.005-.002-.072.055-.795.931a.35.35 0 0 1-.368.13 1.432 1.432 0 0 1-.191-.066c-.124-.052-.167-.072-.252-.108a6.028 6.028 0 0 1-1.575-1.003c-.126-.11-.243-.23-.363-.346a6.298 6.298 0 0 1-1.02-1.268l-.059-.095a.923.923 0 0 1-.102-.205c-.038-.147.061-.265.061-.265s.243-.266.356-.41c.11-.14.203-.276.263-.373.118-.19.155-.385.093-.536-.28-.684-.57-1.365-.868-2.041-.059-.134-.234-.23-.393-.249a4.439 4.439 0 0 0-.162-.016 3.385 3.385 0 0 0-.403.004l.201-.008.001.001Z"/></svg>`
+            template: "shortcutLogo4"
         },
         {
             name: "Twitter",
             url: "x.com",
             domains: ["twitter.com", "x.com"],
-            svg: `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path class="accentColor shortcutDarkColor"
-                    d="M10 0c5.529 0 10 4.471 10 10s-4.471 10-10 10S0 15.529 0 10 4.471 0 10 0ZM8.171 15.271c4.429 0 6.858-3.671 6.858-6.857V8.1a4.783 4.783 0 0 0 1.2-1.257c-.429.186-.9.314-1.386.386.5-.3.886-.772 1.057-1.329a5.215 5.215 0 0 1-1.529.586 2.405 2.405 0 0 0-1.757-.757A2.42 2.42 0 0 0 10.2 8.143c0 .186.014.371.071.543-2-.1-3.785-1.057-4.971-2.515-.2.358-.329.772-.329 1.215 0 .828.429 1.571 1.072 2-.4 0-.772-.115-1.086-.3v.028c0 1.172.829 2.143 1.929 2.372a2.3 2.3 0 0 1-.629.085c-.157 0-.3-.014-.457-.042.3.957 1.2 1.657 2.243 1.671a4.883 4.883 0 0 1-3 1.029c-.2 0-.386 0-.572-.029a6.765 6.765 0 0 0 3.686 1.086"/></svg>`
+            template: "shortcutLogo5"
         },
         {
             name: "Discord",
             url: "discord.com/app",
             domains: ["discord.com", "discord.gg", "discordapp.com"],
-            svg: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" class="accentColor shortcutDarkColor"/><g style="transform: scale(0.75); transform-origin: center;"><path class="bgLightTint" id="darkLightTint"
-                    d="M19.303 5.337A17.3 17.3 0 0 0 14.963 4c-.191.329-.403.775-.552 1.125a16.6 16.6 0 0 0-4.808 0C9.454 4.775 9.23 4.329 9.05 4a17 17 0 0 0-4.342 1.337C1.961 9.391 1.218 13.35 1.59 17.255a17.7 17.7 0 0 0 5.318 2.664 13 13 0 0 0 1.136-1.836c-.627-.234-1.22-.52-1.794-.86.149-.106.297-.223.435-.34 3.46 1.582 7.207 1.582 10.624 0 .149.117.287.234.435.34-.573.34-1.167.626-1.793.86a13 13 0 0 0 1.135 1.836 17.6 17.6 0 0 0 5.318-2.664c.457-4.52-.722-8.448-3.1-11.918M8.52 14.846c-1.04 0-1.889-.945-1.889-2.101s.828-2.102 1.89-2.102c1.05 0 1.91.945 1.888 2.102 0 1.156-.838 2.1-1.889 2.1m6.974 0c-1.04 0-1.89-.945-1.89-2.101s.828-2.102 1.89-2.102c1.05 0 1.91.945 1.889 2.102 0 1.156-.828 2.1-1.89 2.1"/></g></svg>`
+            template: "shortcutLogo6"
         }
     ];
 
     // Cache for shortcuts data
     let shortcutsCache = [];
+    let scheduled = false;
 
     // Initialization
     loadSettings();
     setupEventListeners();
     loadShortcuts();
+    window.addEventListener("mynt-data-choice", ({detail}) => {
+        if (detail === "browsingActivity") renderAllShortcuts(shortcutsCache);
+    });
 
     // Loads all settings from localStorage and applies them
     function loadSettings() {
@@ -380,19 +373,33 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 800);
     }
 
-    // Loads shortcuts from localStorage or uses presets if none exist
-    function loadShortcuts() {
-        const amount = localStorage.getItem("shortcutAmount") || presets.length;
-        const deleteInactive = amount <= 1;
-
-        shortcutsCache = [];
-
-        for (let i = 0; i < amount; i++) {
+    function readShortcuts() {
+        const amount = Math.min(MAX_SHORTCUTS,Number(localStorage.getItem("shortcutAmount")) || presets.length);
+        return Array.from({length:amount},(_,i) => {
             const name = localStorage.getItem(`shortcutName${i}`) || (presets[i] ? presets[i].name : PLACEHOLDER.name);
             const url = localStorage.getItem(`shortcutURL${i}`) || (presets[i] ? presets[i].url : PLACEHOLDER.url);
             const icon = localStorage.getItem(`shortcutIcon${i}`) || "";
+            return {name,url,icon};
+        });
+    }
+    // Only manual links are shared with a collection card. Keep browsing
+    // history, custom icon data and the topSites permission in the dock.
+    window.myntShortcutLinks = () => readShortcuts().map(({name,url}) => ({name,url:normalizeUrl(url)}));
+    function shortcutsChanged() {
+        if (scheduled) return;
+        scheduled = true;
+        queueMicrotask(() => {
+            scheduled = false;
+            window.dispatchEvent(new Event("mynt-shortcuts"));
+        });
+    }
 
-            shortcutsCache.push({ name, url, icon });
+    function loadShortcuts() {
+        shortcutsCache = readShortcuts();
+        const amount = shortcutsCache.length;
+        const deleteInactive = amount <= 1;
+        shortcutsChanged();
+        for (const [i,{name,url,icon}] of shortcutsCache.entries()) {
 
             const entry = createShortcutEntry(name, url, icon, deleteInactive, i);
             dom.shortcutSettingsContainer.appendChild(entry);
@@ -417,44 +424,17 @@ document.addEventListener("DOMContentLoaded", function () {
         entry.draggable = true;
         entry._index = index;
 
-        entry.innerHTML = `
-            <div class="grip-container" draggable="true">
-                <svg stroke="currentColor" width="18" height="18" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                    <circle cy="2" cx="5.5" r=".75"/>
-                    <circle cy="8" cx="5.5" r=".75"/>
-                    <circle cy="14" cx="5.5" r=".75"/>
-                    <circle cy="2" cx="10.5" r=".75"/>
-                    <circle cy="8" cx="10.5" r=".75"/>
-                    <circle cy="14" cx="10.5" r=".75"/>
-                </svg>
-            </div>
-            <div class="shortcutInputGroup">
-                <input class="shortcutName" placeholder="${PLACEHOLDER.inputName}" value="${escapeHtml(name)}">
-                <div class="shortcutInputRow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39"/></svg>
-                    <input class="URL" placeholder="${PLACEHOLDER.inputUrl}" value="${escapeHtml(url)}">
-                </div>
-                <div class="shortcutInputRow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"/></svg>
-                    <input class="iconURL" placeholder="${PLACEHOLDER.inputIcon}" value="${escapeHtml(iconUrl || "")}">
-                </div>
-            </div>
-            <div class="shortcutActions">
-                <button type="button" class="uploadCustomIconButton has-tooltip">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                        <path d="M12 3.5a.89.89 0 0 0-.641.27l-3.57 3.571a.895.895 0 0 0 1.265 1.265l2.051-2.051v8.577a.895.895 0 1 0 1.79 0V6.555l2.051 2.051a.895.895 0 0 0 1.266-1.265l-3.57-3.57A.91.91 0 0 0 12 3.5m-6.263 9.842c-.494 0-.895.4-.895.895v3.579A2.7 2.7 0 0 0 7.526 20.5h8.948a2.7 2.7 0 0 0 2.684-2.684v-3.58a.895.895 0 1 0-1.79 0v3.58c0 .505-.39.895-.894.895H7.526a.88.88 0 0 1-.894-.895v-3.58c0-.493-.401-.894-.895-.894"/>
-                    </svg>
-                </button>
-                <input type="file" class="iconFileInput" accept="image/*" hidden>
-                <div class="shortcutDelete">
-                    <button class="has-tooltip ${deleteInactive ? 'inactive' : ''}">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24">
-                            <path d="M7.8 20.4q-.742 0-1.271-.529Q6 19.343 6 18.6v-12h-.3q-.383 0-.641-.257-.259-.258-.259-.638t.259-.643Q5.317 4.8 5.7 4.8h3.9v-.3q0-.383.259-.641.258-.259.641-.259h3q.383 0 .641.259.259.258.259.641v.3h3.9q.383 0 .641.257.259.257.259.638 0 .38-.259.643-.258.262-.641.262H18v11.99q0 .76-.529 1.285-.529.525-1.271.525Zm8.4-13.8H7.8v12h8.4zm-5.705 10.2q.38 0 .643-.259.262-.259.262-.641V9.3q0-.383-.257-.641-.258-.259-.638-.259t-.643.259Q9.6 8.917 9.6 9.3v6.6q0 .383.257.641.258.259.638.259Zm3 0q.38 0 .643-.259.262-.259.262-.641V9.3q0-.383-.257-.641-.258-.259-.638-.259t-.643.259q-.262.258-.262.641v6.6q0 .383.257.641.258.259.638.259ZM7.8 6.6v12z"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        `;
+        entry.append(document.getElementById("shortcutEntryTemplate").content.cloneNode(true));
+        for (const [selector, value, placeholder] of [
+            [".shortcutName", name, PLACEHOLDER.inputName],
+            [".URL", url, PLACEHOLDER.inputUrl],
+            [".iconURL", iconUrl || "", PLACEHOLDER.inputIcon]
+        ]) {
+            const input = entry.querySelector(selector);
+            input.placeholder = placeholder;
+            input.defaultValue = value;
+        }
+        entry.querySelector(".shortcutDelete button").classList.toggle("inactive", deleteInactive);
 
         const inputs = entry.querySelectorAll("input.shortcutName, input.URL, input.iconURL");
         const uploadButton = entry.querySelector(".uploadCustomIconButton");
@@ -544,17 +524,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Escapes HTML to prevent XSS
-    function escapeHtml(unsafe) {
-        return unsafe.replace(/[&<>"']/g, match => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;",
-        }[match]));
-    }
-
     // Shortcut-specific logos (GitHub and presets), used by getLogoHtml
     function getPresetLogo(hostname) {
         // GitHub shortcut
@@ -569,9 +538,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Check presets for matching domain
         const preset = presets.find(p => p.domains.includes(hostname));
         if (preset) {
-            const wrapper = document.createElement("div");
-            wrapper.innerHTML = preset.svg;
-            const svgElement = wrapper.firstElementChild;
+            const svgElement = document.getElementById(preset.template).content.firstElementChild.cloneNode(true);
             setIconType(svgElement, "default");
             return svgElement;
         }
@@ -894,6 +861,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             shortcutsCache = newOrder;
+            shortcutsChanged();
             renderAllShortcuts(newOrder);
         }
     }
@@ -1124,6 +1092,7 @@ document.addEventListener("DOMContentLoaded", function () {
             saveShortcut(nextEntry);
         }
         shortcutsCache.length = currentAmount - 1;
+        shortcutsChanged();
         localStorage.removeItem(`shortcutName${currentAmount - 1}`);
         localStorage.removeItem(`shortcutURL${currentAmount - 1}`);
         localStorage.removeItem(`shortcutIcon${currentAmount - 1}`);
@@ -1200,6 +1169,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         shortcutsCache[index] = { name, url, icon: iconInput.value || "" };
+        shortcutsChanged();
     }
 
     // Used by "Add to shortcuts" in bookmarks.js

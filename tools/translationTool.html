@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="../favicon/icon48.png" type="image/png">
+    <title>MYNT Translation Tool</title>
+    <link rel="stylesheet" href="translationTool.css">
+    <script defer src="../locales/pt.js"></script>
+    <script defer src="../locales/en.js"></script>
+    <script defer src="../locales/es.js"></script>
+    <script defer src="../locales/hi.js"></script>
+    <script defer src="../locales/hu.js"></script>
+    <script defer src="../locales/zh.js"></script>
+    <script defer src="../locales/cs.js"></script>
+    <script defer src="../locales/it.js"></script>
+    <script defer src="../locales/tr.js"></script>
+    <script defer src="../locales/bn.js"></script>
+    <script defer src="../locales/vi.js"></script>
+    <script defer src="../locales/ru.js"></script>
+    <script defer src="../locales/uz.js"></script>
+    <script defer src="../locales/ja.js"></script>
+    <script defer src="../locales/ko.js"></script>
+    <script defer src="../locales/idn.js"></script>
+    <script defer src="../locales/mr.js"></script>
+    <script defer src="../locales/fr.js"></script>
+    <script defer src="../locales/az.js"></script>
+    <script defer src="../locales/sl.js"></script>
+    <script defer src="../locales/ne.js"></script>
+    <script defer src="../locales/zh_TW.js"></script>
+    <script defer src="../locales/ur.js"></script>
+    <script defer src="../locales/de.js"></script>
+    <script defer src="../locales/fa.js"></script>
+    <script defer src="../locales/ar_SA.js"></script>
+    <script defer src="../locales/el.js"></script>
+    <script defer src="../locales/ta.js"></script>
+    <script defer src="../locales/th.js"></script>
+    <script defer src="../locales/pl.js"></script>
+    <script defer src="../locales/uk.js"></script>
+    <script defer src="../locales/sv.js"></script>
+    <script defer src="../locales/hy.js"></script>
+    <script defer src="localeParser.js"></script>
+    <script defer src="translationTool.js"></script>
+</head>
+
+<body id="mynt-lka" class="mynt-lka">
+    <header class="tool-header">
+        <div class="tool-header-inner">
+            <div class="tool-brand">
+                <img class="tool-brand-icon" src="../favicon/icon128.png" alt="MYNT" width="40" height="40">
+                <div>
+                    <h1>MYNT Translation Tool</h1>
+                    <span>Analyze, translate inline, and export locale files</span>
+                </div>
+            </div>
+            <button type="button" class="theme-cycle-btn" id="theme-cycle" data-mode="light" aria-label="Cycle theme: Light / Dark / System" title="Cycle theme">
+                <!-- Sun -->
+                <svg class="t-icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <!-- Moon -->
+                <svg class="t-icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
+                <!-- Monitor / System -->
+                <svg class="t-icon icon-monitor" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <noscript>Enable JavaScript to load the translation editor.</noscript>
+        <section class="card">
+            <h2 class="card-title">Translation overview</h2>
+            <div id="stats-grid" class="stats-grid"></div>
+
+            <div class="loader-row">
+                <div id="dropzone" class="dropzone">
+                    <div class="dropzone-text">
+                        <strong>Test a locale file</strong>
+                        Drop a locale script or JSON file here, such as <code>nl.js</code> or <code>nl.json</code>.
+                        Files and drafts stay in this browser.
+                    </div>
+                    <input type="file" id="locale-file-input" accept=".js,.json,text/javascript,application/javascript,application/json" hidden>
+                    <button type="button" class="btn btn-primary" id="browse-file-btn">Load file</button>
+                </div>
+
+                <form class="new-lang-box" id="new-lang-form">
+                    <strong>Start a brand-new language</strong>
+                    <div class="new-lang-inputs">
+                        <input type="text" id="new-lang-code" class="input-field code-input" placeholder="Code (e.g. nl)" aria-label="New language code">
+                        <input type="text" id="new-lang-name" class="input-field name-input" placeholder="Name (e.g. Dutch)" aria-label="New language name">
+                        <button type="submit" class="btn btn-primary" id="create-new-lang-btn">Start</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="storage-status" class="status-banner" role="alert"></div>
+            <div id="loader-status" class="status-banner" role="status"></div>
+
+            <details class="checklist-box">
+                <summary>Contributor checklist when adding or updating a language</summary>
+                <ol>
+                    <li>Keep <code>{placeholders}</code> (such as <code>{title}</code>, <code>{size}</code>, <code>{max}</code>, <code>{count}</code>, <code>{name}</code>) and <code>&lt;a&gt;</code> links intact.</li>
+                    <li>Save your file under <code>locales/&lt;code&gt;.js</code> with <code>const &lt;code&gt; = { ... };</code>.</li>
+                    <li>For a <strong>new language</strong>, register it in <code>index.html</code>, <code>scripts/languages.js</code>, <code>scripts/clock.js</code>, <code>README.md</code>, <code>tools/translationTool.html</code>, and <code>tools/translationTool.js</code>.</li>
+                    <li>Test visually in Chrome &amp; Firefox. Verify humidity/menu widths don't wrap.</li>
+                </ol>
+            </details>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">Completed Languages</h2>
+            <div id="complete" class="completed-grid"></div>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">Language Key Analysis &amp; Inline Editor</h2>
+            <div class="toolbar">
+                <input type="search" id="search-input" class="input-field search-input" placeholder="Filter by language or key name..." aria-label="Filter languages or keys">
+                <div class="filter-pills" role="group" aria-label="Filter by status">
+                    <button type="button" class="pill-btn active" data-filter="all">All</button>
+                    <button type="button" class="pill-btn" data-filter="missing">Missing</button>
+                    <button type="button" class="pill-btn" data-filter="warnings">Warnings</button>
+                    <button type="button" class="pill-btn" data-filter="extra">Extra</button>
+                    <button type="button" class="pill-btn" data-filter="custom">Loaded / New</button>
+                </div>
+                <div class="lang-actions-group">
+                    <button type="button" class="btn" id="expand-all-btn">Expand All</button>
+                    <button type="button" class="btn" id="collapse-all-btn">Collapse All</button>
+                </div>
+            </div>
+            <div id="results"></div>
+        </section>
+    </main>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <template id="icon-check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="15" height="15"><path d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"/></svg></template>
+    <template id="icon-chevron"><svg class="chevron-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></template>
+</body>
+
+</html>

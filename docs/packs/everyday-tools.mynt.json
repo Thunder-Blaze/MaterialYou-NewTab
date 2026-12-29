@@ -1,0 +1,17 @@
+{
+  "format": "mynt-layout",
+  "version": 1,
+  "name": "Everyday tools",
+  "search": false,
+  "shortcuts": false,
+  "font": "default",
+  "gap": 16,
+  "tiles": [
+    {"type":"sketch", "width":2, "height":2, "opacity":96, "blur":12, "radius":30},
+    {"type":"meeting", "width":2, "height":2, "opacity":96, "blur":12, "radius":30},
+    {"type":"palette", "width":1, "height":1, "opacity":96, "blur":12, "radius":30},
+    {"type":"breathing", "width":1, "height":1, "opacity":96, "blur":12, "radius":30},
+    {"type":"water", "width":1, "height":1, "opacity":96, "blur":12, "radius":30},
+    {"type":"stopwatch", "width":1, "height":1, "opacity":96, "blur":12, "radius":30}
+  ]
+}

@@ -1,5 +1,24 @@
 // Farsi (Persian)
 const fa = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "زبان سیستم",
+    "editPalette": "ویرایش پالت",
+    "palette_primary": "اصلی",
+    "palette_secondary": "ثانویه",
+    "palette_background": "پس‌زمینه",
+    "palette_accent": "تأکیدی",
+    "palette_text": "متن",
+    "palette_highlight": "سطح",
+    "generatePalette": "ساخت از رنگ اصلی",
+    "loadPalette": "بارگذاری پالت ذخیره‌شده",
+    "paletteContrast": "کنتراست کم است. رنگ متن یا پس‌زمینه را تغییر دهید.",
+    "classicBackdropText": "پس‌زمینهٔ آبشار در Classic",
+    "classicWidgetsTitle": "ابزارک‌های Classic",
+    "weatherUnavailable": "اطلاعات آب‌وهوا در دسترس نیست",
+    "enableOnlineWeather": "فعال کردن آب‌وهوای آنلاین",
+    "firefoxAdaptiveText": "هماهنگی با پوستهٔ Firefox",
+    "fallbackProxyText": "در صورت خطا، دریافت دوبارهٔ پیشنهادها با پراکسی دوم",
+
     // Title
     "newTabTitle": "برگه جدید",
 
@@ -207,7 +226,7 @@ const fa = {
     // GPS
     "useGPS": "استفاده از GPS",
     "useGPSInfo": "فعال کردن GPS برای به‌روزرسانی زنده موقعیت مکانی",
-    "GPSDisclaimer": "داده‌های موقعیت مکانی شما صرفاً برای ارائه به‌روزرسانی‌های دقیق آب و هوا استفاده می‌شود. این داده‌ها به طور موقت در مرورگر ذخیره شده و نه با هیچ سرویس شخص ثالثی به اشتراک گذاشته می‌شود و نه برای ما قابل دسترسی است.\n\nبا فعال کردن GPS، شما با اشتراک‌گذاری موقعیت مکانی خود با افزونه به صورت محلی موافقت می‌کنید.",
+    "GPSDisclaimer": "مختصات GPS برای دریافت آب‌وهوای محلی به WeatherAPI فرستاده شود؟ اگر GPS در دسترس نباشد، MYNT مکان تقریبی را از نشانی IP تخمین می‌زند. مختصات تشخیص‌داده‌شده به‌طور خودکار ذخیره نمی‌شوند.",
 
     // WeatherAPI
     "WeatherApiText": "کلید WeatherAPI خود را وارد کنید",

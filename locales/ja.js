@@ -1,5 +1,24 @@
 // Japanese
 const ja = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "システムの言語",
+    "editPalette": "パレットを編集",
+    "palette_primary": "メイン",
+    "palette_secondary": "サブ",
+    "palette_background": "背景",
+    "palette_accent": "アクセント",
+    "palette_text": "文字",
+    "palette_highlight": "サーフェス",
+    "generatePalette": "メインの色から生成",
+    "loadPalette": "保存したパレットを読み込む",
+    "paletteContrast": "コントラストが低いです。文字色か背景色を変更してください。",
+    "classicBackdropText": "Classic の滝の背景",
+    "classicWidgetsTitle": "Classic のウィジェット",
+    "weatherUnavailable": "天気情報を取得できません",
+    "enableOnlineWeather": "オンラインの天気情報を有効にする",
+    "firefoxAdaptiveText": "Firefox のテーマに合わせる",
+    "fallbackProxyText": "候補の取得に失敗したら別のプロキシで再試行",
+
     // Title
     "newTabTitle": "新しいタブ",
 
@@ -278,7 +297,7 @@ const ja = {
     // GPS
     "useGPS": "GPSを使う",
     "useGPSInfo": "ライブ位置情報更新用にGPSを有効にする",
-    "GPSDisclaimer": "位置情報は天気の更新のためだけに使用されます。位置情報は端末内に一時保存され、開発者や第三者は確認できません。\n\nGPSを有効にすることで、ローカルでの位置情報の共有に同意したものとみなされます。",
+    "GPSDisclaimer": "地域の天気を取得するために GPS 座標を WeatherAPI に送信しますか？ GPS が使えない場合、MYNT は IP アドレスからおおよその位置を推定します。自動検出した座標は保存されません。",
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPIキーを入力",

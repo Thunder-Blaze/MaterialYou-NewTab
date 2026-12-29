@@ -22,23 +22,33 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     adjustZoomInfo.textContent = adjustZoomInfoText;
 
-    // Change browser theme info based on the user's browser
-    const changeBrowserThemeInfo = document.getElementById("changeBrowserThemeInfo");
-    if (isFirefoxAll) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.firefoxThemeInfo || translations["en"].firefoxThemeInfo;
-    } else if (isEdge) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.edgeThemeInfo || translations["en"].edgeThemeInfo;
-    } else if (isBrave) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.braveThemeInfo || translations["en"].braveThemeInfo;
-    } else {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.chromeThemeInfo || translations["en"].chromeThemeInfo;
+    // Old catalogs contain one translated link in each of these tips. Keep
+    // the wording and placement, while the destination stays in local code.
+    function renderTip(target, key, destination) {
+        const text = getTranslation(key);
+        const link = destination && /<a\s[^>]*>([^<]+)<\/a>/i.exec(text);
+        if (!link) {
+            target.textContent = text;
+            return;
+        }
+        const anchor = document.createElement("a");
+        anchor.href = destination;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.textContent = link[1];
+        target.replaceChildren(text.slice(0,link.index),anchor,text.slice(link.index + link[0].length));
     }
+    const tip = document.getElementById("changeBrowserThemeInfo");
+    if (isFirefoxAll) renderTip(tip,"firefoxThemeInfo","https://addons.mozilla.org/firefox/themes/");
+    else if (isEdge) renderTip(tip,"edgeThemeInfo");
+    else if (isBrave) renderTip(tip,"braveThemeInfo","https://chromewebstore.google.com/category/themes/");
+    else renderTip(tip,"chromeThemeInfo");
 
     const firefoxHomepage = document.getElementById("firefoxHomepage");
     const updateFirefoxHomepageInfo = document.getElementById("updateFirefoxHomepageInfo");
     if (isFirefox) {
         firefoxHomepage.style.display = "block";
-        updateFirefoxHomepageInfo.innerHTML = translations[currentLanguage]?.updateFirefoxHomepageInfo || translations["en"].updateFirefoxHomepageInfo;
+        renderTip(updateFirefoxHomepageInfo,"updateFirefoxHomepageInfo","https://github.com/prem-k-r/MaterialYouNewTab#-firefox");
     }
 
     // Hide tips
@@ -58,77 +68,10 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-// ------------------------------- Footer Toast -------------------------------
-(function () {
-    if (isFirefoxAll || !isDesktop) return; // Don't show on Firefox or mobile
-
-    const TOAST_DURATION = 30 * 1000; // 30 seconds
-    const STORAGE_KEY = 'chrome-footer-toast-shown';
-
-    const toast = document.getElementById('chromeFooterToast');
-    const progressBar = document.getElementById('toastProgressBar');
-    const closeBtn = document.getElementById('toastClose');
-
-    let progressInterval;
-    let elapsedTime = 0;
-    let lastTick = 0;
-    let isPaused = false;
-
-    function showToast() {
-        // Check if toast has been shown before
-        const hasShown = localStorage.getItem(STORAGE_KEY);
-        if (hasShown) return;
-
-        // Mark as shown
-        localStorage.setItem(STORAGE_KEY, 'true');
-
-        // Show toast after brief delay
-        setTimeout(() => {
-            toast.classList.add('show');
-            startProgress();
-        }, 1500);
-    }
-
-    function hideToast() {
-        toast.classList.remove('show');
-        clearInterval(progressInterval);
-    }
-
-    function startProgress() {
-        lastTick = Date.now();
-
-        progressInterval = setInterval(() => {
-            if (isPaused) return;
-
-            const now = Date.now();
-            elapsedTime += now - lastTick;
-            lastTick = now;
-
-            const remaining = Math.max(0, 100 - (elapsedTime / TOAST_DURATION) * 100);
-
-            progressBar.style.width = remaining + '%';
-
-            if (elapsedTime >= TOAST_DURATION) {
-                hideToast();
-            }
-        }, 50);
-    }
-
-    // Hover pause
-    toast.addEventListener('mouseenter', () => {
-        isPaused = true;
-    });
-
-    toast.addEventListener('mouseleave', () => {
-        isPaused = false;
-        lastTick = Date.now();
-    });
-
-    closeBtn.addEventListener('click', hideToast);
-
-    showToast();
-})();
-
+// Keep browser-specific help in Appearance instead of covering a new tab.
+if (isDesktop && !isFirefoxAll && location.protocol === "chrome-extension:") {
+    document.getElementById("chromeFooterTip").hidden = false;
+}
 
 // ------------------------------- Custom Select -------------------------------
 /*
@@ -140,8 +83,16 @@ document.addEventListener("DOMContentLoaded", function () {
  * disabled, focus(), option mutations, and "change" events continue working as usual.
  */
 (function () {
-    const CHEVRON = '<svg class="cs-chevron" viewBox="-40 -40 600 600" aria-hidden="true"><path d="M476 178 271 385c-6 6-16 6-22 0L44 178c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l161 163c6 6 16 6 22 0l161-162c6-6 16-6 22 0l22 22c5 6 5 15 0 21z"/></svg>';
-    const CHECK = '<svg class="cs-check" viewBox="0 0 520 520" aria-hidden="true"><path d="M191 425 26 259c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l124 125a10 10 0 0 0 15 0L452 95c6-6 16-6 22 0l22 22c6 6 6 16 0 22L213 425c-6 7-16 7-22 0z"/></svg>';
+    function selectIcon(name) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+        svg.setAttribute("class","cs-" + name);
+        svg.setAttribute("viewBox","0 0 24 24");
+        svg.setAttribute("aria-hidden","true");
+        const path = document.createElementNS(svg.namespaceURI,"path");
+        path.setAttribute("d",name === "check" ? "M2 12l2-2 5 5L20 4l2 2L9 19z" : "M3 8l2-2 7 7 7-7 2 2-9 9z");
+        svg.append(path);
+        return svg;
+    }
     const valueDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
     const indexDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "selectedIndex");
     let uid = 0;
@@ -165,8 +116,9 @@ document.addEventListener("DOMContentLoaded", function () {
         trigger.setAttribute("aria-haspopup", "listbox");
         trigger.setAttribute("aria-expanded", "false");
         trigger.setAttribute("aria-controls", menuId);
-        trigger.innerHTML = '<span class="cs-value"></span>' + CHEVRON;
-        const valueEl = trigger.firstElementChild;
+        const valueEl = document.createElement("span");
+        valueEl.className = "cs-value";
+        trigger.append(valueEl,selectIcon("chevron"));
 
         const labelEl = select.labels && select.labels[0];
         if (labelEl) {
@@ -222,7 +174,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 item.setAttribute("aria-selected", String(selected));
                 if (selected) {
                     item.classList.add("cs-selected");
-                    item.insertAdjacentHTML("beforeend", CHECK);
+                item.append(selectIcon("check"));
                 }
                 return item;
             }));
@@ -477,6 +429,11 @@ document.addEventListener("DOMContentLoaded", function () {
             action: "voice-search",
             el: micIcon,
             isEnabled: () => !micIconCheckbox?.checked && micIcon?.style.display !== "none"
+        },
+        "random-wallpaper": {
+            action: "random-wallpaper",
+            isEnabled: () => true,
+            run: () => applyRandomImage(false)
         }
     };
 
@@ -588,6 +545,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const aiModal = document.getElementById("aiToolsSettingsModal");
             const bookmarkModal = document.getElementById("editBookmarkModal");
             const isSubModalOpen =
+                document.querySelector("dialog[open]") ||
                 promptModal?.style.display === "flex" ||
                 aiModal?.style.display === "block" ||
                 bookmarkModal?.style.display === "block";
@@ -595,7 +553,71 @@ document.addEventListener("DOMContentLoaded", function () {
             if (isSubModalOpen) return;
             if (message.action !== "toggle-settings" && menuBar.style.display !== "none") return;
 
-            target.el?.click();
+            if (target.run) target.run();
+            else target.el?.click();
         });
     });
 });
+
+// Classic uses lightweight summaries. Load full cards only when opened
+// and defer the board editor until a dashboard is actually requested.
+(() => {
+    const key = "mynt.dashboard.v1";
+    const launcher = document.getElementById("openBoards");
+    let saved, appearance;
+    try {
+        saved = localStorage.getItem(key);
+        appearance = localStorage.getItem("mynt.wallpapers.v1");
+    } catch { /* The rest of the page can still work without storage. */ }
+
+    // Suppress location access while a saved layout is being checked. The
+    // dashboard will activate weather only if a visible card needs it.
+    if (saved) window.myntWeatherActive = false;
+    async function load() {
+        try {
+            const module = await import("../dashboard/main.js");
+            window.removeEventListener("storage", onBoardChange);
+            return module;
+        } catch (error) {
+            console.error("Could not open dashboards",error);
+            launcher.hidden = false;
+            const status = document.getElementById("boardMessage");
+            status.textContent = "Could not load the dashboard. Open the extension or the local development site.";
+            status.hidden = false;
+        }
+    }
+    function onBoardChange(event) {
+        if (event.key === key && event.newValue) load();
+    }
+    window.addEventListener("storage",onBoardChange);
+    async function openDashboardSettings(action) {
+        const module = await load();
+        if (!module || menuBar.inert) return;
+        closeMenuBar();
+        // A settings subview replaces the drawer immediately. Don't leave
+        // the outgoing drawer over the editor during its exit animation.
+        for (const animation of menuBar.getAnimations()) animation.finish();
+        module.openSettings(action);
+    }
+    launcher.onclick = () => openDashboardSettings("boards");
+    document.getElementById("openStudio").onclick = () => openDashboardSettings("studio");
+    document.getElementById("openGallery").onclick = () => openDashboardSettings("gallery");
+    document.getElementById("editBoard").onclick = () => openDashboardSettings("edit");
+    function loadClassicWidgets() {
+        if (document.body.classList.contains("mynt-dashboard")) return;
+        window.removeEventListener("mynt-layout", loadClassicWidgets);
+        import("../dashboard/classic-widgets.js").catch(error => console.error("Could not load Classic widgets", error));
+    }
+    window.addEventListener("mynt-layout", loadClassicWidgets);
+    document.addEventListener("DOMContentLoaded", () => {
+        if (saved || appearance) load().then(loadClassicWidgets);
+        else {
+            launcher.hidden = false;
+            loadClassicWidgets();
+        }
+        if (document.documentElement.lang !== "en") {
+            import("../dashboard/i18n.js").then(m => m.localizeDashboard())
+                .catch(error => console.error("Dashboard translations unavailable",error));
+        }
+    }, {once:true});
+})();

@@ -1,5 +1,25 @@
 // Swedish
 const sv = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Systemspråk",
+    "editPalette": "Redigera palett",
+    "palette_primary": "Primär",
+    "palette_secondary": "Sekundär",
+    "palette_background": "Bakgrund",
+    "palette_accent": "Accent",
+    "palette_text": "Text",
+    "palette_highlight": "Yta",
+    "generatePalette": "Skapa från primärfärgen",
+    "loadPalette": "Läs in sparad palett",
+    "paletteContrast": "Låg kontrast. Ändra text- eller bakgrundsfärgen.",
+    "classicBackdropText": "Vattenfallsbakgrund i Classic",
+    "classicWidgetsTitle": "Widgetar i Classic",
+    "weatherUnavailable": "Vädret är inte tillgängligt",
+    "enableOnlineWeather": "Aktivera väder online",
+    "firefoxAdaptiveText": "Använd Firefox-temat",
+    "fallbackProxyText": "Försök hämta förslag via en andra proxy vid fel",
+    "GPSDisclaimer": "Skicka dina GPS-koordinater till WeatherAPI för lokalt väder? Om GPS saknas uppskattar MYNT din plats med hjälp av IP-adressen. Automatiskt identifierade koordinater sparas inte.",
+
     // Body - Weather
     "conditionText": "Hej! Hur mår du idag?",
     "humidityLevel": "Luftfuktighet",

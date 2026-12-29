@@ -1,5 +1,24 @@
 // Korean
 const ko = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "시스템 기본값",
+    "editPalette": "팔레트 편집",
+    "palette_primary": "기본색",
+    "palette_secondary": "보조색",
+    "palette_background": "배경",
+    "palette_accent": "강조색",
+    "palette_text": "텍스트",
+    "palette_highlight": "표면",
+    "generatePalette": "기본색으로 생성",
+    "loadPalette": "저장된 팔레트 불러오기",
+    "paletteContrast": "대비가 낮습니다. 텍스트 또는 배경색을 변경해 보세요.",
+    "classicBackdropText": "Classic의 폭포 배경",
+    "classicWidgetsTitle": "Classic 위젯",
+    "weatherUnavailable": "날씨 정보를 가져올 수 없습니다",
+    "enableOnlineWeather": "온라인 날씨 사용",
+    "firefoxAdaptiveText": "Firefox 테마에 맞추기",
+    "fallbackProxyText": "추천 검색어를 불러오지 못하면 다른 프록시로 재시도",
+
     // Title
     "newTabTitle": "새 탭",
 
@@ -207,7 +226,7 @@ const ko = {
     // GPS
     "useGPS": "GPS 사용",
     "useGPSInfo": "실시간 위치로 날씨 업데이트",
-    "GPSDisclaimer": "위치 데이터는 정확한 날씨를 보여주기 위해서만 사용됩니다. 브라우저 안에서만 임시로 저장되며, 다른 서비스와 공유되지 않고 저희 또한 볼 수 없어요.\n\nGPS를 켜면 확장 프로그램 내에서만 위치 정보를 공유하는 것에 동의하게 되는것 입니다.",
+    "GPSDisclaimer": "지역 날씨를 확인하기 위해 GPS 좌표를 WeatherAPI로 보낼까요? GPS를 사용할 수 없으면 MYNT는 IP 주소로 대략적인 위치를 추정합니다. 자동으로 감지된 좌표는 저장되지 않습니다.",
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPI 키 입력",

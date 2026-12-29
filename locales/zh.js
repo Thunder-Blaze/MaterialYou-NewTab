@@ -1,5 +1,24 @@
 // Chinese (Simplified)
 const zh = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "跟随系统",
+    "editPalette": "编辑调色板",
+    "palette_primary": "主色",
+    "palette_secondary": "辅助色",
+    "palette_background": "背景",
+    "palette_accent": "强调色",
+    "palette_text": "文字",
+    "palette_highlight": "表面",
+    "generatePalette": "根据主色生成",
+    "loadPalette": "载入已保存的调色板",
+    "paletteContrast": "对比度较低，请尝试更改文字或背景颜色。",
+    "classicBackdropText": "Classic 瀑布背景",
+    "classicWidgetsTitle": "Classic 小组件",
+    "weatherUnavailable": "暂无天气信息",
+    "enableOnlineWeather": "启用在线天气",
+    "firefoxAdaptiveText": "跟随 Firefox 主题",
+    "fallbackProxyText": "建议获取失败时通过备用代理重试",
+
     // Title
     "newTabTitle": "新标签页",
 
@@ -205,7 +224,7 @@ const zh = {
     // GPS
     "useGPS": "使用GPS",
     "useGPSInfo": "启用GPS获取实时位置更新",
-    "GPSDisclaimer": "位置数据仅用于天气功能\n临时存储在浏览器中，不会共享给第三方\n启用GPS即表示同意本地位置共享",
+    "GPSDisclaimer": "是否将 GPS 坐标发送至 WeatherAPI 以获取当地天气？如果 GPS 不可用，MYNT 将根据 IP 地址估算你的位置。自动检测到的坐标不会被保存。",
 
     // WeatherAPI
     "WeatherApiText": "输入WeatherAPI密钥",

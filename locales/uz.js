@@ -1,5 +1,24 @@
 // Uzbek
 const uz = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Tizim tili",
+    "editPalette": "Palitrani tahrirlash",
+    "palette_primary": "Asosiy",
+    "palette_secondary": "Ikkilamchi",
+    "palette_background": "Fon",
+    "palette_accent": "Urgʻu",
+    "palette_text": "Matn",
+    "palette_highlight": "Sirt",
+    "generatePalette": "Asosiy rangdan yaratish",
+    "loadPalette": "Saqlangan palitrani yuklash",
+    "paletteContrast": "Kontrast past. Matn yoki fon rangini oʻzgartiring.",
+    "classicBackdropText": "Classic uchun sharshara foni",
+    "classicWidgetsTitle": "Classic vidjetlari",
+    "weatherUnavailable": "Ob-havo ma’lumoti mavjud emas",
+    "enableOnlineWeather": "Onlayn ob-havoni yoqish",
+    "firefoxAdaptiveText": "Firefox mavzusiga moslash",
+    "fallbackProxyText": "Takliflarni olishda xato boʻlsa, ikkinchi proksi orqali qayta urinish",
+
     // Body - Weather
     "conditionText": "Salom! Qalaysiz?",
     "humidityLevel": "Namlik",
@@ -188,7 +207,7 @@ const uz = {
     // GPS
     "useGPS": "GPSdan foydalanish",
     "useGPSInfo": "Jonli lokatsiya yangilanishlari uchun GPSni yoqish",
-    "GPSDisclaimer": "Lokatsiya ma'lumotlaringiz faqat aniq ob-havo ma'lumotlarini taqdim etish uchun ishlatiladi. U vaqtincha brauzer ichida saqlanadi va uchinchi tomon xizmatlariga uzatilmaydi.\n\nGPS'ni yoqish orqali lokatsiyangizni kengaytma bilan mahalliy tarzda bo'lishishga rozilik bildirasiz.",
+    "GPSDisclaimer": "Mahalliy ob-havo uchun GPS koordinatalaringiz WeatherAPI xizmatiga yuborilsinmi? GPS mavjud boʻlmasa, MYNT IP manzilingiz orqali joylashuvingizni taxmin qiladi. Avtomatik aniqlangan koordinatalar saqlanmaydi.",
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPI kalitini kiritish",

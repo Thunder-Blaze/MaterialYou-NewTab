@@ -1,5 +1,24 @@
 // Hungarian
 const hu = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Rendszer nyelve",
+    "editPalette": "Paletta szerkesztése",
+    "palette_primary": "Elsődleges",
+    "palette_secondary": "Másodlagos",
+    "palette_background": "Háttér",
+    "palette_accent": "Kiemelés",
+    "palette_text": "Szöveg",
+    "palette_highlight": "Felület",
+    "generatePalette": "Létrehozás az elsődleges színből",
+    "loadPalette": "Mentett paletta betöltése",
+    "paletteContrast": "Alacsony kontraszt. Módosítsd a szöveg vagy a háttér színét.",
+    "classicBackdropText": "Vízeséses háttér a Classic nézetben",
+    "classicWidgetsTitle": "A Classic nézet widgetjei",
+    "weatherUnavailable": "Az időjárás nem érhető el",
+    "enableOnlineWeather": "Online időjárás bekapcsolása",
+    "firefoxAdaptiveText": "A Firefox témájának használata",
+    "fallbackProxyText": "Sikertelen javaslatkérés megismétlése másik proxyn keresztül",
+
     // Title
     "newTabTitle": "Új oldal",
 
@@ -205,7 +224,7 @@ const hu = {
     // GPS
     "useGPS": "GPS használata",
     "useGPSInfo": "GPS engedélyezése az élő helyzet frissítéséhez",
-    "GPSDisclaimer": "A helyadataid kizárólag a pontos időjárás-előrejelzés biztosítására szolgálnak. Ezeket a böngésző ideiglenesen tárolja, és semmilyen harmadik fél szolgáltatással nem osztjuk meg, illetve számunkra sem hozzáférhetőek.\n\nA GPS engedélyezésével hozzájárulsz ahhoz, hogy a helyadataidat lokálisan, a bővítménnyel megoszd.",
+    "GPSDisclaimer": "Elküldöd a GPS-koordinátáidat a WeatherAPI-nak a helyi időjáráshoz? Ha a GPS nem érhető el, a MYNT az IP-címed alapján becsüli meg a helyzetedet. Az automatikusan észlelt koordinátákat nem menti.",
 
     // WeatherAPI
     "WeatherApiText": "Adja meg a WeatherAPI kulcsát",

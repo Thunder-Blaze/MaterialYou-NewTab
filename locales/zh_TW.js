@@ -1,5 +1,24 @@
 // Chinese (Traditional)
 const zh_TW = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "跟隨系統",
+    "editPalette": "編輯調色盤",
+    "palette_primary": "主色",
+    "palette_secondary": "輔助色",
+    "palette_background": "背景",
+    "palette_accent": "強調色",
+    "palette_text": "文字",
+    "palette_highlight": "表面",
+    "generatePalette": "依主色產生",
+    "loadPalette": "載入已儲存的調色盤",
+    "paletteContrast": "對比度較低，請嘗試變更文字或背景顏色。",
+    "classicBackdropText": "Classic 瀑布背景",
+    "classicWidgetsTitle": "Classic 小工具",
+    "weatherUnavailable": "無法取得天氣資訊",
+    "enableOnlineWeather": "啟用線上天氣",
+    "firefoxAdaptiveText": "跟隨 Firefox 佈景主題",
+    "fallbackProxyText": "取得建議失敗時透過備用代理伺服器重試",
+
     // Title
     "newTabTitle": "新分頁",
 
@@ -205,7 +224,7 @@ const zh_TW = {
     // GPS
     "useGPS": "使用 GPS",
     "useGPSInfo": "啟用 GPS 以獲取即時位置更新",
-    "GPSDisclaimer": "您的位置資料僅用於提供準確的天氣更新。資料會暫時儲存在瀏覽器內，不會與任何第三方共享或供我們存取。\n\n啟用 GPS 即表示您同意與擴充功能共享您的位置資料。",
+    "GPSDisclaimer": "要將 GPS 座標傳送至 WeatherAPI 以取得當地天氣嗎？如果無法使用 GPS，MYNT 將根據 IP 位址估算你的位置。系統不會儲存自動偵測的座標。",
 
     // WeatherAPI
     "WeatherApiText": "輸入您的 WeatherAPI 密鑰",

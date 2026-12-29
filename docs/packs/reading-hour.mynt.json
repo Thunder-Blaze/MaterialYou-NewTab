@@ -1,0 +1,63 @@
+{
+  "format": "mynt-layout",
+  "version": 1,
+  "name": "Reading hour",
+  "search": true,
+  "engines": false,
+  "shortcuts": false,
+  "font": "default",
+  "gap": 18,
+  "tiles": [
+    {
+      "type": "custom",
+      "design": {
+        "title": "Reading log",
+        "tone": "sage",
+        "align": "start",
+        "blocks": [
+          {"kind": "date", "text": ""},
+          {"kind": "heading", "text": "One chapter"},
+          {"kind": "text", "text": "Choose a book and settle in for 25 minutes."},
+          {"kind": "counter", "text": "Pages read", "value": 0}
+        ]
+      },
+      "width": 1,
+      "height": 1,
+      "opacity": 96,
+      "blur": 8,
+      "radius": 32
+    },
+    {
+      "type": "pomodoro",
+      "width": 1,
+      "height": 1,
+      "opacity": 96,
+      "blur": 8,
+      "radius": 32
+    },
+    {
+      "type": "notes",
+      "width": 1,
+      "height": 1,
+      "opacity": 96,
+      "blur": 8,
+      "radius": 32
+    },
+    {
+      "type": "facts",
+      "title": "Reading prompts",
+      "width": 1,
+      "height": 1,
+      "opacity": 96,
+      "blur": 8,
+      "radius": 32,
+      "entries": [
+        ["A turning point", "Which choice changed the direction of the story? Write down what might have happened instead."],
+        ["A detail", "Find one detail that appears twice. What changed between the two moments?"],
+        ["A question", "What would you most like to ask the author about this chapter?"],
+        ["A different voice", "How would a minor character describe the scene you just read?"],
+        ["A connection", "What did this chapter remind you of outside the book?"]
+      ]
+    }
+  ]
+}

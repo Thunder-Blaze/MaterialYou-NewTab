@@ -1,5 +1,24 @@
 // Marathi
 const mr = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "प्रणालीची भाषा",
+    "editPalette": "रंगसंगती संपादित करा",
+    "palette_primary": "मुख्य",
+    "palette_secondary": "दुय्यम",
+    "palette_background": "पार्श्वभूमी",
+    "palette_accent": "ठळक रंग",
+    "palette_text": "मजकूर",
+    "palette_highlight": "पृष्ठभाग",
+    "generatePalette": "मुख्य रंगावरून तयार करा",
+    "loadPalette": "जतन केलेली रंगसंगती लोड करा",
+    "paletteContrast": "रंगांतील फरक कमी आहे. मजकुराचा किंवा पार्श्वभूमीचा रंग बदला.",
+    "classicBackdropText": "Classic मध्ये धबधब्याची पार्श्वभूमी",
+    "classicWidgetsTitle": "Classic विजेट",
+    "weatherUnavailable": "हवामानाची माहिती उपलब्ध नाही",
+    "enableOnlineWeather": "ऑनलाइन हवामान सुरू करा",
+    "firefoxAdaptiveText": "Firefox ची थीम वापरा",
+    "fallbackProxyText": "सूचना न मिळाल्यास दुसऱ्या प्रॉक्सीद्वारे पुन्हा प्रयत्न करा",
+
     // Title
     "newTabTitle": "नवा टैब",
 
@@ -192,7 +211,7 @@ const mr = {
     // GPS
     "useGPS": "GPSचा उपयोग",
     "useGPSInfo": "लाइव स्थान अपडेट करण्यासाठी GPS सुरू करा",
-    "GPSDisclaimer": "आपल्या स्थानाची माहिती केवळ अचूक हवामान अपडेट करण्यासाठी उपयोग केली जात आहे. हे ब्राउझरमध्ये तात्पुरते साठवले जाते. ते कोणत्याही त्रयस्थ सेवांशी सामायिक केले जात नाही, तसेच आम्हालाही ते ॲक्सेस करता येत नाही.\n\nGPS सक्षम करून, तुम्ही तुमचे स्थान या एक्स्टेंशनसोबत स्थानिक पातळीवर सामायिक करण्यास संमती देता.",
+    "GPSDisclaimer": "स्थानिक हवामानासाठी GPS निर्देशांक WeatherAPI कडे पाठवायचे का? GPS उपलब्ध नसल्यास MYNT तुमच्या IP पत्त्यावरून अंदाजे स्थान ठरवते. आपोआप शोधलेले निर्देशांक जतन केले जात नाहीत.",
 
     // WeatherAPI
     "WeatherApiText": "आपली WeatherAPI key नोंदवा",

@@ -6,11 +6,10 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
-
 @font-face {
 	font-family: "poppins";
 	src: url("./fonts/Poppins-Regular.ttf") format("truetype");
+	font-display: swap;
 }
 
 * {
@@ -206,13 +205,34 @@ body {
 	width: 100%;
 	min-height: 100vh;
 	overflow: auto;
-	background-image: var(--bg-image, none);
-	background-size: cover;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-attachment: fixed;
-	height: 100%; /* Ensure the image fits the viewport height */
+	height: 100%;
 	margin: 0;
+}
+
+#bg-img {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: -1;
+	pointer-events: none;
+}
+
+#bg-img:not([src]) {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	#bg-img[src] {
+		animation: wallpaper-fade-in 0.3s ease;
+	}
+}
+
+@keyframes wallpaper-fade-in {
+	from {
+		opacity: 0;
+	}
 }
 
 /* Early-paint dark mode: applied by preload.js before deferred scripts run.
@@ -265,7 +285,7 @@ html:has(
 body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
-	> *:not(.menuBar, #bookmarksContainer),
+	> *:not(.menuBar, #bookmarksContainer, #bg-img),
 body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
@@ -273,7 +293,7 @@ body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.menuBar .themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
-	> *:not(.menuBar, #bookmarksContainer),
+	> *:not(.menuBar, #bookmarksContainer, #bg-img),
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.menuBar .themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
@@ -2902,82 +2922,125 @@ html[lang="ta"] .digiclock {
 	justify-content: flex-end;
 }
 
-/* lrectangle______________________ */
+/* Weather conditions, humidity and the location privacy control */
 .rightDiv .topDiv .lrectangle {
+	container: weather-details / inline-size;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: space-between;
 	height: 100%;
-	width: 100%;
+	min-width: 0;
 	border-radius: var(--round);
-	padding: 20px;
-	position: relative;
+	padding: 20px 22px;
 }
 
 #conditionText {
-	font-size: 1.2rem;
-	color: var(--textColorDark-blue);
+	font-size: 1.625rem;
+	font-weight: 600;
+	line-height: 1.4;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
-	max-width: 372px;
 }
 
-.cconnt {
-	width: calc(100% - 40px);
-	bottom: 20px;
-	height: fit-content;
-	position: absolute;
-	font-size: 1rem;
+.humidityBar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 19px;
+}
+
+.humidityBar svg {
+	color: var(--darkerColor-blue);
+	flex: none;
+}
+
+#humidityLevel {
+	overflow-wrap: anywhere;
+	font-size: .95rem;
+}
+
+.humidity-meter {
+	flex: 1;
+	min-width: 38px;
+	height: 12px;
+	margin-inline-start: 8px;
+	background: color-mix(in srgb, var(--darkerColor-blue) 22%, transparent);
+	mask: url("./svgs/humidity-wave.svg") repeat-x center left / 28px 12px;
+}
+
+.humidity-meter::before {
+	content: "";
+	display: block;
+	width: var(--humidity, 0%);
+	height: 100%;
+	background: var(--darkerColor-blue);
 }
 
 .tilesContainer {
-	height: 50px;
-	width: 100%;
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 20px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
 }
 
 .tilesContainer .tiles {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: .94rem;
+	color: var(--textColorDark-blue);
 	background-color: var(--whitishColor-blue);
-	border-radius: 22px;
-	position: relative;
-	height: 50px;
+	border: 0;
+	border-radius: 28px;
+	height: 48px;
+	padding-inline: 16px;
 }
 
 .tilesContainer .location {
-	background-color: var(--darkColor-blue);
-}
-
-.tilesContainer .location .location_spn {
+	cursor: pointer;
 	color: var(--whitishColor-blue);
+	background-color: var(--darkerColor-blue);
 }
 
-.tilesContainer .tiles .icon {
-	height: 100%;
-	aspect-ratio: 1/1;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+.tilesContainer .location:hover {
+	background-color: var(--textColorDark-blue);
 }
 
-.tilesContainer .tiles span {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	margin: auto;
-	color: var(--textColorDark-blue);
-	height: fit-content;
+.tilesContainer .icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 24px;
 }
 
-.tilesContainer #location {
-	inset-inline-start: 46px;
+.tilesContainer :is(#location, #feelsLike) {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 #feelsLike {
-	left: 46px;
-	padding-right: 12px;
-	width: calc(100% - 46px);
 	direction: ltr;
 	unicode-bidi: isolate;
+}
+
+@container weather-details (max-width: 322px) {
+	#conditionText { font-size: 1.35rem; }
+	.humidityBar { gap: 5px; margin-bottom: 14px; }
+	.tilesContainer { gap: 8px; }
+	.tilesContainer .tiles {
+		height: 42px;
+		font-size: .85rem;
+		padding-inline: 10px;
+		gap: 5px;
+	}
+	.tilesContainer .icon, .tilesContainer .icon > * { width: 20px; }
+}
+
+@container weather-details (max-width: 260px) {
+	.tilesContainer .tiles { padding-inline: 6px; font-size: .8rem; }
+	.tilesContainer .icon, .tilesContainer .icon > * { width: 17px; }
 }
 
 .opacityBarControl {
@@ -3004,7 +3067,6 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.humidityBar,
 .opacityBar {
 	border-radius: 20px;
 	height: 40px;
@@ -3018,24 +3080,9 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	cursor: grab;
 }
 
-.humidityBar::after {
-	position: absolute;
-	content: "";
-	height: 100%;
-	width: 40px;
-	background-color: var(--darkColor-blue);
-	background-image: url("./svgs/humidity.svg");
-	background-repeat: no-repeat;
-	background-position: center;
-	background-size: 66%;
-	inset-inline-end: 0;
-	border-radius: 100%;
-}
-
-.humidityBar .thinLine,
 .opacityBar .thinLine {
 	position: absolute;
-	width: calc(100% - 60px);
+	width: 100%;
 	background-color: var(--whitishColor-blue);
 	height: 6px;
 	border-radius: 10px;
@@ -3044,45 +3091,15 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	margin: auto;
 }
 
-.humidityBar .thinLine {
-	width: calc(100% - 60px);
-}
-
-.opacityBar .thinLine {
-	width: 100%;
-}
-
-.humidityBar .slider,
 .opacityBar .opacitySlider {
 	height: 100%;
-	width: calc(10% - 60px);
-	/*100-60px because humidityIconContainer is 40px Width and 20px is margin which is = to 60*/
-	min-width: 42%;
+	width: 20%;
+	min-width: 20%;
 	background-color: var(--darkColor-blue);
 	border-radius: 100px;
 	position: absolute;
 }
 
-.humidityBar .slider {
-	width: calc(10% - 60px);
-	/*100-60px because humidityIconContainer is 40px Width and 20px is margin which is = to 60*/
-	min-width: 42%;
-	transition: width 1s;
-}
-
-body[data-bg="wallpaper"] .humidityBar .thinLine {
-	background-color: color-mix(
-		in srgb,
-		var(--whitishColor-blue) calc(var(--transparency) * 2),
-		transparent
-	);
-}
-
-.opacityBar .opacitySlider {
-	min-width: 20%;
-}
-
-#humidityLevel,
 #opacityLevel {
 	color: var(--whitishColor-blue);
 	width: fit-content;
@@ -3103,6 +3120,8 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 
 /* ------------Weather Pill------------- */
 .rightDiv .topDiv .rAndakar {
+	flex: none;
+	container-type: inline-size;
 	position: relative;
 	height: 100%;
 	aspect-ratio: 1/1;
@@ -3121,60 +3140,51 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	}
 }
 
-.rightDiv .topDiv .rAndakar .wInfo {
+.rAndakar .wInfo {
 	position: absolute;
 	inset: 0;
-	margin: auto;
-	transform: translateX(14px);
-	width: 100px;
-	height: 80%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2%;
 }
 
 #temp {
-	font-size: 3.5rem;
+	font-size: 28cqi;
+	line-height: 1.05;
+	letter-spacing: -.05em;
 	font-weight: bold;
 	color: var(--darkerColor-blue);
-	margin: auto;
-	width: fit-content;
+	transform: translateX(8cqi);
+}
+
+#temp.long {
+	font-size: 21cqi;
 }
 
 .tempUnit {
-	font-size: 0.4em;
-	position: relative;
-	top: -1.1em;
-	inset-inline-start: 3px;
-	color: var(--darkColor-blue);
+	font-size: .44em;
+	letter-spacing: 0;
+	vertical-align: top;
+	line-height: 1.5;
+	margin-left: .08em;
 }
 
 #wIcon {
-	width: 80px;
-	height: 80px;
-	margin-top: -11px;
-	margin-inline-start: -30px;
+	--tint: var(--accentLightTint-blue);
+	--sky: #4264a2;
+	--sun: #ffad21;
+	--water: #3284ed;
+	--cloud: #80b0df;
+	width: 37%;
+	aspect-ratio: 1;
+	transform: translateX(-10cqi);
 }
 
-:dir(rtl) #wIcon {
-	margin-inline-start: 50px;
-}
-
-html[lang="ur"] .rightDiv .topDiv .rAndakar .wInfo {
-	height: 95%;
-}
-
-html[lang="ur"] #temp {
-	font-size: 3.3rem;
-}
-
-html[lang="ur"] #wIcon {
-	width: 70px;
-	height: 70px;
-}
-
-html[lang="ta"] #temp {
-	position: relative;
-	font-size: 3rem;
-	left: -14px;
-	padding-bottom: 12px;
+#wIcon svg {
+	display: block;
+	width: 100%;
 }
 
 /* ------------End of Weather Pill------------- */
@@ -4952,6 +4962,11 @@ input:checked + .toggle:before {
 	box-shadow: 0 0 2px var(--darkColor-blue);
 }
 
+#fallbackProxyText {
+	display: block;
+	margin-top: 12px;
+}
+
 .ttcont .texts .bigText {
 	font-size: 1.2rem;
 	color: var(--textColorDark-blue);
@@ -5716,13 +5731,13 @@ option:checked {
 /* Segmented Control ended */
 
 .themingStuff {
-	margin: 22px auto 100px;
+	margin: 18px auto 0;
 	position: relative;
 	width: 100%;
-	height: 50px;
 	display: flex;
-	justify-content: space-evenly;
-	gap: 20px;
+	flex-direction: column-reverse;
+	align-items: center;
+	gap: 10px;
 }
 
 .colorsContainer {
@@ -5730,12 +5745,11 @@ option:checked {
 	align-items: center;
 	justify-content: center;
 	height: fit-content;
-	width: fit-content;
+	width: min(100%, 268px);
 	display: grid;
-	grid-template-columns: repeat(5, 1fr);
-	/* 5 divs in the first row */
-	grid-auto-rows: auto;
-	grid-gap: 10px;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	justify-items: center;
+	gap: 10px;
 	padding: 10px;
 	border-radius: 26px;
 }
@@ -5745,8 +5759,8 @@ option:checked {
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	background-color: var(--whitishColor-blue);
-	height: 36px;
-	width: 36px;
+	width: min(100%, 36px);
+	aspect-ratio: 1;
 	border-radius: 18px;
 	outline: none;
 	cursor: pointer;
@@ -5810,12 +5824,266 @@ option:checked {
 }
 
 .themingStuff .btn {
+	border: none;
 	background-color: var(--whitishColor-blue);
-	height: 100%;
-	aspect-ratio: 1/1;
-	inset-inline-end: 0;
-	border-radius: 100%;
-	z-index: 2;
+	color: var(--textColorDark-blue);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 9px 20px;
+	min-height: 42px;
+	border-radius: 24px;
+	cursor: pointer;
+}
+
+.themingStuff .btn:is(:hover, .palette-active) {
+	box-shadow: inset 0 0 0 2px var(--darkColor-blue);
+}
+
+.themingStuff :is(input[type="radio"], button):focus-visible,
+#customThemeModal :focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 2px;
+}
+
+#classicBackdropField,
+#firefoxAdaptiveField:not([hidden]) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 16px;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+#classicBackdropToggle,
+#firefoxAdaptiveToggle {
+	accent-color: var(--darkColor-blue);
+	width: 22px;
+	height: 22px;
+}
+
+/* Keep the editor controls readable even when previewing low-contrast colors. */
+#customThemeModal {
+	margin: auto;
+	width: min(460px, calc(100vw - 24px));
+	max-width: none;
+	max-height: calc(100dvh - 24px);
+	border: none;
+	border-radius: 28px;
+	background: #f6f8fc;
+	color: #202632;
+	box-shadow: 0 16px 64px #101a3138;
+	overscroll-behavior: contain;
+}
+
+:is(html.black-theme, html:has(.themeSegment[data-active="dark"]),
+	body[sysTheme="systemDark"]:has(.themeSegment[data-active="system"])) #customThemeModal {
+	background: #202633;
+	color: #e7edfa;
+
+	& .paletteInputs > div {
+		background: #313b4d;
+	}
+
+	& .paletteInputs input[type="text"] {
+		background: transparent;
+		color: #d6e2f7;
+	}
+
+	& #paletteContrast,
+	& .paletteInputs input:invalid {
+		color: #ffb4a6;
+	}
+
+	& #resetColors {
+		color: inherit;
+	}
+
+	& #saveCustomTheme {
+		background: #a8c6ff;
+		color: #132f62;
+	}
+}
+
+html:not(.black-theme):has(.themeSegment[data-active="dark"],
+	body[sysTheme="systemDark"] .themeSegment[data-active="system"]) .palettePreview {
+	filter: invert(1) hue-rotate(180deg);
+}
+
+#customThemeModal::backdrop {
+	background-color: #10182a55;
+}
+
+#customThemeModal form {
+	display: grid;
+	gap: 16px;
+	padding: clamp(16px, 5vw, 26px);
+}
+
+#customThemeModal h2 {
+	font-size: 1.25rem;
+	font-weight: 500;
+}
+
+.palettePreview {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	background: var(--bg-color-blue);
+	color: var(--textColorDark-blue);
+	padding: 20px;
+	border-radius: 22px;
+	direction: ltr;
+	font-size: 1.75rem;
+	letter-spacing: -0.04em;
+}
+
+.palettePreview div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex: 1;
+	background: var(--whitishColor-blue);
+	border-radius: 24px;
+	padding: 6px;
+}
+
+.palettePreview div::before {
+	content: "";
+	width: 45%;
+	height: 8px;
+	margin-left: 12px;
+	border-radius: 8px;
+	background: var(--accentLightTint-blue);
+}
+
+.palettePreview i {
+	border: 8px solid var(--darkColor-blue);
+	background: var(--darkerColor-blue);
+	border-radius: 50%;
+	width: 28px;
+	height: 28px;
+}
+
+.paletteInputs {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+	gap: 10px;
+}
+
+.paletteInputs > div {
+	display: grid;
+	grid-template-columns: 38px minmax(0, 1fr);
+	gap: 2px 12px;
+	align-items: center;
+	padding: 10px 12px;
+	border-radius: 18px;
+	background: white;
+}
+
+.paletteInputs label {
+	font-size: 0.82rem;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.paletteInputs input[type="color"] {
+	grid-row: span 2;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	overflow: hidden;
+	border: 1px solid #0002;
+	padding: 0;
+	cursor: pointer;
+}
+
+.paletteInputs input[type="color"]::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.paletteInputs input[type="color"]::-webkit-color-swatch {
+	border: 0;
+}
+
+.paletteInputs input[type="text"] {
+	border: none;
+	color: #46546e;
+	font: 0.85rem/1.5 monospace;
+	user-select: text;
+	min-width: 0;
+}
+
+@media (max-width: 400px) {
+	#customThemeModal form {
+		gap: 12px;
+		padding: 14px;
+	}
+
+	.paletteInputs {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.paletteInputs > div {
+		grid-template-columns: 32px minmax(0, 1fr);
+		padding: 8px;
+		gap: 2px 6px;
+	}
+
+	.paletteInputs input[type="color"] {
+		width: 32px;
+		height: 32px;
+	}
+
+	.paletteInputs input[type="text"] {
+		font-size: 0.75rem;
+	}
+}
+
+.paletteInputs input:invalid,
+#paletteContrast {
+	color: #a22e1b;
+}
+
+.paletteTools,
+.paletteActions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#customThemeModal button {
+	background: #e6ecf6;
+	color: #263954;
+	border: none;
+	border-radius: 22px;
+	min-height: 40px;
+	padding: 8px 14px;
+	cursor: pointer;
+	font-size: 0.82rem;
+	overflow-wrap: anywhere;
+}
+
+#customThemeModal button:hover {
+	filter: brightness(0.95);
+}
+
+#customThemeModal #resetColors {
+	background: transparent;
+	margin-inline-end: auto;
+}
+
+#customThemeModal #saveCustomTheme {
+	background: #285397;
+	color: white;
+}
+
+#paletteContrast {
+	font-size: 0.82rem;
 }
 
 .languageIcon {
@@ -5963,6 +6231,7 @@ option:checked {
 	grid-column: span 3;
 	width: 100%;
 	background: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
 	height: 100%;
 	border-radius: 100px;
 	display: flex;
@@ -6604,15 +6873,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 				transform-origin: center;
 			}
 		}
-		#temp {
-			font-size: 16vw;
-		}
-		#wIcon {
-			width: 25vw;
-			height: 25vw;
-			margin-top: -5vw;
-			margin-left: -13vw;
-		}
 	}
 	.toggleTextsCont .ttcont:has(#hideWeatherBox) {
 		display: flex;
@@ -6824,11 +7084,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 	fill: #fff;
 }
 
-.black-theme .humidityBar .slider {
-	background-color: var(--darkColor-dark) !important;
-}
-
-.black-theme .humidityBar .thinLine,
 .black-theme .opacityBar .thinLine {
 	background-color: #aaaaaa;
 }
@@ -6846,7 +7101,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 	fill: var(--accentLightTint-dark) !important;
 }
 
-.black-theme #darkLightTint {
+.black-theme .darkLightTint {
 	fill: #bfbfbf !important;
 }
 
@@ -7455,167 +7710,18 @@ body[data-bg="wallpaper"] .dropdown-content {
 	font-size: 0.8rem;
 }
 
-/* ----------------- Toast ----------------- */
-#chromeFooterToast {
-	position: fixed;
-	bottom: 30px;
-	left: 30px;
-	width: 400px;
-	border-radius: 22px;
-	overflow: hidden;
-	transform: translateY(100px);
-	opacity: 0;
-	transition: all 0.5s var(--md-motion-ease);
-	z-index: 9999;
-	pointer-events: none;
+#chromeFooterTip {
+	margin-top: 16px;
+	font-size: .9rem;
 }
 
-#chromeFooterToast.show {
-	transform: translateY(0);
-	opacity: 1;
-	pointer-events: auto;
-}
-
-/* === TOP TIMER BAR === */
-.toast-timer {
-	position: absolute;
-	top: 0;
-	left: 0;
-	height: 4px;
-	width: 100%;
-	background: transparent;
-	z-index: 20;
-}
-
-.toast-timer-bar {
-	height: 100%;
-	width: 100%;
-	background: var(--darkerColor-blue);
-	transition: width 0.1s linear;
-}
-
-.black-theme .toast-timer-bar {
-	background: var(--darkColor-dark);
-}
-
-/* === Liquid Glass Base === */
-.liquidGlass-wrapper {
-	position: relative;
-	padding: 24px;
-	padding-inline-end: 40px;
-	border-radius: 22px;
-	overflow: hidden;
-	display: flex;
-	align-items: flex-start;
-	box-shadow:
-		0 6px 6px rgba(0, 0, 0, 0.25),
-		0 0 22px rgba(0, 0, 0, 0.16);
-}
-
-/* Blur distortion */
-.liquidGlass-effect {
-	position: absolute;
-	inset: 0;
-	backdrop-filter: blur(5px);
-	filter: url(#glass-distortion);
-	z-index: 1;
-}
-
-/* Tint layer */
-.liquidGlass-tint {
-	position: absolute;
-	inset: 0;
-	background: rgba(255, 255, 255, 0.55);
-	z-index: 2;
-}
-
-/* Shine */
-.liquidGlass-shine {
-	position: absolute;
-	inset: 0;
-	box-shadow:
-		inset 2px 2px 1px rgba(255, 255, 255, 0.55),
-		inset -1px -1px 1px rgba(255, 255, 255, 0.45);
-	z-index: 4;
-}
-
-/* === Content === */
-.toast-content {
-	position: relative;
-	z-index: 20;
-	display: flex;
-	gap: 14px;
-	align-items: flex-start;
-	width: 100%;
-	padding-inline-start: 34px;
-	padding-block: 10px;
-}
-
-/* Vertical bar */
-.toast-bar-vertical {
-	position: absolute;
-	inset-inline-start: 0;
-	top: 50%;
-	transform: translateY(-50%);
-	width: 9px;
-	height: calc(100% - 12px);
-	border-radius: 10px;
-	background: var(--darkColor-blue);
-	z-index: 10;
-}
-
-.toast-body {
-	flex: 1;
-}
-
-.toast-title {
-	font-size: 1.15rem;
-	font-weight: 700;
-	color: var(--darkColor-blue);
-	margin-bottom: 8px;
-	text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
-}
-
-.toast-message {
-	font-size: 0.96rem;
-	color: black;
-	line-height: 1.5;
-	text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
-}
-
-/* Close button */
-.toast-close {
-	position: absolute;
-	top: 12px;
-	inset-inline-end: 12px;
-	width: 24px;
-	height: 24px;
-	border: none;
-	background: transparent;
+#chromeFooterTip summary {
 	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 6px;
-	z-index: 30;
 }
 
-.toast-close:hover {
-	background: rgba(0, 0, 0, 0.1);
+#chromeFooterTip p {
+	margin-block-start: 8px;
 }
-
-.toast-close svg {
-	width: 100%;
-	height: 100%;
-	padding: 4px;
-	color: var(--textColorDark-blue);
-	opacity: 0.85;
-}
-
-.black-theme .toast-close svg {
-	color: var(--darkColor-dark);
-}
-/* ------------ End of Toast---------- */
 
 /* ---------------- Custom select ---------------- */
 .cs-trigger {

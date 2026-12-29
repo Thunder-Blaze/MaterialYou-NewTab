@@ -7,8 +7,8 @@
  */
 
 
-// Get the current language from localStorage
-const currentLanguage = localStorage.getItem("selectedLanguage") || "en";
+// The language resolver also works when migration writes exceed the quota.
+const currentLanguage = resolvedLanguage;
 const isRTL = rtlLanguages.includes(currentLanguage);
 
 // ------------Showing & Hiding Menu-bar ---------------
@@ -20,128 +20,79 @@ const overviewPage = document.getElementById("overviewPage");
 const shortcutEditPage = document.getElementById("shortcutEditPage");
 const shortcutEditButton = document.getElementById("shortcutEditButton");
 const backButton = document.getElementById("backButton");
+const menuCloseButton = document.getElementById("menuCloseButton");
 
-function pageReset() {
-    optCont.scrollTop = 0;
-    overviewPage.style.transform = "translateX(0)";
-    overviewPage.style.opacity = "1";
-    overviewPage.style.display = "block";
-    shortcutEditPage.style.transform = "translateX(120%)";
-    shortcutEditPage.style.opacity = "0";
-    shortcutEditPage.style.display = "none";
-}
-
-const closeMenuBar = () => {
-    requestAnimationFrame(() => {
-        optCont.style.opacity = "0"
-        optCont.style.transform = "translateX(100%)"
+// Keep these elements in place for the existing styling, command and translation hooks.
+function settingsButton(element, label) {
+    element.setAttribute("role", "button");
+    element.tabIndex = 0;
+    if (label) element.setAttribute("aria-label", label);
+    element.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) element.click();
     });
-    setTimeout(() => {
-        requestAnimationFrame(() => {
-            menuBar.style.opacity = "0"
-            menuCont.style.transform = "translateX(100%)"
-        });
-    }, 14);
-    setTimeout(() => {
-        // Disable smooth scroll temporarily
-        menuCont.style.scrollBehavior = "auto";
-        menuCont.scrollTop = 0;
-
-        // Restore smooth scroll
-        requestAnimationFrame(() => {
-            menuCont.style.scrollBehavior = "smooth";
-        });
-
-        menuBar.style.display = "none";
-    }, 555);
 }
 
-const openMenuBar = () => {
-    setTimeout(() => {
-        menuBar.style.display = "block";
-        pageReset();
-    });
-    setTimeout(() => {
-        requestAnimationFrame(() => {
-            menuBar.style.opacity = "1"
-            menuCont.style.transform = "translateX(0px)"
-        });
-    }, 7);
-    setTimeout(() => {
-        requestAnimationFrame(() => {
-            optCont.style.opacity = "1"
-            optCont.style.transform = "translateX(0px)"
-        });
-    }, 11);
+settingsButton(menuButton, getTranslation("settingsSectionTitle"));
+menuButton.setAttribute("aria-haspopup", "dialog");
+menuButton.setAttribute("aria-controls", menuBar.id);
+menuButton.setAttribute("aria-expanded", "false");
+menuBar.setAttribute("role", "dialog");
+menuBar.setAttribute("aria-modal", "true");
+menuBar.setAttribute("aria-label", getTranslation("settingsSectionTitle"));
+menuBar.inert = true;
+
+let settingsPanel;
+let overviewScroll = 0;
+
+// Set the destination immediately. CSS handles the transition, so a quick Back
+// or reopen cannot run a stale timeout or leave two pages in the tab order.
+function showSettingsPage(editing) {
+    if (editing) overviewScroll = optCont.scrollTop;
+    overviewPage.hidden = overviewPage.inert = editing;
+    shortcutEditPage.hidden = shortcutEditPage.inert = !editing;
+    settingsPanel.finder.hidden = editing;
+    optCont.scrollTop = editing ? 0 : overviewScroll;
 }
 
-menuButton.addEventListener("click", () => {
-    if (menuBar.style.display === "none" || menuBar.style.display === "") {
-        openMenuBar();
-    } else {
-        closeMenuBar();
-    }
+function openMenuBar(focusSearch = true) {
+    if (!menuBar.inert) return;
+    settingsPanel ??= setupSettingsAccess();
+    menuBar.inert = false;
+    menuBar.style.display = "block";
+    menuButton.setAttribute("aria-expanded", "true");
+    overviewScroll = 0;
+    showSettingsPage(false);
+    settingsPanel.open(focusSearch);
+}
+
+function closeMenuBar() {
+    if (menuBar.inert) return;
+    settingsPanel.close();
+    menuBar.inert = true;
+    menuBar.style.display = "none";
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.focus({ preventScroll: true });
+}
+
+menuButton.addEventListener("click", event => {
+    // Keyboard activation and the extension command both dispatch a click
+    // without a pointer click count. A tap must not summon a software keyboard.
+    if (menuBar.inert) openMenuBar(event.detail === 0);
+    else closeMenuBar();
+});
+menuBar.addEventListener("click", event => {
+    if (event.target === menuBar) closeMenuBar();
+});
+menuCloseButton.addEventListener("click", closeMenuBar);
+
+shortcutEditButton.addEventListener("click", () => {
+    showSettingsPage(true);
+    backButton.focus({ preventScroll: true });
 });
 
-//   ----------Hiding Menu Bar--------
-menuBar.addEventListener("click", (event) => {
-    if (event.target === menuBar) {
-        closeMenuBar()
-    }
+backButton.addEventListener("click", () => {
+    showSettingsPage(false);
+    shortcutEditButton.focus({ preventScroll: true });
 });
-
-// Hiding Menu Bar when user click on close button
-document.getElementById("menuCloseButton").onclick = () => {
-    closeMenuBar()
-}
-
-
-// Toggle expand/collapse sections
-document.querySelectorAll(".sectionHeader").forEach(header => {
-    header.addEventListener("click", () => {
-        header.closest(".section").classList.toggle("expanded");
-    });
-});
-
-
-/* ------ Shortcut Page Transitions & Animations ------ */
-
-// When clicked, open new page by sliding it in from the right.
-shortcutEditButton.onclick = () => {
-    setTimeout(() => {
-        shortcutEditPage.style.display = "block"
-    });
-    requestAnimationFrame(() => {
-        overviewPage.style.transform = "translateX(-120%)"
-        overviewPage.style.opacity = "0"
-    });
-    setTimeout(() => {
-        requestAnimationFrame(() => {
-            shortcutEditPage.style.transform = "translateX(0)"
-            shortcutEditPage.style.opacity = "1"
-        });
-    }, 50);
-    setTimeout(() => {
-        overviewPage.style.display = "none";
-    }, 650);
-}
-
-// Close page by sliding it away to the right.
-backButton.onclick = () => {
-    setTimeout(() => {
-        overviewPage.style.display = "block"
-    });
-    requestAnimationFrame(() => {
-        shortcutEditPage.style.transform = "translateX(120%)";
-        shortcutEditPage.style.opacity = "0";
-    });
-    setTimeout(() => {
-        requestAnimationFrame(() => {
-            overviewPage.style.transform = "translateX(0)";
-            overviewPage.style.opacity = "1";
-        });
-    }, 50);
-    setTimeout(() => {
-        shortcutEditPage.style.display = "none";
-    }, 650);
-}

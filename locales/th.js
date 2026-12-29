@@ -1,5 +1,24 @@
 // ภาษาไทย (Thai)
 const th = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "ภาษาของระบบ",
+    "editPalette": "แก้ไขชุดสี",
+    "palette_primary": "สีหลัก",
+    "palette_secondary": "สีรอง",
+    "palette_background": "พื้นหลัง",
+    "palette_accent": "สีเน้น",
+    "palette_text": "ข้อความ",
+    "palette_highlight": "พื้นผิว",
+    "generatePalette": "สร้างจากสีหลัก",
+    "loadPalette": "โหลดชุดสีที่บันทึกไว้",
+    "paletteContrast": "ความต่างสีต่ำ ลองเปลี่ยนสีข้อความหรือพื้นหลัง",
+    "classicBackdropText": "พื้นหลังน้ำตกใน Classic",
+    "classicWidgetsTitle": "วิดเจ็ตใน Classic",
+    "weatherUnavailable": "ไม่มีข้อมูลสภาพอากาศ",
+    "enableOnlineWeather": "เปิดใช้งานสภาพอากาศออนไลน์",
+    "firefoxAdaptiveText": "ใช้ธีม Firefox",
+    "fallbackProxyText": "ลองขอคำแนะนำผ่านพร็อกซีสำรองหากไม่สำเร็จ",
+
     // Body - Weather
     "conditionText": "สวัสดี! วันนี้คุณเป็นอย่างไรบ้าง?",
     "humidityLevel": "ความชื้น",
@@ -178,7 +197,7 @@ const th = {
     // GPS
     "useGPS": "เปิดใช้งาน GPS",
     "useGPSInfo": "เปิดใช้งาน GPS สำหรับอัปเดตตำแหน่งแบบเรียลไทม์",
-    "GPSDisclaimer": "ข้อมูลตำแหน่งของคุณถูกใช้เพื่อให้ข้อมูลสภาพอากาศที่แม่นยำเท่านั้น ข้อมูลจะถูกเก็บชั่วคราวในเบราว์เซอร์และไม่ถูกแบ่งปันกับบริการภายนอกหรือเข้าถึงโดยเรา\n\nเมื่อเปิดใช้งาน GPS คุณยินยอมให้แชร์ตำแหน่งกับส่วนขยายในเครื่องเท่านั้น",
+    "GPSDisclaimer": "ส่งพิกัด GPS ให้ WeatherAPI เพื่อรับสภาพอากาศในพื้นที่หรือไม่ หากใช้ GPS ไม่ได้ MYNT จะประมาณตำแหน่งจากที่อยู่ IP ระบบจะไม่บันทึกพิกัดที่ตรวจพบโดยอัตโนมัติ",
 
     // WeatherAPI
     "WeatherApiText": "ป้อน WeatherAPI key ของคุณ",

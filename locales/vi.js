@@ -1,5 +1,25 @@
 // Vietnamese
 const vi = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Ngôn ngữ hệ thống",
+    "editPalette": "Sửa bảng màu",
+    "palette_primary": "Chính",
+    "palette_secondary": "Phụ",
+    "palette_background": "Nền",
+    "palette_accent": "Điểm nhấn",
+    "palette_text": "Văn bản",
+    "palette_highlight": "Bề mặt",
+    "generatePalette": "Tạo từ màu chính",
+    "loadPalette": "Tải bảng màu đã lưu",
+    "paletteContrast": "Độ tương phản thấp. Hãy thử đổi màu chữ hoặc màu nền.",
+    "classicBackdropText": "Nền thác nước trong Classic",
+    "classicWidgetsTitle": "Tiện ích trong Classic",
+    "weatherUnavailable": "Không có dữ liệu thời tiết",
+    "enableOnlineWeather": "Bật thời tiết trực tuyến",
+    "firefoxAdaptiveText": "Dùng chủ đề Firefox",
+    "fallbackProxyText": "Thử lại qua proxy thứ hai nếu không nhận được gợi ý",
+    "GPSDisclaimer": "Gửi tọa độ GPS đến WeatherAPI để xem thời tiết địa phương? Nếu không có GPS, MYNT sẽ ước tính vị trí dựa trên địa chỉ IP của bạn. Tọa độ tự động phát hiện sẽ không được lưu.",
+
     // Body - Weather
     "conditionText": "Xin chào! Bạn cảm thấy thế nào hôm nay?",
     "humidityLevel": "Độ ẩm",

@@ -1,5 +1,24 @@
 //Greek
 const el = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Γλώσσα συστήματος",
+    "editPalette": "Επεξεργασία παλέτας",
+    "palette_primary": "Κύριο",
+    "palette_secondary": "Δευτερεύον",
+    "palette_background": "Φόντο",
+    "palette_accent": "Έμφαση",
+    "palette_text": "Κείμενο",
+    "palette_highlight": "Επιφάνεια",
+    "generatePalette": "Δημιουργία από το κύριο χρώμα",
+    "loadPalette": "Φόρτωση παλέτας",
+    "paletteContrast": "Χαμηλή αντίθεση. Αλλάξτε το χρώμα κειμένου ή φόντου.",
+    "classicBackdropText": "Φόντο με καταρράκτη στο Classic",
+    "classicWidgetsTitle": "Γραφικά στοιχεία Classic",
+    "weatherUnavailable": "Ο καιρός δεν είναι διαθέσιμος",
+    "enableOnlineWeather": "Ενεργοποίηση διαδικτυακού καιρού",
+    "firefoxAdaptiveText": "Χρήση θέματος Firefox",
+    "fallbackProxyText": "Σε αποτυχία, νέα δοκιμή προτάσεων μέσω δεύτερου διακομιστή μεσολάβησης",
+
     // Body - Weather
     "conditionText": "Γεια! Πώς είστε σήμερα;",
     "humidityLevel": "Υγρασία",
@@ -179,7 +198,7 @@ const el = {
     // GPS
     "useGPS": "Χρήση GPS",
     "useGPSInfo": "Ενεργοποίηση GPS για ζωντανές ενημερώσεις τοποθεσίας",
-    "GPSDisclaimer": "Τα δεδομένα της τοποθεσίας σας χρησιμοποιούνται αποκλειστικά για την παροχή ακριβών ενημερώσεων για τον καιρό. Αποθηκεύονται προσωρινά στον περιηγητή και δεν κοινοποιούνται σε τρίτες υπηρεσίες ούτε είναι προσβάσιμα από εμάς.\n\nΕνεργοποιώντας το GPS, συναινείτε στην κοινοποίηση της τοποθεσίας σας με την επέκταση τοπικά.",
+    "GPSDisclaimer": "Να σταλούν οι συντεταγμένες GPS στο WeatherAPI για τον τοπικό καιρό; Αν το GPS δεν είναι διαθέσιμο, το MYNT εκτιμά την τοποθεσία από τη διεύθυνση IP. Οι αυτόματα εντοπισμένες συντεταγμένες δεν αποθηκεύονται.",
 
     // WeatherAPI
     "WeatherApiText": "Εισαγάγετε το κλειδί σας WeatherAPI",

@@ -13,220 +13,198 @@ const todoListCont = document.getElementById("todoListCont");
 const todoulList = document.getElementById("todoullist");
 const todoAdd = document.getElementById("todoAdd");
 const todoInput = document.getElementById("todoInput");
-let todoList = {}; // Initialize todoList JSON
-let suppressNextClick = false;
-let suppressTimeout = null;
 
-// Add event listeners for Add button click or Enter key press
-todoAdd.addEventListener("click", addtodoItem);
-todoInput.addEventListener("keypress", (event) => {
-    if (event.key === "Enter") {
-        addtodoItem();
-    }
-});
+// Both the popover and Today use the original task IDs and localStorage record.
+// Always apply one change to the latest data, including changes from another tab
+// whose storage event may still be queued.
+window.myntTodos = (() => {
+    const changes = new EventTarget();
+    let tasks = {};
+    let lastJSON;
+    let midnight;
 
-// Utility function to sanitize input
-function sanitizeInput(input) {
-    const div = document.createElement("div");
-    div.textContent = input;
-    return div.innerHTML;
-}
-
-// Function to add items to the TODO list
-function addtodoItem() {
-    const inputText = todoInput.value.trim();
-    if (inputText === "") return;
-
-    const t = "t" + Date.now(); // Generate a Unique ID
-    const rawText = inputText;
-
-    todoList[t] = { title: rawText, status: "pending", pinned: false }; // Add data to the JSON variable
-    const li = createTodoItemDOM(t, rawText, "pending", false); // Create List item
-    todoulList.appendChild(li); // Append the new item to the DOM immediately
-    todoInput.value = ""; // Clear Input
-    SaveToDoData(); // Save changes
-}
-
-function createTodoItemDOM(id, title, status, pinned) {
-    let li = document.createElement("li");
-    li.innerHTML = sanitizeInput(title); // Sanitize before rendering in DOM
-
-    // Create and append edit button
-    const editbtn = document.createElement("span");
-    editbtn.setAttribute("class", "todoeditbtn");
-    li.appendChild(editbtn);
-
-    // Create and append remove button
-    const removebtn = document.createElement("span");
-    removebtn.setAttribute("class", "todoremovebtn");
-    removebtn.textContent = "\u00d7";
-    li.appendChild(removebtn);
-
-    // Set base class and status
-    li.setAttribute("class", "todolistitem");
-    if (status === "completed") {
-        li.classList.add("checked");
-    }
-
-    // Create and append pin button
-    const pinbtn = document.createElement("span");
-    pinbtn.setAttribute("class", "todopinbtn");
-    li.appendChild(pinbtn);
-
-    if (pinned) {
-        li.classList.add("pinned");
-    }
-
-    li.setAttribute("data-todoitem", id); // Set a data attribute to the li so that we can uniquely identify which li has been modified or deleted
-    return li; // Return the created `li` element
-}
-
-// Event delegation for task check and remove
-todoulList.addEventListener("click", (event) => {
-    if (event.target.tagName === "LI") {
-        if (suppressNextClick) return;  // Prevent misclick on LI
-        event.target.classList.toggle("checked"); // Check the clicked LI tag
-        let id = event.target.dataset.todoitem;
-        todoList[id].status = ((todoList[id].status === "completed") ? "pending" : "completed"); // Update status
-        SaveToDoData(); // Save Changes
-    }
-    else if (event.target.classList.contains("todoremovebtn")) {
-        let id = event.target.parentElement.dataset.todoitem;
-        event.target.parentElement.remove(); // Remove the clicked LI tag
-        delete todoList[id]; // Remove the deleted List item data
-        SaveToDoData(); // Save Changes
-    }
-    else if (event.target.classList.contains("todopinbtn")) {
-        event.target.parentElement.classList.toggle("pinned"); // Check the clicked LI tag
-        let id = event.target.parentElement.dataset.todoitem;
-        todoList[id].pinned = (todoList[id].pinned !== true); // Update status
-        SaveToDoData(); // Save Changes
-    }
-    else if (event.target.classList.contains("todoeditbtn")) {
-        if (suppressNextClick) return;
-
-        const li = event.target.parentElement;
-        const id = li.dataset.todoitem;
-        const todo = todoList[id];
-        const previousTitle = todo.title;
-
-        li.classList.toggle("edit");
-        if (li.classList.contains("edit")) {
-            suppressNextClick = true; // prevent mis-clicks on next action
-
-            // Find the text node in the LI (the title)
-            const titleNode = Array.from(li.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== "");
-
-            //Safe check
-            if (!titleNode) {
-                console.warn("Title text node not found.");
-                return;
+    function refresh(change) {
+        try {
+            const raw = localStorage.getItem("todoList");
+            let saved;
+            try {
+                saved = JSON.parse(raw);
+            } catch {
+                saved = null;
             }
+            const next = Object.fromEntries(Object.entries(saved || {}).filter(([, task]) =>
+                typeof task?.title === "string"));
 
-            const input = document.createElement("input");
-            input.type = "text";
-            input.className = "edit-input";
-            input.value = previousTitle;
-            li.insertBefore(input, titleNode);
-            li.removeChild(titleNode);
-            input.focus();
-
-            // Save on blur or Enter
-            function saveEdit() {
-                const newTitle = input.value.trim();
-                todo.title = (newTitle !== "") ? sanitizeInput(newTitle) : previousTitle;  //Check for empty title 
-                const textNode = document.createTextNode(todo.title);
-                li.insertBefore(textNode, input);
-                li.removeChild(input);
-                li.classList.remove("edit");
-                SaveToDoData(); // Save changes
-
-                // Delay resetting to allow click suppression
-                clearTimeout(suppressTimeout);
-                suppressTimeout = setTimeout(() => {
-                    suppressNextClick = false;
-                }, 500);
-            }
-
-            // Cancel function for escape key
-            function cancelEdit() {
-                // Remove the blur event to prevent saveEdit from running
-                input.removeEventListener("blur", saveEdit);
-
-                // Safe Check: Only remove input if it's still in the DOM
-                if (li.contains(input)) {
-                    const textNode = document.createTextNode(previousTitle);
-                    li.insertBefore(textNode, input);
-                    li.removeChild(input);
-                    li.classList.remove("edit");
-
-                    clearTimeout(suppressTimeout);
-                    suppressTimeout = setTimeout(() => {
-                        suppressNextClick = false;
-                    }, 200);
+            // Migrate the old locale-dependent date without resetting tasks today.
+            const now = new Date();
+            const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+                .map(n => String(n).padStart(2, "0")).join("-");
+            const previous = localStorage.getItem("todoLastUpdateDate");
+            if (previous !== today && previous !== now.toLocaleDateString()) {
+                for (const [id, task] of Object.entries(next)) {
+                    if (task.pinned) task.status = "pending";
+                    else if (task.status === "completed") delete next[id];
                 }
             }
 
-            input.addEventListener("blur", saveEdit);
-            input.addEventListener("keydown", function (e) {
-                if (e.key === "Enter") {
-                    input.blur(); // triggers saveEdit
-                } else if (e.key === "Escape") {
-                    cancelEdit();
-                }
+            if (change) change(next);
+            const json = JSON.stringify(next);
+            if (json !== (raw ?? "{}")) localStorage.setItem("todoList", json);
+            if (previous !== today) localStorage.setItem("todoLastUpdateDate", today);
+            if (lastJSON !== json) {
+                tasks = next;
+                lastJSON = json;
+                changes.dispatchEvent(new Event("change"));
+            }
+            return true;
+        } catch (error) {
+            console.warn("Unable to synchronize the to-do list.", error);
+            return false;
+        }
+    }
+
+    function checkDay() {
+        refresh();
+        clearTimeout(midnight);
+        const next = new Date();
+        next.setHours(24, 0, 0, 0);
+        midnight = setTimeout(checkDay, next.getTime() - Date.now());
+    }
+
+    window.addEventListener("storage", event => {
+        if (event.key === "todoList" || event.key === "todoLastUpdateDate" || event.key === null) refresh();
+    });
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) checkDay();
+    });
+    window.addEventListener("pageshow", checkDay);
+    checkDay();
+
+    return {
+        subscribe(render, signal) {
+            const notify = () => render(Object.entries(tasks));
+            changes.addEventListener("change", notify, { signal });
+            notify();
+        },
+        add(title) {
+            title = title.trim();
+            if (!title) return false;
+            return refresh(next => {
+                let time = Date.now();
+                while (Object.hasOwn(next, "t" + time)) time++;
+                next["t" + time] = { title, status: "pending", pinned: false };
             });
+        },
+        update(id, fields) {
+            return refresh(next => {
+                if (Object.hasOwn(next, id)) Object.assign(next[id], fields);
+            });
+        },
+        remove(id) {
+            return refresh(next => delete next[id]);
         }
-    }
+    };
+})();
+
+todoAdd.addEventListener("click", addtodoItem);
+todoInput.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing) addtodoItem();
 });
 
-// Save JSON to local Storage
-function SaveToDoData() {
-    localStorage.setItem("todoList", JSON.stringify(todoList));
+function addtodoItem() {
+    if (window.myntTodos.add(todoInput.value)) todoInput.value = "";
 }
 
-// Fetch saved JSON and create list items using it
-function ShowToDoList() {
-    try {
-        todoList = JSON.parse(localStorage.getItem("todoList")) || {}; // Parse stored data or initialize empty
-        const fragment = document.createDocumentFragment(); // Create a DocumentFragment
+// Keep the input and its selection intact when unrelated tasks change mid-edit.
+function createTodoItemDOM(id) {
+    const li = document.createElement("li");
+    li.className = "todolistitem";
+    li.dataset.todoitem = id;
+    const title = document.createElement("span");
+    title.setAttribute("role", "checkbox");
+    title.tabIndex = 0;
+    title.style.overflowWrap = "anywhere";
+    li.append(title);
 
-        for (let id in todoList) {
-            const todo = todoList[id];
-            const li = createTodoItemDOM(id, todo.title, todo.status, todo.pinned); // Create `li` elements
-            fragment.appendChild(li); // Add `li` to the fragment
-        }
-
-        todoulList.appendChild(fragment); // Append all `li` to the `ul` at once
-    } catch (error) {
-        console.warn("Unable to load saved to-do items; resetting stored data:", error);
-        localStorage.setItem("todoList", "{}"); // Reset corrupted data
+    function action(className, label) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = className;
+        button.setAttribute("aria-label", label);
+        button.style.cssText = "border:0;padding:0;background-color:transparent;cursor:pointer";
+        li.append(button);
+        return button;
     }
-}
 
-// Code to reset the List on the Next Day
-let todoLastUpdateDate = localStorage.getItem("todoLastUpdateDate"); // Get the date of last update
-let todoCurrentDate = new Date().toLocaleDateString(); // Get current date
+    const edit = action("todoeditbtn", "Edit task");
+    const remove = action("todoremovebtn", "Delete task");
+    const pin = action("todopinbtn", "Pin task");
+    remove.textContent = "×";
+    remove.addEventListener("click", () => window.myntTodos.remove(id));
+    pin.addEventListener("click", () => window.myntTodos.update(id, { pinned: !li.classList.contains("pinned") }));
+    li.addEventListener("click", event => {
+        if (event.target !== title && event.target !== li) return;
+        if (li.classList.contains("edit")) return;
+        const status = li.classList.contains("checked") ? "pending" : "completed";
+        window.myntTodos.update(id, { status });
+    });
+    title.addEventListener("keydown", event => {
+        if (event.key === " " || event.key === "Enter") {
+            event.preventDefault();
+            title.click();
+        }
+    });
 
-if (todoLastUpdateDate === todoCurrentDate) {
-    ShowToDoList();
-} else {
-    // Modify the list when last update date and the current date does not match
-    localStorage.setItem("todoLastUpdateDate", todoCurrentDate);
-    todoList = JSON.parse(localStorage.getItem("todoList")) || {};
-
-    for (let id in todoList) {
-        if (todoList[id].pinned === false) {
-            if (todoList[id].status === "completed") {
-                delete todoList[id]; // Remove the Unpinned and Completed list item data
+    // Clicking the edit button a second time should only finish the current edit.
+    edit.addEventListener("mousedown", event => {
+        if (li.classList.contains("edit")) event.preventDefault();
+    });
+    edit.addEventListener("click", () => {
+        if (li.classList.contains("edit")) {
+            li.querySelector("input").blur();
+            return;
+        }
+        const input = document.createElement("input");
+        input.className = "edit-input";
+        input.setAttribute("aria-label", "Edit task title");
+        input.defaultValue = title.textContent;
+        title.hidden = true;
+        li.classList.add("edit");
+        li.prepend(input);
+        input.focus();
+        input.addEventListener("keydown", event => {
+            if (event.isComposing) return;
+            if (event.key === "Escape") input.value = "";
+            if (event.key === "Escape" || event.key === "Enter") input.blur();
+        });
+        input.addEventListener("blur", () => {
+            const value = input.value.trim();
+            input.remove();
+            li.classList.remove("edit");
+            title.hidden = false;
+            if (li.isConnected && value && value !== input.defaultValue) {
+                window.myntTodos.update(id, { title: value });
             }
-        } else {
-            todoList[id].status = "pending"; // Reset status of pinned items
-        }
-    }
-
-    SaveToDoData();
-    ShowToDoList();
+        });
+    });
+    return li;
 }
+
+window.myntTodos.subscribe(entries => {
+    const rows = new Map(Array.from(todoulList.children, li => [li.dataset.todoitem, li]));
+    for (const [id, task] of entries) {
+        const li = rows.get(id) || createTodoItemDOM(id);
+        rows.delete(id);
+        const title = li.querySelector('[role="checkbox"]');
+        title.textContent = task.title;
+        title.setAttribute("aria-checked", task.status === "completed");
+        li.classList.toggle("checked", task.status === "completed");
+        li.classList.toggle("pinned", !!task.pinned);
+        li.querySelector(".todopinbtn").setAttribute("aria-pressed", !!task.pinned);
+        if (!li.parentNode) todoulList.append(li);
+    }
+    for (const li of rows.values()) li.remove();
+});
 
 // Toggle menu and tooltip visibility
 todoListCont.addEventListener("click", function (event) {

@@ -7,52 +7,69 @@
  */
 
 // --------------------------------- Proxy ---------------------------------
-let proxyurl;
+const defaultProxyURL = "https://mynt-proxy.rhythmcorehq.com/proxy?url=";
+const searchsuggestionscheckbox = document.getElementById("searchsuggestionscheckbox");
+const useproxyCheckbox = document.getElementById("useproxyCheckbox");
+
+// Validate restored settings as well as edits. A blank or duplicate endpoint never gets a retry.
+function getFallbackProxyURL(value, primary) {
+    if (!/^https:\/\/[^/?#\\]/i.test(value) || /[\s\\#]/.test(value)) return "";
+    try {
+        const url = new URL(value);
+        if (url.username || url.password || url.href === new URL(primary).href) return "";
+        return url.href;
+    } catch {
+        return "";
+    }
+}
+
+function loadProxyInputs() {
+    const savedProxy = localStorage.getItem("proxy");
+    document.getElementById("userproxy").value = savedProxy && savedProxy !== defaultProxyURL ? savedProxy : "";
+    document.getElementById("fallbackProxy").value = localStorage.getItem("fallbackProxy") || "";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const userProxyInput = document.getElementById("userproxy");
+    const fallbackProxyInput = document.getElementById("fallbackProxy");
     const saveProxyButton = document.getElementById("saveproxy");
-    const savedProxy = localStorage.getItem("proxy");
+    loadProxyInputs();
 
-    const defaultProxyURL = "https://mynt-proxy.rhythmcorehq.com/proxy?url="; //Default proxy url
-
-    if (savedProxy && savedProxy !== defaultProxyURL) {
-        userProxyInput.value = savedProxy;
+    for (const input of [userProxyInput, fallbackProxyInput]) {
+        input.addEventListener("input", () => fallbackProxyInput.setCustomValidity(""));
+        input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                saveProxyButton.click();
+            }
+        });
     }
 
-    // Allow pressing Enter to save the proxy
-    userProxyInput.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-            saveProxyButton.click();
-        }
-    });
-
-    // Save the proxy to localStorage
     saveProxyButton.addEventListener("click", () => {
-        proxyurl = userProxyInput.value.trim();
+        let primary = userProxyInput.value.trim() || defaultProxyURL;
+        if (!/^https?:\/\//i.test(primary)) primary = "https://" + primary;
 
-        // If the input is empty, use the default proxy.
-        if (proxyurl === "") {
-            proxyurl = defaultProxyURL;
-        } else {
-            // Validate if input starts with "http://" or "https://"
-            if (!(proxyurl.startsWith("http://") || proxyurl.startsWith("https://"))) {
-                proxyurl = "https://" + proxyurl;
-            }
+        const value = fallbackProxyInput.value.trim();
+        const fallback = getFallbackProxyURL(value, primary);
+        if (value && !fallback) {
+            fallbackProxyInput.setCustomValidity(getTranslation("invalidBookmarkUrl") + " (https://)");
+            fallbackProxyInput.reportValidity();
+            return;
         }
-        // Set the proxy in localStorage, clear the input, and reload the page
-        localStorage.setItem("proxy", proxyurl);
-        userProxyInput.value = "";
+
+        cancelSuggestions();
+        localStorage.setItem("proxy", primary);
+        if (fallback) localStorage.setItem("fallbackProxy", fallback);
+        else localStorage.removeItem("fallbackProxy");
         location.reload();
     });
-
-    // Determine which proxy URL to use
-    proxyurl = savedProxy || defaultProxyURL;
 });
 
 // ---------------------------- Search Suggestions ----------------------------
 
 let lastInteractionBy = null;
 let originalSearchText = ""; // Store the original search text
+let activeSuggestionRequest;
 const resultBox = document.getElementById("resultBox");
 
 // Show the result box
@@ -61,76 +78,78 @@ function showResultBox() {
     resultBox.style.display = "block";
 }
 
-// Hide the result box
-function hideResultBox() {
+function cancelSuggestions() {
+    activeSuggestionRequest?.cancel?.();
+    activeSuggestionRequest = null;
     resultBox.classList.remove("show");
-    //resultBox.style.display = "none";
 }
 
-showResultBox();
-hideResultBox();
+function getSuggestionEngine() {
+    return document.querySelector('input[name="search-engine"]:checked').value;
+}
+
+function getSuggestionProxy(engine) {
+    if (engine === "engine7" || !useproxyCheckbox.checked ||
+        localStorage.getItem("useproxyCheckboxState") !== "checked") return "";
+    return localStorage.getItem("proxy") || defaultProxyURL;
+}
+
+// An open tab can observe changed settings before its storage event has arrived.
+function isCurrentSuggestionRequest(request) {
+    return window.myntDataChoices?.allowed("searchTerms") !== false &&
+        activeSuggestionRequest === request && searchsuggestionscheckbox.checked &&
+        localStorage.getItem("searchsuggestionscheckboxState") === "checked" &&
+        request.query === searchInput.value && request.engine === getSuggestionEngine() &&
+        request.proxy === getSuggestionProxy(request.engine) &&
+        (!request.proxy || request.fallback === localStorage.getItem("fallbackProxy"));
+}
+
+window.addEventListener("mynt-data-choice", ({detail}) => {
+    if (detail === "searchTerms") cancelSuggestions();
+});
 
 searchInput.addEventListener("input", async function () {
-    const searchsuggestionscheckbox = document.getElementById("searchsuggestionscheckbox");
-    if (searchsuggestionscheckbox.checked) {
-        const query = this.value;
+    if (activeSuggestionRequest && isCurrentSuggestionRequest(activeSuggestionRequest)) return;
+    cancelSuggestions();
+    if (!this.value || !searchsuggestionscheckbox.checked || useproxyCheckbox.disabled ||
+        window.myntDataChoices?.allowed("searchTerms") === false) return;
 
-        // Store original text when user starts typing
-        originalSearchText = query;
-
-        if (query.length > 0) {
-            try {
-                // Fetch autocomplete suggestions
-                const suggestions = await getAutocompleteSuggestions(query);
-
-                if (suggestions === "") {
-                    hideResultBox();
-                } else {
-                    // Clear the result box
-                    resultBox.innerHTML = "";
-
-                    // Add suggestions to the result box
-                    suggestions.forEach((suggestion, index) => {
-                        const resultItem = document.createElement("div");
-                        resultItem.classList.add("resultItem");
-                        resultItem.textContent = suggestion;
-                        resultItem.setAttribute("data-index", index);
-
-                        resultItem.onclick = () => {
-                            performSearch(suggestion);
-                        };
-
-                        resultItem.addEventListener("mouseenter", () => {
-                            // Remove existing highlight
-                            const currentlyActive = resultBox.querySelector(".active");
-                            if (currentlyActive) currentlyActive.classList.remove("active");
-
-                            // Mark this as active
-                            resultItem.classList.add("active");
-                            lastInteractionBy = "mouse";
-                        });
-
-                        resultBox.appendChild(resultItem);
-                    });
-
-                    // Check if the dropdown of search shortcut is open
-                    const dropdown = document.querySelector(".dropdown-content");
-
-                    if (dropdown.style.display === "block") {
-                        dropdown.style.display = "none";
-                    }
-                    showResultBox();
-                }
-            } catch (error) {
-                // Handle the error (if needed)
-            }
-        } else {
-            hideResultBox();
-        }
+    originalSearchText = this.value;
+    const engine = getSuggestionEngine();
+    const proxy = getSuggestionProxy(engine);
+    const request = { query: this.value, engine, proxy, fallback: proxy && localStorage.getItem("fallbackProxy") };
+    activeSuggestionRequest = request;
+    let suggestions;
+    try {
+        suggestions = await getAutocompleteSuggestions(request);
+        if (!isCurrentSuggestionRequest(request) || !suggestions.length) return;
+    } finally {
+        if (activeSuggestionRequest === request) activeSuggestionRequest = null;
     }
+
+    resultBox.innerHTML = "";
+    suggestions.forEach((suggestion, index) => {
+        const resultItem = document.createElement("div");
+        resultItem.classList.add("resultItem");
+        resultItem.textContent = suggestion;
+        resultItem.setAttribute("data-index", index);
+        resultItem.onclick = () => performSearch(suggestion);
+
+        resultItem.addEventListener("mouseenter", () => {
+            resultBox.querySelector(".active")?.classList.remove("active");
+            resultItem.classList.add("active");
+            lastInteractionBy = "mouse";
+        });
+        resultBox.appendChild(resultItem);
+    });
+
+    const dropdown = document.querySelector(".dropdown-content");
+    if (dropdown.style.display === "block") dropdown.style.display = "none";
+    showResultBox();
 });
 
 searchInput.addEventListener("keydown", function (e) {
+    if (activeSuggestionRequest && (e.key === "Enter" || e.key === "Escape")) cancelSuggestions();
     const activeItem = resultBox.querySelector(".active");
     let currentIndex = activeItem ? parseInt(activeItem.getAttribute("data-index")) : -1;
 
@@ -206,11 +225,12 @@ function getClientParam() {
     return "firefox"; // Default to Firefox if the browser is not recognized
 }
 
-let lastRedditRequestTime = 0;
+let lastRedditRequestTime = -Infinity;
+const suggestionTimeoutMs = 4000;
 
-async function getAutocompleteSuggestions(query) {
+async function getAutocompleteSuggestions(request) {
+    const { engine: selectedOption, proxy } = request;
     const clientParam = getClientParam(); // Get the browser client parameter dynamically
-    var selectedOption = document.querySelector('input[name="search-engine"]:checked').value;
 
     // 🔒 Throttle Reddit API calls
     const now = Date.now();
@@ -221,71 +241,88 @@ async function getAutocompleteSuggestions(query) {
         lastRedditRequestTime = now;
     }
 
+    const query = encodeURIComponent(request.query.toWellFormed?.() ?? request.query);
     const searchSuggestionsAPI = {
-        engine0: `https://duckduckgo.com/ac/?q=${encodeURIComponent(query)}&type=list`,
-        engine1: `https://www.google.com/complete/search?client=${clientParam}&q=${encodeURIComponent(query)}`,
-        engine2: `https://duckduckgo.com/ac/?q=${encodeURIComponent(query)}&type=list`,
-        engine4: `https://search.brave.com/api/suggest?q=${encodeURIComponent(query)}&rich=true&source=web`,
-        engine5: `https://www.google.com/complete/search?client=${clientParam}&ds=yt&q=${encodeURIComponent(query)}`,
-        engine7: `https://www.reddit.com/search.json?q=${encodeURIComponent(query)}&sort=relevance&limit=15`,
-        engine8: `https://${languageCode}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(query)}&format=json`
+        engine0: `https://duckduckgo.com/ac/?q=${query}&type=list`,
+        engine1: `https://www.google.com/complete/search?client=${clientParam}&q=${query}`,
+        engine2: `https://duckduckgo.com/ac/?q=${query}&type=list`,
+        engine4: `https://search.brave.com/api/suggest?q=${query}&rich=true&source=web`,
+        engine5: `https://www.google.com/complete/search?client=${clientParam}&ds=yt&q=${query}`,
+        engine7: `https://www.reddit.com/search.json?q=${query}&sort=relevance&limit=15`,
+        engine8: `https://${languageCode}.wikipedia.org/w/api.php?action=opensearch&search=${query}&format=json`
     };
 
-    const useproxyCheckbox = document.getElementById("useproxyCheckbox");
-    let apiUrl = searchSuggestionsAPI[selectedOption] || searchSuggestionsAPI["engine1"];
-    if (useproxyCheckbox.checked && selectedOption !== "engine7") {
-        apiUrl = proxyurl + encodeURIComponent(apiUrl);
+    const apiUrl = searchSuggestionsAPI[selectedOption] || searchSuggestionsAPI.engine1;
+    const urls = [apiUrl];
+    if (proxy) {
+        const fallback = getFallbackProxyURL(request.fallback, proxy);
+        const target = encodeURIComponent(apiUrl);
+        urls[0] = proxy + target;
+        if (fallback) urls.push(fallback + target);
     }
 
-    try {
-        const response = await fetch(apiUrl);
-        const data = await response.json();
+    for (const url of urls) {
+        if (!isCurrentSuggestionRequest(request)) break;
+        const controller = new AbortController();
+        // Bound the full attempt, including body parsing, even if an abort is delayed.
+        const canceled = new Promise(resolve => {
+            request.cancel = () => {
+                resolve(null);
+                controller.abort();
+            };
+        });
+        const timeout = setTimeout(request.cancel, suggestionTimeoutMs);
 
-        if (selectedOption === "engine4") {
-            const suggestions = data[1].map(item => {
-                if (item.is_entity) {
-                    return `${item.q} - ${item.name} (${item.category ? item.category : "No category"})`;
-                } else {
-                    return item.q;
-                }
-            });
-            return suggestions;
-
-        } else if (selectedOption === "engine7") {
-            const suggestions = [];
-            if (data && data.data && data.data.children) {
-                data.data.children.forEach(post => {
-                    if (post.data && post.data.title) {
-                        const subreddit = post.data.subreddit_name_prefixed;
-                        suggestions.push(`${post.data.title} (${subreddit})`);
-                    }
-                });
-            }
-            return suggestions;
-
-        } else {
-            return data[1];
+        let data;
+        try {
+            const payload = fetch(url, { signal: controller.signal }).then(response =>
+                response.ok ? response.json() : null);
+            data = await Promise.race([payload, canceled]);
+            if (data === null) controller.abort();
+        } catch (error) {
+            if (error?.name === "AbortError") break;
+            continue;
+        } finally {
+            clearTimeout(timeout);
         }
-    } catch (error) {
-        console.warn("Unable to fetch autocomplete suggestions:", error);
-        return [];
+        // Empty results are valid. Only a failed or malformed response warrants a retry.
+        const suggestions = parseSuggestions(data, selectedOption);
+        if (suggestions !== null) return suggestions;
     }
+    return [];
+}
+
+function parseSuggestions(data, engine) {
+    if (engine === "engine7") {
+        const posts = data?.data?.children;
+        if (!Array.isArray(posts)) return [];
+        return posts
+            .filter(post => post?.data?.title)
+            .map(post => `${post.data.title} (${post.data.subreddit_name_prefixed})`);
+    }
+
+    const items = data?.[1];
+    if (!Array.isArray(items)) return null;
+    if (engine === "engine4") {
+        if (!items.every(item => typeof item?.q === "string")) return null;
+        return items.map(item => item.is_entity
+            ? `${item.q} - ${item.name} (${item.category || "No category"})`
+            : item.q);
+    }
+    return items.every(item => typeof item === "string") ? items : null;
 }
 
 // Hide results when clicking outside
 document.addEventListener("click", function (event) {
     if (!searchbar.contains(event.target)) {
-        hideResultBox();
+        cancelSuggestions();
     }
 });
 
 // ------------------------- Toggles --------------------------
 document.addEventListener("DOMContentLoaded", function () {
-    const searchsuggestionscheckbox = document.getElementById("searchsuggestionscheckbox");
     const proxybypassField = document.getElementById("proxybypassField");
     const proxyinputField = document.getElementById("proxyField");
-    const useproxyCheckbox = document.getElementById("useproxyCheckbox");
-    const searchSuggestionsHeader = document.getElementById("searchSuggestionsHeader");
     const proxyOptions = document.querySelector(".proxyOptions");
 
     // This function shows the proxy disclaimer.
@@ -306,6 +343,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    function applyProxyState() {
+        const enabled = useproxyCheckbox.checked;
+        proxyinputField.classList.toggle("inactive", !enabled);
+        proxyinputField.inert = !enabled;
+        saveActiveStatus("proxyinputField", enabled ? "active" : "inactive");
+    }
+
     function applySearchSuggestionsState(enabled) {
         proxyOptions.classList.toggle("not-applicable", !enabled);
         proxyOptions.inert = !enabled;
@@ -314,14 +358,17 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!enabled) {
             useproxyCheckbox.checked = false;
             saveCheckboxState("useproxyCheckboxState", useproxyCheckbox);
-            proxyinputField.classList.add("inactive");
-            saveActiveStatus("proxyinputField", "inactive");
         }
+        applyProxyState();
     }
 
     // Add change event listeners for the checkboxes
     searchsuggestionscheckbox.addEventListener("change", async function () {
+        cancelSuggestions();
         const enabled = searchsuggestionscheckbox.checked;
+        if (enabled && window.myntDataChoices?.allowed("searchTerms") === false) {
+            window.myntDataChoices.show();
+        }
         if (enabled && !isFirefoxAll && (isFirefox || isChromiumBased)) {
             const granted = await requestHostPermissions();
             if (!granted) {
@@ -337,30 +384,38 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     useproxyCheckbox.addEventListener("change", async function () {
+        cancelSuggestions();
         if (useproxyCheckbox.checked) {
-            // Show the disclaimer and check the user's choice
-            const userConfirmed = await showProxyDisclaimer();
-            if (userConfirmed) {
-                // Only enable the proxy if the user confirmed
-                saveCheckboxState("useproxyCheckboxState", useproxyCheckbox);
-                proxyinputField.classList.remove("inactive");
-                saveActiveStatus("proxyinputField", "active");
-            } else {
-                // Revert the checkbox state if the user did not confirm
-                useproxyCheckbox.checked = false;
+            // Never route input through a proxy while consent is pending.
+            useproxyCheckbox.checked = false;
+            useproxyCheckbox.disabled = true;
+            try {
+                const confirmed = await showProxyDisclaimer();
+                useproxyCheckbox.checked = confirmed && searchsuggestionscheckbox.checked;
+            } finally {
+                useproxyCheckbox.disabled = false;
             }
-        } else {
-            // If the checkbox is unchecked, disable the proxy
-            saveCheckboxState("useproxyCheckboxState", useproxyCheckbox);
-            proxyinputField.classList.add("inactive");
-            saveActiveStatus("proxyinputField", "inactive");
         }
+        saveCheckboxState("useproxyCheckboxState", useproxyCheckbox);
+        applyProxyState();
     });
 
-    // Load and apply the saved checkbox states and display statuses
-    loadCheckboxState("searchsuggestionscheckboxState", searchsuggestionscheckbox);
-    loadCheckboxState("useproxyCheckboxState", useproxyCheckbox);
-    loadActiveStatus("proxyinputField", proxyinputField);
-    loadActiveStatus("proxybypassField", proxybypassField);
-    applySearchSuggestionsState(searchsuggestionscheckbox.checked);
+    function loadSuggestionSettings() {
+        loadCheckboxState("searchsuggestionscheckboxState", searchsuggestionscheckbox);
+        loadCheckboxState("useproxyCheckboxState", useproxyCheckbox);
+        applySearchSuggestionsState(searchsuggestionscheckbox.checked);
+    }
+
+    loadSuggestionSettings();
+    // Other open new tabs must also stop using a removed proxy or a disabled feature.
+    window.addEventListener("storage", ({ key }) => {
+        if (key === null || key === "proxy" || key === "fallbackProxy") {
+            cancelSuggestions();
+            loadProxyInputs();
+        }
+        if (key === null || key === "useproxyCheckboxState" || key === "searchsuggestionscheckboxState") {
+            cancelSuggestions();
+            loadSuggestionSettings();
+        }
+    });
 });

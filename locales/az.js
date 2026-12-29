@@ -1,5 +1,25 @@
 // Azerbaijani
 const az = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Sistem dili",
+    "editPalette": "Palitranı redaktə et",
+    "palette_primary": "Əsas",
+    "palette_secondary": "İkinci",
+    "palette_background": "Fon",
+    "palette_accent": "Vurğu",
+    "palette_text": "Mətn",
+    "palette_highlight": "Səth",
+    "generatePalette": "Əsas rəngdən yarat",
+    "loadPalette": "Saxlanmış palitranı yüklə",
+    "paletteContrast": "Kontrast azdır. Mətnin və ya fonun rəngini dəyişin.",
+    "classicBackdropText": "Classic üçün şəlalə fonu",
+    "classicWidgetsTitle": "Classic vidcetləri",
+    "weatherUnavailable": "Hava məlumatı əlçatan deyil",
+    "enableOnlineWeather": "Onlayn hava məlumatını aktiv et",
+    "firefoxAdaptiveText": "Firefox mövzusunu istifadə et",
+    "fallbackProxyText": "Təkliflər alınmasa, ikinci proksi ilə yenidən cəhd et",
+    "GPSDisclaimer": "Yerli hava məlumatı üçün GPS koordinatlarınızı WeatherAPI xidmətinə göndərmək istəyirsiniz? GPS əlçatan olmadıqda MYNT IP ünvanınıza görə təxmini yerinizi müəyyən edir. Avtomatik aşkarlanan koordinatlar saxlanmır.",
+
     // Body - Weather
     "conditionText": "Salam! Bu gün necəsən?",
     "humidityLevel": "Rütubət",

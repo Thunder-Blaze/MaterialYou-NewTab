@@ -6,7 +6,17 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Custom text
+// Use the clock's existing tick so an open tab can change greetings at noon.
+// A hint is never persisted, and never replaces a user's text or active edit.
+function setUserTextPlaceholder(text) {
+    const field = document.getElementById("userText");
+    if (field.dataset.placeholder === text) return;
+    field.dataset.placeholder = text;
+    if (document.activeElement !== field && !localStorage.getItem("userText")) {
+        field.textContent = text;
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const userTextDiv = document.getElementById("userText");
     const userTextCheckbox = document.getElementById("userTextCheckbox");
@@ -23,36 +33,26 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem("userTextVisible", isVisible);
     });
 
-    // Set the default language to English if no language is saved
-    const savedLang = localStorage.getItem("selectedLanguage") || "en";
-    applyLanguage(savedLang);
-
-    // Load the stored text if it exists
     const storedValue = localStorage.getItem("userText");
-    if (storedValue) {
-        userTextDiv.textContent = storedValue;
-    } else {
-        // Fallback to the placeholder based on the selected language
-        const placeholder = userTextDiv.dataset.placeholder || translations["en"].userText; // Fallback to English
-        userTextDiv.textContent = placeholder;
-    }
+    if (storedValue) userTextDiv.textContent = storedValue;
 
     // Handle input event
     userTextDiv.addEventListener("input", function () {
-        localStorage.setItem("userText", userTextDiv.textContent);
+        if (userTextDiv.textContent.trim()) localStorage.setItem("userText", userTextDiv.textContent);
+        else localStorage.removeItem("userText");
     });
 
     // Remove placeholder text when the user starts editing
     userTextDiv.addEventListener("focus", function () {
-        if (userTextDiv.textContent === userTextDiv.dataset.placeholder) {
+        if (!localStorage.getItem("userText")) {
             userTextDiv.textContent = "";  // Clear the placeholder when focused
         }
     });
 
     // Restore placeholder if the user leaves the div empty after editing
     userTextDiv.addEventListener("blur", function () {
-        if (userTextDiv.textContent === "") {
-            userTextDiv.textContent = userTextDiv.dataset.placeholder;  // Show the placeholder again if empty
+        if (!userTextDiv.textContent.trim()) {
+            userTextDiv.textContent = userTextDiv.dataset.placeholder || "";
         }
     });
 });

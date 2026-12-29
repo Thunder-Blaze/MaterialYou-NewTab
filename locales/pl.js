@@ -1,5 +1,24 @@
 // Polish
 const pl = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Język systemu",
+    "editPalette": "Edytuj paletę",
+    "palette_primary": "Główny",
+    "palette_secondary": "Dodatkowy",
+    "palette_background": "Tło",
+    "palette_accent": "Akcent",
+    "palette_text": "Tekst",
+    "palette_highlight": "Powierzchnia",
+    "generatePalette": "Generuj z koloru głównego",
+    "loadPalette": "Wczytaj zapisaną paletę",
+    "paletteContrast": "Niski kontrast. Spróbuj zmienić kolor tekstu lub tła.",
+    "classicBackdropText": "Tło z wodospadem w układzie Classic",
+    "classicWidgetsTitle": "Widżety w układzie Classic",
+    "weatherUnavailable": "Pogoda niedostępna",
+    "enableOnlineWeather": "Włącz pogodę online",
+    "firefoxAdaptiveText": "Dopasuj do motywu Firefoksa",
+    "fallbackProxyText": "W razie błędu pobierz sugestie przez drugi serwer proxy",
+
     // Body - Weather
     "conditionText": "Cześć! Jak się dziś masz?",
     "humidityLevel": "Wilgotność",
@@ -178,7 +197,7 @@ const pl = {
     // GPS
     "useGPS": "Używaj GPS",
     "useGPSInfo": "Włącz GPS dla aktualizacji lokalizacji na żywo",
-    "GPSDisclaimer": "Twoje dane lokalizacyjne są używane wyłącznie do dostarczania dokładnych aktualizacji pogody. Są tymczasowo przechowywane w przeglądarce i nie są ani udostępniane usługom trzecim, ani dostępne dla nas.\n\nWłączając GPS, wyrażasz zgodę na udostępnienie swojej lokalizacji rozszerzeniu lokalnie.",
+    "GPSDisclaimer": "Wysłać współrzędne GPS do WeatherAPI, aby uzyskać lokalną prognozę? Gdy GPS jest niedostępny, MYNT przybliża lokalizację na podstawie adresu IP. Automatycznie wykryte współrzędne nie są zapisywane.",
 
     // WeatherAPI
     "WeatherApiText": "Wprowadź swój klucz WeatherAPI",

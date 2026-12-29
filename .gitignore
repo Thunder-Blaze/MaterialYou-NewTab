@@ -3,3 +3,8 @@
 
 # Ignore VSCode workspace settings
 .vscode/
+
+# Local development dependencies and browser packages
+/node_modules/
+/dist/
+__pycache__/

@@ -1,5 +1,24 @@
 // Czech
 const cs = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Jazyk systému",
+    "editPalette": "Upravit paletu",
+    "palette_primary": "Primární",
+    "palette_secondary": "Sekundární",
+    "palette_background": "Pozadí",
+    "palette_accent": "Zvýraznění",
+    "palette_text": "Text",
+    "palette_highlight": "Povrch",
+    "generatePalette": "Vytvořit z primární barvy",
+    "loadPalette": "Načíst uloženou paletu",
+    "paletteContrast": "Nízký kontrast. Zkuste změnit barvu textu nebo pozadí.",
+    "classicBackdropText": "Vodopád v rozložení Classic",
+    "classicWidgetsTitle": "Widgety v rozložení Classic",
+    "weatherUnavailable": "Počasí není k dispozici",
+    "enableOnlineWeather": "Zapnout počasí online",
+    "firefoxAdaptiveText": "Použít motiv Firefoxu",
+    "fallbackProxyText": "Při chybě načíst návrhy přes druhý proxy server",
+
     // Title
     "newTabTitle": "Nová karta",
 
@@ -278,7 +297,7 @@ const cs = {
     // GPS
     "useGPS": "Použít GPS",
     "useGPSInfo": "Zapne GPS pro průběžnou aktualizaci polohy",
-    "GPSDisclaimer": "Data o poloze jsou využívána pouze pro poskytování odpovídajících aktualizací počasí. Jsou dočasně uložena v prohlížeči, přičemž nejsou ani sdílena se třetími stranami, ani přístupná pro nás.\n\nPovolením GPS souhlasíte s tím, že bude poloha lokálně využita tímto rozšířením.",
+    "GPSDisclaimer": "Odeslat souřadnice GPS službě WeatherAPI pro místní předpověď? Pokud není GPS dostupné, MYNT odhadne polohu podle IP adresy. Automaticky zjištěné souřadnice se neukládají.",
 
     // WeatherAPI
     "WeatherApiText": "Zadejte svůj klíč k WeatherAPI",

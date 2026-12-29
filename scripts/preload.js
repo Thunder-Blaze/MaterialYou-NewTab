@@ -39,13 +39,14 @@
 
     // --- Light/Dark/System mode preference ---
     const preferredTheme = localStorage.getItem('preferredTheme');
-    // Migrate legacy dark mode checkbox
+    // Only the untouched waterfall theme starts in dark mode. A saved
+    // palette, wallpaper or legacy checkbox keeps its original preference.
     const legacyDarkCheckbox = localStorage.getItem('enableDarkModeCheckboxState');
-    let resolvedPreference = preferredTheme || 'light';
-
-    if (legacyDarkCheckbox === 'checked' && !preferredTheme) {
-        resolvedPreference = 'dark';
-    }
+    const newClassic = legacyDarkCheckbox === null && !localStorage.getItem('selectedTheme') &&
+        !localStorage.getItem('customThemeColor') && !localStorage.getItem('customColorVariables') &&
+        localStorage.getItem('hasWallpaper') !== 'true' && localStorage.getItem('classicBackdropState') !== 'unchecked';
+    const resolvedPreference = ['light', 'dark', 'system'].includes(preferredTheme)
+        ? preferredTheme : (legacyDarkCheckbox === 'checked' || newClassic ? 'dark' : 'light');
 
     // Set data attribute on <html> for CSS early-paint dark mode selectors
     root.setAttribute('data-preferred-theme', resolvedPreference);
@@ -56,71 +57,72 @@
         root.setAttribute('data-system-dark', systemIsDark ? 'true' : 'false');
     }
 
-    // --- Color theme application ---
-    const storedTheme = localStorage.getItem('selectedTheme');
-    const storedCustomColor = localStorage.getItem('customThemeColor');
+    // Keep first paint and the settings panel on the same palette. Validate
+    // imported settings before using them in CSS or the generated favicon.
+    const properties = [
+        '--bg-color-blue', '--accentLightTint-blue', '--darkColor-blue',
+        '--darkerColor-blue', '--textColorDark-blue', '--whitishColor-blue'
+    ];
+    const presets = ['blue', 'red', 'yellow', 'green', 'cyan', 'pink', 'purple', 'orange', 'brown', 'silver', 'peach', 'dark'];
+    const isColor = value => typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
 
-    window.ThemeHelpers = {
-        adjustHexColor: function (hex, factor, isLighten = true) {
-            hex = hex.replace('#', '');
-            if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
-            let r = parseInt(hex.substring(0, 2), 16);
-            let g = parseInt(hex.substring(2, 4), 16);
-            let b = parseInt(hex.substring(4, 6), 16);
-            if (isLighten) {
-                r = Math.floor(r + (255 - r) * factor);
-                g = Math.floor(g + (255 - g) * factor);
-                b = Math.floor(b + (255 - b) * factor);
-            } else {
-                r = Math.floor(r * (1 - factor));
-                g = Math.floor(g * (1 - factor));
-                b = Math.floor(b * (1 - factor));
+    // Both theme editor branches used the CSS property names as storage keys.
+    function normalizeHex(value) {
+        if (typeof value !== 'string' || !/^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i.test(value)) return null;
+        return value.length <= 5 ? value.replace(/[\da-f]/gi, '$&$&') : value;
+    }
+
+    function savedPalette(key = 'themeColors') {
+        try {
+            const palette = JSON.parse(localStorage.getItem(key));
+            if (properties.every(name => normalizeHex(palette?.[name]))) {
+                return Object.fromEntries(properties.map(name => [name, normalizeHex(palette[name])]));
             }
-            return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1).toUpperCase();
-        },
-        isNearWhite: function (hex, threshold = 240) {
-            hex = hex.replace('#', '');
-            let r = parseInt(hex.substring(0, 2), 16);
-            let g = parseInt(hex.substring(2, 4), 16);
-            let b = parseInt(hex.substring(4, 6), 16);
-            return r > threshold && g > threshold && b > threshold;
+        } catch {
+            // A malformed backup must not prevent startup.
         }
-    };
+        return null;
+    }
 
-    if (storedCustomColor) {
-        // --- Custom color theme ---
-        var adjustedColor = window.ThemeHelpers.isNearWhite(storedCustomColor) ? '#696969' : storedCustomColor;
+    function fromColor(color) {
+        // Retain the existing single-color picker's exact tints.
+        const rgb = color.slice(1).match(/../g).map(hex => parseInt(hex, 16));
+        if (rgb.every(channel => channel > 240)) return fromColor('#696969');
+        const shade = (factor, target = 255) => '#' + rgb.map(channel =>
+            Math.floor(channel + (target - channel) * factor).toString(16).padStart(2, '0')
+        ).join('');
+        return {
+            '--bg-color-blue': shade(0.7),
+            '--accentLightTint-blue': shade(0.9),
+            '--darkColor-blue': color,
+            '--darkerColor-blue': shade(0.3, 0),
+            '--textColorDark-blue': shade(0.8, 0),
+            '--whitishColor-blue': '#ffffff'
+        };
+    }
 
-        var lighterColorHex = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.7);
-        var lightTin = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.9);
-        var darkerColorHex = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.3, false);
-        var darkTextColor = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.8, false);
-
-        root.style.setProperty('--bg-color-blue', lighterColorHex);
-        root.style.setProperty('--accentLightTint-blue', lightTin);
-        root.style.setProperty('--darkerColor-blue', darkerColorHex);
-        root.style.setProperty('--darkColor-blue', adjustedColor);
-        root.style.setProperty('--textColorDark-blue', darkTextColor);
-        root.style.setProperty('--whitishColor-blue', '#ffffff');
-
-    } else if (storedTheme && storedTheme !== 'blue') {
-        // --- Predefined theme (not blue, since blue is the CSS default) ---
-        var isDarkMode = storedTheme === 'dark';
-        var prefix = isDarkMode ? 'dark' : storedTheme;
-
-        root.style.setProperty('--bg-color-blue', 'var(--bg-color-' + prefix + ')');
-        root.style.setProperty('--accentLightTint-blue', 'var(--accentLightTint-' + prefix + ')');
-        root.style.setProperty('--darkerColor-blue', 'var(--darkerColor-' + prefix + ')');
-        root.style.setProperty('--darkColor-blue', 'var(--darkColor-' + prefix + ')');
-        root.style.setProperty('--textColorDark-blue', 'var(--textColorDark-' + prefix + ')');
-
-        if (!isDarkMode) {
-            root.style.setProperty('--whitishColor-blue', 'var(--whitishColor-' + storedTheme + ')');
+    function readTheme() {
+        const selected = localStorage.getItem('selectedTheme');
+        const customColor = localStorage.getItem('customThemeColor');
+        if (selected === 'customTheme' || (!selected && !customColor)) {
+            const palette = savedPalette(selected ? 'themeColors' : 'customColorVariables');
+            if (palette) return { palette };
         }
+        // Older generated themes saved the seed in selectedTheme.
+        const color = isColor(customColor) ? customColor : selected;
+        if (isColor(color)) return { color, palette: fromColor(color) };
+        return { preset: presets.includes(selected) ? selected : 'blue' };
+    }
 
-        // Add black-theme class for the "dark" color preset
-        if (isDarkMode) {
-            root.classList.add('black-theme');
+    function apply({ palette, preset }) {
+        root.classList.toggle('black-theme', preset === 'dark');
+        for (const key of properties) {
+            if (palette) root.style.setProperty(key, palette[key]);
+            else if (preset === 'blue') root.style.removeProperty(key);
+            else root.style.setProperty(key, 'var(' + key.replace(/-blue$/, '-' + preset) + ')');
         }
     }
+
+    window.ThemeHelpers = { properties, readTheme, fromColor, apply, savedPalette, normalizeHex };
+    apply(readTheme());
 })();

@@ -1,5 +1,25 @@
 // Urdu
 const ur = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "سسٹم کی زبان",
+    "editPalette": "رنگ تبدیل کریں",
+    "palette_primary": "بنیادی",
+    "palette_secondary": "ثانوی",
+    "palette_background": "پس منظر",
+    "palette_accent": "نمایاں رنگ",
+    "palette_text": "متن",
+    "palette_highlight": "سطح",
+    "generatePalette": "بنیادی رنگ سے بنائیں",
+    "loadPalette": "محفوظ رنگ لوڈ کریں",
+    "paletteContrast": "رنگوں میں فرق کم ہے۔ متن یا پس منظر کا رنگ بدلیں۔",
+    "classicBackdropText": "Classic میں آبشار کا پس منظر",
+    "classicWidgetsTitle": "Classic کے ویجٹس",
+    "weatherUnavailable": "موسم کی معلومات دستیاب نہیں",
+    "enableOnlineWeather": "آن لائن موسم فعال کریں",
+    "firefoxAdaptiveText": "Firefox کی تھیم اپنائیں",
+    "fallbackProxyText": "تجاویز نہ ملنے پر دوسری پراکسی سے دوبارہ کوشش کریں",
+    "GPSDisclaimer": "مقامی موسم کے لیے اپنے GPS محددات WeatherAPI کو بھیجیں؟ اگر GPS دستیاب نہیں تو MYNT آپ کے IP پتے سے آپ کے مقام کا اندازہ لگاتا ہے۔ خودکار طور پر معلوم کیے گئے محددات محفوظ نہیں ہوتے۔",
+
     // Body - Weather
     "conditionText": "ہیلو! آج آپ کیسے ہیں؟",
     "humidityLevel": "نمی",

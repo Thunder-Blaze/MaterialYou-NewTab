@@ -1,5 +1,24 @@
 // Arabic
 const ar_SA = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "لغة النظام",
+    "editPalette": "تعديل لوحة الألوان",
+    "palette_primary": "الأساسي",
+    "palette_secondary": "الثانوي",
+    "palette_background": "الخلفية",
+    "palette_accent": "التمييز",
+    "palette_text": "النص",
+    "palette_highlight": "السطح",
+    "generatePalette": "إنشاء من اللون الأساسي",
+    "loadPalette": "تحميل اللوحة المحفوظة",
+    "paletteContrast": "التباين منخفض. جرّب تغيير لون النص أو الخلفية.",
+    "classicBackdropText": "خلفية الشلال في Classic",
+    "classicWidgetsTitle": "أدوات Classic",
+    "weatherUnavailable": "الطقس غير متاح",
+    "enableOnlineWeather": "تفعيل الطقس عبر الإنترنت",
+    "firefoxAdaptiveText": "مطابقة سمة Firefox",
+    "fallbackProxyText": "إعادة طلب الاقتراحات عبر وكيل آخر عند الفشل",
+
     // Title
     "newTabTitle": "علامة تبويب جديدة",
     // Body - Weather
@@ -276,7 +295,7 @@ const ar_SA = {
     // GPS
     "useGPS": "استخدام GPS",
     "useGPSInfo": "تمكين GPS لتحديث الموقع المباشر",
-    "GPSDisclaimer": "تُستخدم بيانات موقعك فقط لتوفير تحديثات دقيقة للطقس. تُخزن هذه البيانات مؤقتًا في المتصفح ولا يتم مشاركتها مع أي خدمة طرف ثالث أو يمكن الوصول إليها من قبلنا.\n\nبتمكين GPS، فإنك توافق على مشاركة موقعك مع الإضافة محليًا.",
+    "GPSDisclaimer": "هل تريد إرسال إحداثيات GPS إلى WeatherAPI للحصول على الطقس المحلي؟ عند تعذر استخدام GPS، يقدّر MYNT موقعك من عنوان IP. لا تُحفظ الإحداثيات المكتشفة تلقائيًا.",
 
     // WeatherAPI
     "WeatherApiText": "أدخل مفتاح WeatherAPI الخاص بك",

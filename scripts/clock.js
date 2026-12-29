@@ -33,63 +33,24 @@ function applyClockState(isHidden) {
     rightDiv.classList.toggle("clock-padding-adjusted", isHidden);
 }
 
+const compactClockLayout = window.matchMedia("(max-width: 500px)");
+
 function handleClockVisibility() {
-    if (window.matchMedia("(max-width: 500px)").matches) {
-        initializeClock();
-
-        clockOptions.classList.remove("not-applicable");
-        clockOptions.inert = false;
+    if (compactClockLayout.matches) {
+        toggleHideState(false);
         rightDiv.classList.remove("clock-padding-adjusted");
-    }
-    else {
-        // Retrieve saved state from localStorage
-        const isClockHidden = localStorage.getItem("hideClockVisible") === "true";
-        hideClockCheckbox.checked = isClockHidden;
-
-        // Apply initial state
-        applyClockState(isClockHidden);
-        toggleHideState(isClockHidden);
-
-        if (!isClockHidden) {
-            initializeClock();
-        }
-
-        hideClockCheckbox.addEventListener("change", function () {
-            const isChecked = hideClockCheckbox.checked;
-            localStorage.setItem("hideClockVisible", isChecked);
-            applyClockState(isChecked);
-            toggleHideState(isChecked);
-
-            if (!isChecked) {
-                initializeClock();
-            }
-        });
+    } else {
+        hideClockCheckbox.checked = localStorage.getItem("hideClockVisible") === "true";
+        applyClockState(hideClockCheckbox.checked);
+        toggleHideState(hideClockCheckbox.checked);
     }
 }
 
 handleClockVisibility();
-// Update on window resize
-window.addEventListener("resize", handleClockVisibility);
+initializeClock();
 
-// ---------------------- Clock func ----------------------
-/**
- * Initializes the analog and digital clocks.
- * Clears running clock intervals, sets the initial hand rotations, restores the
- * saved clock type and 12-hour setting, and wires up the related settings toggles.
- *
- * @returns {Promise<void>}
- */
-async function initializeClock() {
-    // Clear any existing intervals first
-    if (analogIntervalId) {
-        clearInterval(analogIntervalId);
-        analogIntervalId = null;
-    }
-    if (digitalIntervalId) {
-        clearInterval(digitalIntervalId);
-        digitalIntervalId = null;
-    }
-
+// Set up the hands, saved format and settings listeners once per page.
+function initializeClock() {
     let clocktype;
 
     // Track cumulative rotations
@@ -141,6 +102,7 @@ async function initializeClock() {
 
             // Define the current language
             const currentLanguage = getLanguageStatus("selectedLanguage") || "en";
+            setUserTextPlaceholder(getGreeting(currentTime, currentLanguage));
 
             // Get the translated name of the day
             var dayName = translations[currentLanguage]?.days?.[dayOfWeek] ?? translations["en"].days[dayOfWeek];
@@ -153,6 +115,7 @@ async function initializeClock() {
 
             // DATE DISPLAY FOR ANALOG CLOCK
             const dateDisplay = {
+                en: `${dayName}, ${monthName} ${dayOfMonth}`,
                 bn: `${dayName}, ${localizedDayOfMonth} ${monthName}`,
                 mr: `${dayName}, ${localizedDayOfMonth} ${monthName}`,
                 ne: `${dayName}, ${localizedDayOfMonth} ${monthName}`,
@@ -250,8 +213,8 @@ async function initializeClock() {
         updateDate();
     }
 
-    function getGreeting() {
-        const currentHour = new Date().getHours();
+    function getGreeting(time, currentLanguage) {
+        const currentHour = time.getHours();
         let greetingKey;
 
         // Determine the greeting key based on the current hour
@@ -263,10 +226,6 @@ async function initializeClock() {
             greetingKey = "evening";
         }
 
-        // Get the user's language setting
-        const currentLanguage = getLanguageStatus("selectedLanguage") || "en"; // Default to English
-
-        // Return the translated greeting is available
         return translations[currentLanguage]?.greeting?.[greetingKey] ?? translations["en"].greeting[greetingKey];
     }
 
@@ -280,7 +239,7 @@ async function initializeClock() {
         const hourformatstored = localStorage.getItem("hourformat");
         let hourformat = hourformatstored === "true"; // Default to false if null
         const greetingCheckbox = document.getElementById("greetingcheckbox");
-        const isGreetingEnabled = localStorage.getItem("greetingEnabled") === "true";
+        const isGreetingEnabled = localStorage.getItem("greetingEnabled") !== "false";
         greetingCheckbox.checked = isGreetingEnabled;
 
         const now = new Date();
@@ -409,17 +368,18 @@ async function initializeClock() {
             document.getElementById("amPm").textContent = ""; // Clear AM/PM for 24-hour format
         }
 
-        const clocktype1 = localStorage.getItem("clocktype");
+        // The date lives inside the digital face. Use the editable line for
+        // the greeting unless it is hidden or already has personal text.
+        const greeting = getGreeting(now, currentLanguage);
+        setUserTextPlaceholder(isGreetingEnabled ? greeting : getTranslation("userText"));
+        const separateGreeting = isGreetingEnabled &&
+            (localStorage.getItem("userTextVisible") === "false" || localStorage.getItem("userText"));
         const dateElement = document.getElementById("date");
-        if (clocktype1 === "digital" && isGreetingEnabled) {
-            const newGreeting = getGreeting();
-            if (newGreeting !== lastGreetingString) {
-                dateElement.style.display = "block";
-                dateElement.innerText = newGreeting;
-                lastGreetingString = newGreeting;
-            }
-        } else if (clocktype1 === "digital") {
-            dateElement.style.display = "none";  // Hide the greeting
+        const nextGreeting = separateGreeting ? greeting : "";
+        if (nextGreeting !== lastGreetingString) {
+            dateElement.style.display = nextGreeting ? "block" : "none";
+            dateElement.textContent = nextGreeting;
+            lastGreetingString = nextGreeting;
         }
     }
 
@@ -453,36 +413,35 @@ async function initializeClock() {
         }
     }
 
-    // Initial clock display
-    displayClock();
-    updateanalogclock();
-
-    // Start appropriate clock based on type
-    if (clocktype === "digital") {
-        updatedigiClock();
-        startDigitalClock();
-        stopAnalogClock();
-    } else if (clocktype === "analog") {
-        if (document.visibilityState === "visible") {
+    // Resizing and switching layouts must not stack timer callbacks.
+    function syncClockActivity() {
+        if (document.hidden || document.body.classList.contains("board-no-clock") ||
+            (hideClockCheckbox.checked && !compactClockLayout.matches)) {
+            stopAnalogClock();
+            stopDigitalClock();
+        } else if (clocktype === "digital") {
+            stopAnalogClock();
+            updatedigiClock();
+            startDigitalClock();
+        } else {
+            stopDigitalClock();
+            updateanalogclock();
             startAnalogClock();
-            updateDate(); // Immediately update date when clock is analog
         }
-        stopDigitalClock();
     }
 
-    // Event listener for visibility change
-    document.addEventListener("visibilitychange", function () {
-        if (document.visibilityState === "visible") {
-            if (clocktype === "analog") {
-                startAnalogClock(); // Start the analog clock if the tab is focused
-                updateDate(); // Update date when the tab becomes visible
-            } else if (clocktype === "digital") {
-                startDigitalClock(); // Start the digital clock if the tab is focused
-            }
-        } else {
-            stopAnalogClock(); // Stop the analog clock if the tab is not focused
-            stopDigitalClock(); // Stop the digital clock if the tab is not focused
-        }
+    displayClock();
+    syncClockActivity();
+    document.addEventListener("visibilitychange", syncClockActivity);
+    window.addEventListener("mynt-layout", syncClockActivity);
+    compactClockLayout.addEventListener("change", () => {
+        handleClockVisibility();
+        syncClockActivity();
+    });
+    hideClockCheckbox.addEventListener("change", () => {
+        localStorage.setItem("hideClockVisible", hideClockCheckbox.checked);
+        handleClockVisibility();
+        syncClockActivity();
     });
 
     function displayClock() {
@@ -510,6 +469,7 @@ async function initializeClock() {
 
     // Save and load toggle state
     document.addEventListener("DOMContentLoaded", function () {
+        syncClockActivity();
         const timeformatField = document.getElementById("timeformatField");
         const hourcheckbox = document.getElementById("12hourcheckbox");
         const digitalCheckbox = document.getElementById("digitalCheckbox");
@@ -526,15 +486,14 @@ async function initializeClock() {
         digitalCheckbox.addEventListener("change", function () {
             saveCheckboxState("digitalCheckboxState", digitalCheckbox);
             if (digitalCheckbox.checked) {
+                lastGreetingString = null;
                 timeformatField.classList.remove("inactive");
                 greetingField.classList.remove("inactive");
                 greetingCheckbox.disabled = false; // Enable greeting toggle
                 localStorage.setItem("clocktype", "digital");
                 clocktype = localStorage.getItem("clocktype");
                 displayClock();
-                stopAnalogClock();
-                startDigitalClock();
-                updatedigiClock();
+                syncClockActivity();
                 saveActiveStatus("timeformatField", "active");
                 saveActiveStatus("greetingField", "active");
             } else {
@@ -543,9 +502,7 @@ async function initializeClock() {
                 greetingCheckbox.disabled = true; // Disable greeting toggle
                 localStorage.setItem("clocktype", "analog");
                 clocktype = localStorage.getItem("clocktype");
-                stopDigitalClock();
-                startAnalogClock();
-                updateanalogclock();
+                syncClockActivity();
                 displayClock();
                 resetDateDisplay();
                 saveActiveStatus("timeformatField", "inactive");

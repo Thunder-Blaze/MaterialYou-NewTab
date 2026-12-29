@@ -76,7 +76,7 @@ function initializeSpeechRecognition() {
         recognition.onstart = () => {
             isRecognizing = true; // Set the flag to indicate recognition is active
             const selectedRadio = document.querySelector(".colorPlate:checked");
-            if (selectedRadio.value !== "dark") {
+            if (selectedRadio?.value !== "dark") {
                 micIcon.style.color = "var(--darkerColor-blue)";
                 // micIcon.style.transform = "scale(1.05)";
             }

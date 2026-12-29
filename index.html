@@ -15,22 +15,62 @@
     <meta name="google-site-verification" content="j8K161R-W9yVVDoylaoPd2twGbjToAC3EzAFfZU1YOY" />
     <title>New Tab</title>
     <link href="style.css" rel="stylesheet">
+    <link href="dashboard/dashboard.css" rel="stylesheet">
+    <link href="dashboard/settings.css" rel="stylesheet">
+    <link href="dashboard/search-picker.css" rel="stylesheet">
+    <link href="dashboard/classic.css" rel="stylesheet">
     <link href="./favicon/icon48.png" id="favicon" rel="icon" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <!-- SCRIPTS -->
     <script src="scripts/preload.js"></script>
+    <!-- LANGUAGES SCRIPTS -->
+    <script defer src="locales/pt.js"></script>
+    <script defer src="locales/en.js"></script>
+    <script defer src="locales/ne.js"></script>
+    <script defer src="locales/es.js"></script>
+    <script defer src="locales/hi.js"></script>
+    <script defer src="locales/hu.js"></script>
+    <script defer src="locales/zh.js"></script>
+    <script defer src="locales/zh_TW.js"></script>
+    <script defer src="locales/cs.js"></script>
+    <script defer src="locales/it.js"></script>
+    <script defer src="locales/tr.js"></script>
+    <script defer src="locales/bn.js"></script>
+    <script defer src="locales/vi.js"></script>
+    <script defer src="locales/ru.js"></script>
+    <script defer src="locales/uz.js"></script>
+    <script defer src="locales/ja.js"></script>
+    <script defer src="locales/ko.js"></script>
+    <script defer src="locales/idn.js"></script>
+    <script defer src="locales/mr.js"></script>
+    <script defer src="locales/fr.js"></script>
+    <script defer src="locales/az.js"></script>
+    <script defer src="locales/sl.js"></script>
+    <script defer src="locales/ur.js"></script>
+    <script defer src="locales/de.js"></script>
+    <script defer src="locales/fa.js"></script>
+    <script defer src="locales/ar_SA.js"></script>
+    <script defer src="locales/el.js"></script>
+    <script defer src="locales/ta.js"></script>
+    <script defer src="locales/th.js"></script>
+    <script defer src="locales/pl.js"></script>
+    <script defer src="locales/uk.js"></script>
+    <script defer src="locales/sv.js"></script>
+    <script defer src="locales/hy.js"></script>
     <script defer src="scripts/languages.js"></script>
     <script defer src="scripts/save-load-states.js"></script>
     <script defer src="scripts/menu-shortcut-page.js"></script>
     <script defer src="scripts/theme.js"></script>
+    <script defer src="scripts/theme-editor.js"></script>
     <script defer src="scripts/browser-utils.js"></script>
+    <script defer src="scripts/data-choices.js"></script>
     <script defer src="scripts/alert-modal.js"></script>
     <script defer src="scripts/wallpaper.js"></script>
     <script defer src="scripts/widgets-transparency.js"></script>
-    <script defer src="scripts/clock.js"></script>
-    <script defer src="scripts/weather.js"></script>
     <script defer src="scripts/custom-text.js"></script>
+    <script defer src="scripts/clock.js"></script>
+    <script defer src="scripts/weather-cache.js"></script>
+    <script defer src="scripts/weather.js"></script>
     <script defer src="scripts/search.js"></script>
     <script defer src="scripts/quotes.js"></script>
     <script defer src="scripts/shortcuts.js"></script>
@@ -42,46 +82,14 @@
     <script defer src="scripts/google-apps.js"></script>
     <script defer src="scripts/voice-search.js"></script>
     <script defer src="scripts/backup-restore.js"></script>
+    <script defer src="scripts/settings-access.js"></script>
 
-    <!-- LANGUAGES SCRIPTS -->
-    <script src="locales/pt.js"></script>
-    <script src="locales/en.js"></script>
-    <script src="locales/ne.js"></script>
-    <script src="locales/es.js"></script>
-    <script src="locales/hi.js"></script>
-    <script src="locales/hu.js"></script>
-    <script src="locales/zh.js"></script>
-    <script src="locales/zh_TW.js"></script>
-    <script src="locales/cs.js"></script>
-    <script src="locales/it.js"></script>
-    <script src="locales/tr.js"></script>
-    <script src="locales/bn.js"></script>
-    <script src="locales/vi.js"></script>
-    <script src="locales/ru.js"></script>
-    <script src="locales/uz.js"></script>
-    <script src="locales/ja.js"></script>
-    <script src="locales/ko.js"></script>
-    <script src="locales/idn.js"></script>
-    <script src="locales/mr.js"></script>
-    <script src="locales/fr.js"></script>
-    <script src="locales/az.js"></script>
-    <script src="locales/sl.js"></script>
-    <script src="locales/ur.js"></script>
-    <script src="locales/de.js"></script>
-    <script src="locales/fa.js"></script>
-    <script src="locales/ar_SA.js"></script>
-    <script src="locales/el.js"></script>
-    <script src="locales/ta.js"></script>
-    <script src="locales/th.js"></script>
-    <script src="locales/pl.js"></script>
-    <script src="locales/uk.js"></script>
-    <script src="locales/sv.js"></script>
-    <script src="locales/hy.js"></script>
 </head>
 
 <body data-bg="color">
     <!-- --------------------- Loading Screen Starting --------------------- -->
     <img src="./images/Loading.png" id="LoadingScreen" fetchpriority="high" />
+    <img id="bg-img" alt="" />
 
     <!-- --------------------- ToDo List Setup Starting --------------------- -->
     <!-- ToDo Icon -->
@@ -932,6 +940,7 @@
     </div>
     <!-- ________________ End of Google App Menu ________________ -->
 
+    <nav id="boardBar" class="board-ui" aria-label="Dashboard" hidden></nav>
     <div class="centerDiv">
         <div class="leftDiv" id="leftDiv">
 
@@ -941,6 +950,16 @@
                 <svg fill="none" height="100%" viewBox="0 0 461 461" width="100%" xmlns="http://www.w3.org/2000/svg">
                     <path class="bgLightTint" clip-rule="evenodd" fill-rule="evenodd"
                         d="M93.6379 63.9405C89.7543 78.4344 78.4333 89.7554 63.9394 93.639l-7.4405 1.9937c-22.4055 6.0033-35.702 29.0333-29.6984 51.4393l1.9196 7.164c3.8837 14.494-.2601 29.959-10.8704 40.569l-5.5482 5.548c-16.402 16.402-16.402 42.995 0 59.397l5.6221 5.622c10.6102 10.611 14.754 26.075 10.8704 40.569l-1.9936 7.441c-6.0036 22.405 7.2929 45.435 29.6985 51.439l7.4406 1.994c14.4939 3.883 25.8149 15.204 29.6985 29.698l1.9942 7.443c6.0038 22.405 29.0338 35.702 51.4388 29.698l7.442-1.994c14.494-3.883 29.959.26 40.569 10.871l5.271 5.271c16.402 16.402 42.995 16.402 59.397 0l5.347-5.347c10.61-10.61 26.075-14.754 40.569-10.87l7.717 2.068c22.405 6.003 45.435-7.293 51.439-29.699l1.993-7.439c3.884-14.494 15.205-25.815 29.699-29.699l7.441-1.994c22.406-6.003 35.702-29.033 29.699-51.439l-2.068-7.718c-3.884-14.493.26-29.958 10.87-40.569l5.346-5.346c16.402-16.402 16.402-42.995 0-59.397l-5.272-5.272c-10.61-10.61-14.754-26.075-10.87-40.569l1.994-7.441c6.003-22.406-7.293-45.436-29.699-51.4398l-7.441-1.9939c-14.494-3.8836-25.815-15.2046-29.699-29.6984l-1.993-7.4395c-6.004-22.4056-29.034-35.702-51.439-29.6985l-7.441 1.9937c-14.494 3.8836-29.959-.2601-40.569-10.8704l-5.623-5.6227c-16.402-16.402-42.995-16.402-59.397 0l-5.547 5.5476c-10.61 10.6102-26.075 14.754-40.569 10.8704l-7.166-1.92c-22.405-6.0036-45.435 7.2929-51.4388 29.6985l-1.9943 7.4425Z" />
+                    <g class="dial-marks" transform="translate(230.5 230.5)" aria-hidden="true">
+                        <path d="M0 -187v16 M187 0h-16 M0 187v-16 M-187 0h16"
+                            stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+                        <g fill="currentColor">
+                            <circle cx="90" cy="-156" r="5"/><circle cx="156" cy="-90" r="5"/>
+                            <circle cx="156" cy="90" r="5"/><circle cx="90" cy="156" r="5"/>
+                            <circle cx="-90" cy="156" r="5"/><circle cx="-156" cy="90" r="5"/>
+                            <circle cx="-156" cy="-90" r="5"/><circle cx="-90" cy="-156" r="5"/>
+                        </g>
+                    </g>
                 </svg>
                 <div class="centerPoint">
                     <div class="sui" id="hour"></div>
@@ -973,7 +992,7 @@
             <!-- ____________end of clock______________ -->
 
             <div class="ttteexxtt">
-                <div id="userText" contenteditable="true" spellcheck="false">Click here to edit</div>
+                <div id="userText" contenteditable="plaintext-only" role="textbox" spellcheck="false"></div>
                 <div id="date"></div>
             </div>
         </div>
@@ -981,15 +1000,16 @@
 
         <div class="rightDiv" id="rightDiv">
             <!-- ---weather stuff--------- -->
-            <div class="topDiv" id="hideWeather">
+            <div class="topDiv" id="hideWeather" data-state="loading">
                 <div class="lrectangle bgLightTint">
                     <div id="conditionText"></div>
                     <div class="cconnt">
                         <div class="humidityBar">
-                            <div class="thinLine"></div>
-                            <div class="slider" id="slider">
-                                <div id="humidityLevel"></div>
-                            </div>
+                            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M12 1.4C10.2 4.1 4 10.1 4 14.4a8 8 0 0 0 16 0C20 10.1 13.8 4.1 12 1.4ZM9 14.5a3.3 3.3 0 0 0 3 3.2 1 1 0 0 1 0 2 5.3 5.3 0 0 1-5-5.2 1 1 0 0 1 2 0Z"/>
+                            </svg>
+                            <span id="humidityLevel"></span>
+                            <div class="humidity-meter" aria-hidden="true"></div>
                         </div>
 
                         <div class="tilesContainer">
@@ -1003,12 +1023,12 @@
                                 </div>
                                 <span id="feelsLike"></span>
                             </div>
-                            <div class="tiles location">
-                                <div class="icon">
+                            <button type="button" class="tiles location">
+                                <span class="icon">
                                     <img class="location-icon" draggable="false" src="./svgs/location.svg" alt="">
-                                </div>
+                                </span>
                                 <span class="location_spn" id="location"></span>
-                            </div>
+                            </button>
                         </div>
                         <!-- end of tilesContainer -->
                     </div>
@@ -1022,8 +1042,8 @@
                             transform="rotate(45 164.485 -51)" width="246.801" x="164.485" y="-51" />
                     </svg>
                     <div class="wInfo">
-                        <div id="temp">?</div>
-                        <img alt="" id="wIcon" draggable="false" src="./svgs/defaultWeather.svg">
+                        <div id="temp" dir="ltr">–</div>
+                        <span id="wIcon" aria-hidden="true"></span>
                     </div>
                 </div>
             </div>
@@ -1333,6 +1353,73 @@
     </div>
     <!---End of centerDiv--->
 
+    <!-- Small summaries stay on Classic. Full widget modules load on demand. -->
+    <section id="classicWidgets" aria-label="Classic widgets" hidden>
+        <div class="classic-widget" data-type="today">
+            <button type="button" class="classic-open" aria-haspopup="dialog">
+                <svg viewBox="0 0 48 48" class="classic-mark" aria-hidden="true">
+                    <rect x="7" y="6" width="34" height="38" rx="9" fill="currentColor" opacity=".24"/>
+                    <rect x="16" y="3" width="16" height="8" rx="4" fill="currentColor"/>
+                    <path d="m14 21 2.5 2.5 5-6M26 21h8m-20 11 2.5 2.5 5-6M26 32h8" stroke="currentColor"
+                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                <span class="classic-copy"><strong>Today</strong><span class="classic-value"></span></span>
+            </button>
+        </div>
+        <div class="classic-widget" data-type="pomodoro">
+            <button type="button" class="classic-open" aria-haspopup="dialog">
+                <svg viewBox="0 0 48 48" class="classic-mark" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+                    <circle cx="24" cy="24" r="20" stroke-width="4" opacity=".22"/>
+                    <circle id="classicTimerArc" cx="24" cy="24" r="20" stroke-width="4" pathLength="100" transform="rotate(-90 24 24)"/>
+                    <path d="M24 34v-8q-10 0-10-10 10 0 10 10 0-13 11-13 0 13-11 13" stroke-width="2.5"/>
+                </svg>
+                <span class="classic-copy"><strong>Focus timer</strong><span class="classic-value" dir="ltr" role="timer">25:00</span></span>
+            </button>
+            <button id="classicTimerToggle" type="button" aria-label="Start">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path class="play" d="M7 5.6a1.5 1.5 0 0 1 2.3-1.3l10 6.4a1.5 1.5 0 0 1 0 2.6l-10 6.4A1.5 1.5 0 0 1 7 18.4Z"/>
+                    <path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+                </svg>
+            </button>
+        </div>
+        <div class="classic-widget" data-type="notes">
+            <button type="button" class="classic-open" aria-haspopup="dialog">
+                <svg viewBox="0 0 48 48" class="classic-mark" aria-hidden="true">
+                    <rect x="6" y="8" width="31" height="34" rx="7" transform="rotate(-12 21 25)" fill="currentColor" opacity=".25"/>
+                    <path d="M11 12a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v16L29 40H17a6 6 0 0 1-6-6Z" fill="currentColor"/>
+                    <path d="M29 40v-8q0-4 4-4h8" fill="var(--widget-on)" opacity=".45"/>
+                    <path d="M18 16h16m-16 7h10" stroke="var(--widget-on)" stroke-width="2.7" stroke-linecap="round"/>
+                </svg>
+                <span class="classic-copy"><strong>Quick notes</strong><span class="classic-value" dir="auto"></span></span>
+            </button>
+        </div>
+        <div class="classic-widget" data-type="calendar" hidden>
+            <button type="button" class="classic-open" aria-haspopup="dialog">
+                <span class="classic-mark classic-day" aria-hidden="true"></span>
+                <span class="classic-copy"><strong>Calendar</strong><span class="classic-value"></span></span>
+            </button>
+        </div>
+        <div class="classic-widget" data-type="progress" hidden>
+            <button type="button" class="classic-open" aria-haspopup="dialog">
+                <span class="classic-mark classic-year" aria-hidden="true"></span>
+                <span class="classic-copy"><strong>Year progress</strong><span class="classic-value"></span></span>
+            </button>
+        </div>
+    </section>
+    <dialog id="classicWidgetDialog" class="board-ui" aria-labelledby="classicWidgetHeading" closedby="any">
+        <header>
+            <h2 id="classicWidgetHeading"></h2>
+            <form method="dialog">
+                <button type="submit" aria-label="Close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+        </header>
+        <div id="classicWidgetContent"></div>
+    </dialog>
+
     <!-- ------shortcuts------------------ -->
     <div id="shortcuts-section">
         <div class="wrapper">
@@ -1518,52 +1605,6 @@
     <div id="aiToolsSettingsOverlay" class="ai-modal-overlay" style="display: none;"></div>
     <!-- ------------ end of AI-Tools------------------ -->
 
-    <!-- -------------- Footer Toast ------------------ -->
-    <div id="chromeFooterToast" class="liquidGlass-toast">
-
-        <!-- Horizontal timer bar -->
-        <div class="toast-timer">
-            <div class="toast-timer-bar" id="toastProgressBar"></div>
-        </div>
-
-        <div class="liquidGlass-wrapper">
-
-            <!-- Liquid Glass Layers -->
-            <div class="liquidGlass-effect"></div>
-            <div class="liquidGlass-tint"></div>
-            <div class="liquidGlass-shine"></div>
-
-            <!-- Content -->
-            <div class="toast-content">
-                <!-- Vertical Bar -->
-                <div class="toast-bar-vertical"></div>
-
-                <div class="toast-body">
-                    <div class="toast-title" id="footerToastTitle">Seeing a banner at the bottom?</div>
-                    <div class="toast-message" id="footerToastMessage">To hide it, right-click it and select 'Hide
-                        Footer on New Tab Page'.
-                    </div>
-                </div>
-            </div>
-
-            <button class="toast-close" id="toastClose">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="20" y1="4" x2="4" y2="20"></line>
-                    <line x1="4" y1="4" x2="20" y2="20"></line>
-                </svg>
-            </button>
-        </div>
-    </div>
-
-    <!-- Liquid Distortion Filter -->
-    <svg width="0" height="0">
-        <filter id="glass-distortion">
-            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" />
-        </filter>
-    </svg>
-
     <!-- ------Menu-bar----------- -->
     <div class="menuBar" id="menuBar" style="display: none;">
         <div class="menuCont" id="menuCont">
@@ -1578,6 +1619,26 @@
             </div>
             <div class="optCont" id="optCont">
                 <div class="page" id="overviewPage">
+                    <section id="dashboardSettings" class="board-ui" aria-labelledby="openBoards">
+                        <button id="openBoards" title="Widgets and dashboards" aria-label="Widgets and dashboards"
+                            aria-haspopup="dialog" aria-controls="boardDialog" data-board-i18n>
+                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>
+                                <rect x="14" y="14" width="7" height="7" rx="2"/><path d="M14 6.5h7M17.5 3v7"/>
+                            </svg>
+                            Widgets and dashboards
+                        </button>
+                        <span id="activeBoard" data-user-content dir="auto">Classic</span>
+                        <div class="widget-settings-actions">
+                            <button id="openStudio" aria-haspopup="dialog" data-board-i18n>Widget Studio</button>
+                            <button id="openGallery" aria-haspopup="dialog" data-board-i18n>Widget gallery</button>
+                            <button id="editBoard" data-board-i18n>Edit layout</button>
+                        </div>
+                        <details id="classicWidgetSettings" hidden>
+                            <summary><span id="classicWidgetsTitle">Classic widgets</span><span id="classicWidgetCount" dir="ltr"></span></summary>
+                            <div id="classicWidgetOptions"></div>
+                        </details>
+                    </section>
                     <div class="tilesCont">
 
                         <!-- ----tiles----------- -->
@@ -1593,7 +1654,7 @@
                         </a>
                         <!-- -----end of tiles-------- -->
                         <!-- ----tiles----------- -->
-                        <a class="tiles" href="https://prem-k-r.github.io/MaterialYouNewTab/docs/feedback.html">
+                        <a class="tiles" href="docs/feedback.html">
                             <div class="icon">
                                 <svg height="100%" viewBox="0 0 18 17" width="100%" xmlns="http://www.w3.org/2000/svg">
                                     <path id="sujhaw" class="bgLightTint notTargeted" clip-rule="evenodd"
@@ -1947,7 +2008,13 @@
                                                 </div>
                                             </div>
                                             <input id="userproxy" placeholder="https://mynt-proxy.rhythmcorehq.com"
-                                                type="text">
+                                                type="text" aria-labelledby="ProxyText" dir="ltr">
+                                            <div class="texts">
+                                                <label class="infoText" id="fallbackProxyText" for="fallbackProxy">Retry
+                                                    failed suggestions via a second proxy</label>
+                                            </div>
+                                            <input id="fallbackProxy" type="url" dir="ltr" autocomplete="off"
+                                                spellcheck="false" placeholder="https://proxy.example.com/proxy?url=">
                                             <div class="bottom">
                                                 <a href="https://github.com/Minuga-RC/MYNT-CORS-Bypass-Proxy"
                                                     id="HostproxyButton" target="_blank">Host your own proxy</a>
@@ -2033,7 +2100,7 @@
                                             <div id="locationSuggestions" class="location-suggestion-box"></div>
 
                                             <div class="bottom">
-                                                <a href="https://prem-k-r.github.io/MaterialYouNewTab/privacy-policy.html"
+                                                <a href="https://thunder-blaze.github.io/MaterialYou-NewTab/privacy-policy.html"
                                                     id="PrivacyPolicy" target="_blank">Privacy policy</a>
                                                 <button class="savebtn" id="saveLoc">Save</button>
                                             </div>
@@ -2059,7 +2126,7 @@
                                             </div>
                                             <input id="userAPI" placeholder="Your weatherAPI key" type="text">
                                             <div class="bottom">
-                                                <a href="https://prem-k-r.github.io/MaterialYouNewTab/docs/Get_WeatherAPI_Key.html"
+                                                <a href="https://thunder-blaze.github.io/MaterialYou-NewTab/docs/Get_WeatherAPI_Key.html"
                                                     id="LearnMoreButton" target="_blank">Learn more</a>
                                                 <button class="savebtn" id="saveAPI">Save</button>
                                             </div>
@@ -2095,14 +2162,15 @@
 
                                     <div class="themingStuff">
                                         <!-- ⚫🟣🔵🔴🟡🟢🟠⚪ -->
-                                        <div class="btn" id="themeButton">
-                                            <svg fill="none" height="100%" viewBox="0 0 20 20" width="100%"
+                                        <button class="btn" type="button" id="themeButton" aria-haspopup="dialog"
+                                            aria-controls="customThemeModal">
+                                            <svg fill="none" height="22" viewBox="0 0 20 20" width="22" aria-hidden="true"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path id="themeIconSvg" class="accentColor"
                                                     d="M14.2778 10a1.1668 1.1668 0 0 1-.825-1.9916 1.1668 1.1668 0 0 1 1.9916.825A1.1666 1.1666 0 0 1 14.2778 10Zm-2.3334-3.1111a1.1666 1.1666 0 1 1 0-2.3332 1.1666 1.1666 0 0 1 0 2.3332Zm-3.8888 0a1.1667 1.1667 0 1 1 0-2.3334 1.1667 1.1667 0 0 1 0 2.3334ZM5.7222 10a1.1667 1.1667 0 1 1 0-2.3334 1.1667 1.1667 0 0 1 0 2.3334ZM10 3a7 7 0 0 0 0 14 1.1668 1.1668 0 0 0 1.1667-1.1667c0-.3033-.1167-.5755-.3034-.7777-.1789-.21-.2955-.4823-.2955-.7778a1.1668 1.1668 0 0 1 1.1666-1.1667h1.3767A3.889 3.889 0 0 0 17 9.2222C17 5.7844 13.8656 3 10 3Z" />
                                             </svg>
-                                        </div>
-                                        <!-- -------- -->
+                                            <span id="editPalette">Edit palette</span>
+                                        </button>
                                         <div class="colorsContainer" id="colorsContainer">
                                             <input class="colorPlate" name="color" type="radio" value="red">
                                             <input class="colorPlate" name="color" type="radio" value="yellow">
@@ -2125,12 +2193,19 @@
                                                 value="dark">
 
                                             <!-- ----Color Picker || ColorPicker---- -->
-                                            <label id="rangColor" class="colorPlate colorPickerLabel"
-                                                for="colorPicker">Pick color</label>
+                                            <button type="button" id="rangColor" class="colorPickerLabel">Pick color</button>
                                             <input type="color" id="colorPicker" autocomplete="off" value="#EA1010" />
                                             <!-- ----End of Color Picker || ColorPicker---- -->
                                         </div>
                                     </div>
+                                    <label id="classicBackdropField">
+                                        <span id="classicBackdropText">Waterfall background in Classic</span>
+                                        <input type="checkbox" id="classicBackdropToggle" checked>
+                                    </label>
+                                    <label id="firefoxAdaptiveField" hidden>
+                                        <span id="firefoxAdaptiveText">Match Firefox theme</span>
+                                        <input type="checkbox" id="firefoxAdaptiveToggle">
+                                    </label>
                                 </div>
 
                                 <!-- ----Custom Wallpaper uploading things------------- -->
@@ -2187,6 +2262,10 @@
                                         </div>
                                     </div>
                                     <!-- End of opacity Bar Control -->
+                                    <details id="chromeFooterTip" hidden>
+                                        <summary id="footerToastTitle">Seeing a banner at the bottom?</summary>
+                                        <p id="footerToastMessage">To hide it, right-click it and select 'Hide Footer on New Tab Page'.</p>
+                                    </details>
                                 </div>
                             </div>
                         </div>
@@ -2218,6 +2297,7 @@
                                     <!-- LANGUAGE SELECTION OPTIONS -->
                                     <select class="languageSelector" id="languageSelector" aria-label="Language"
                                         data-custom-select>
+                                        <option value="system" id="systemLanguage">System default</option>
                                         <option value="ar_SA">Arabic (العربية)</option>
                                         <option value="hy">Armenian (Հայերեն)</option>
                                         <option value="az">Azerbaijani (Azərbaycanca)</option>
@@ -2375,7 +2455,117 @@
         </div>
     </div>
     <!-- ------end of Menu-bar----------- -->
-    <div id="menuButton"></div>
+    <main id="widgetGrid" class="board-ui" hidden></main>
+    <dialog id="boardDialog" class="board-ui" aria-labelledby="boardTitle"></dialog>
+    <div id="boardMessage" role="status" class="board-ui" hidden></div>
+    <div id="menuButton">
+        <svg class="settings-gear" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M9 3h6l.6 2.5 2 1.2 2.4-.6 2.5 4.4-1.9 1.7V14l1.4 1.6-2.6 4.1-2.4-.7-1.8 1-.6 2H9.4l-.6-2-1.8-1-2.4.7L2 15.6 3.4 14v-1.8l-1.9-1.7L4 6.1l2.4.6 2-1.2z"/>
+            <circle cx="12" cy="12.5" r="3.5"/>
+        </svg>
+    </div>
+    <dialog id="customThemeModal" aria-labelledby="paletteTitle">
+        <form method="dialog">
+            <h2 id="paletteTitle">Edit palette</h2>
+            <div class="palettePreview" aria-hidden="true">
+                <span>10:08</span>
+                <div><i></i></div>
+            </div>
+            <div class="paletteInputs"></div>
+            <div class="paletteTools">
+                <button type="button" id="generatePalette">Generate from primary</button>
+                <button type="button" id="loadPalette" hidden>Load saved palette</button>
+            </div>
+            <p id="paletteContrast" role="status" hidden>Low text contrast. Try adjusting the text or background.</p>
+            <div class="paletteActions">
+                <button type="button" id="resetColors">Reset</button>
+                <button type="button" id="closeCustomThemeModal">Cancel</button>
+                <button id="saveCustomTheme" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+    <template id="aiOptionTemplate">
+        <div class="ai-tool-controls">
+            <input type="checkbox">
+            <label></label>
+        </div>
+        <div class="ai-tool-reorder">
+            <button type="button" class="tool-edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="14" height="14"><path fill="currentColor" d="m95 334 89 89c4 4 10 4 14 0l222-223c4-4 4-10 0-14l-88-88a10 10 0 0 0-14 0L95 321c-4 4-4 10 0 13zM361 57a10 10 0 0 0 0 14l88 88c4 4 10 4 14 0l25-25a38 38 0 0 0 0-55l-47-47a40 40 0 0 0-57 0zM21 482c-2 10 7 19 17 17l109-26c4-1 7-3 9-5l2-2c2-2 3-9-1-13l-90-90c-4-4-11-3-13-1l-2 2a20 20 0 0 0-5 9z"/></svg></button>
+            <button type="button" class="tool-delete"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button>
+            <button type="button" class="reorder-up"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M10.974 8.192a1.465 1.465 0 0 1 2.07 0l5.527 5.524a1.465 1.465 0 1 1-2.073 2.072l-4.49-4.488-4.488 4.49a1.465 1.465 0 1 1-2.073-2.072Z"/></svg></button>
+            <button type="button" class="reorder-down"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M13.047 15.809a1.47 1.47 0 0 1-2.076 0l-5.54-5.54a1.47 1.47 0 1 1 2.077-2.076l4.501 4.5 4.501-4.5a1.469 1.469 0 0 1 2.078 2.076l-5.54 5.54z"/></svg></button>
+        </div>
+    </template>
+
+    <template id="shortcutEntryTemplate">
+        <div class="grip-container" draggable="true">
+            <svg stroke="currentColor" width="18" height="18" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+                <circle cy="2" cx="5.5" r=".75"/>
+                <circle cy="8" cx="5.5" r=".75"/>
+                <circle cy="14" cx="5.5" r=".75"/>
+                <circle cy="2" cx="10.5" r=".75"/>
+                <circle cy="8" cx="10.5" r=".75"/>
+                <circle cy="14" cx="10.5" r=".75"/>
+            </svg>
+        </div>
+        <div class="shortcutInputGroup">
+            <input class="shortcutName">
+            <div class="shortcutInputRow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39"/></svg>
+                <input class="URL">
+            </div>
+            <div class="shortcutInputRow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"/></svg>
+                <input class="iconURL">
+            </div>
+        </div>
+        <div class="shortcutActions">
+            <button type="button" class="uploadCustomIconButton has-tooltip">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M12 3.5a.89.89 0 0 0-.641.27l-3.57 3.571a.895.895 0 0 0 1.265 1.265l2.051-2.051v8.577a.895.895 0 1 0 1.79 0V6.555l2.051 2.051a.895.895 0 0 0 1.266-1.265l-3.57-3.57A.91.91 0 0 0 12 3.5m-6.263 9.842c-.494 0-.895.4-.895.895v3.579A2.7 2.7 0 0 0 7.526 20.5h8.948a2.7 2.7 0 0 0 2.684-2.684v-3.58a.895.895 0 1 0-1.79 0v3.58c0 .505-.39.895-.894.895H7.526a.88.88 0 0 1-.894-.895v-3.58c0-.493-.401-.894-.895-.894"/>
+                </svg>
+            </button>
+            <input type="file" class="iconFileInput" accept="image/*" hidden>
+            <div class="shortcutDelete">
+                <button class="has-tooltip">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24">
+                        <path d="M7.8 20.4q-.742 0-1.271-.529Q6 19.343 6 18.6v-12h-.3q-.383 0-.641-.257-.259-.258-.259-.638t.259-.643Q5.317 4.8 5.7 4.8h3.9v-.3q0-.383.259-.641.258-.259.641-.259h3q.383 0 .641.259.259.258.259.641v.3h3.9q.383 0 .641.257.259.257.259.638 0 .38-.259.643-.258.262-.641.262H18v11.99q0 .76-.529 1.285-.529.525-1.271.525Zm8.4-13.8H7.8v12h8.4zm-5.705 10.2q.38 0 .643-.259.262-.259.262-.641V9.3q0-.383-.257-.641-.258-.259-.638-.259t-.643.259Q9.6 8.917 9.6 9.3v6.6q0 .383.257.641.258.259.638.259Zm3 0q.38 0 .643-.259.262-.259.262-.641V9.3q0-.383-.257-.641-.258-.259-.638-.259t-.643.259q-.262.258-.262.641v6.6q0 .383.257.641.258.259.638.259ZM7.8 6.6v12z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <template id="shortcutLogo1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" class="accentColor shortcutDarkColor"/><g style="transform: scale(0.6); transform-origin: center;"><path class="bgLightTint darkLightTint" fill-rule="evenodd"
+                    d="M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z"/></g></svg>
+    </template>
+
+    <template id="shortcutLogo2">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" class="accentColor shortcutDarkColor"/><g style="transform: scale(0.58); transform-origin: center;"><path class="bgLightTint darkLightTint"
+                    d="m8.606 13.6 3.396 2.323 3.274-2.259 7.338 7.24q-.29.095-.614.096H2c-.264 0-.516-.052-.747-.144zM24 7.652V19a2 2 0 0 1-.18.83l-7.193-7.097zM0 7.715l7.25 4.958-7.123 7.03A2.04 2.04 0 0 1 0 19ZM22 3a2 2 0 0 1 2 2v.704l-12.002 8.274L0 5.772V5a2 2 0 0 1 2-2Z"/></g></svg>
+    </template>
+
+    <template id="shortcutLogo3">
+        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path class="accentColor shortcutDarkColor"
+                    d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0Zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38Z"/></svg>
+    </template>
+
+    <template id="shortcutLogo4">
+        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path class="accentColor shortcutDarkColor"
+                    d="M10 0c5.523 0 10 4.477 10 10s-4.477 10-10 10a9.953 9.953 0 0 1-5.03-1.355L.004 20l1.352-4.968A9.953 9.953 0 0 1 0 10C0 4.477 4.477 0 10 0ZM6.592 5.3l-.2.008a.961.961 0 0 0-.372.1 1.293 1.293 0 0 0-.294.228c-.12.113-.188.211-.261.306a2.73 2.73 0 0 0-.566 1.678c.002.49.13.967.33 1.413.409.902 1.082 1.857 1.97 2.742.214.213.424.427.65.626a9.448 9.448 0 0 0 3.84 2.046l.568.087c.185.01.37-.004.556-.013a1.99 1.99 0 0 0 .833-.231c.131-.067.259-.14.383-.22 0 0 .043-.028.125-.09.135-.1.218-.171.33-.288.083-.086.155-.187.21-.302.078-.163.156-.474.188-.733.024-.198.017-.306.014-.373-.004-.107-.093-.218-.19-.265l-.582-.261s-.87-.379-1.402-.621a.497.497 0 0 0-.176-.041.482.482 0 0 0-.378.127c-.005-.002-.072.055-.795.931a.35.35 0 0 1-.368.13 1.432 1.432 0 0 1-.191-.066c-.124-.052-.167-.072-.252-.108a6.028 6.028 0 0 1-1.575-1.003c-.126-.11-.243-.23-.363-.346a6.298 6.298 0 0 1-1.02-1.268l-.059-.095a.923.923 0 0 1-.102-.205c-.038-.147.061-.265.061-.265s.243-.266.356-.41c.11-.14.203-.276.263-.373.118-.19.155-.385.093-.536-.28-.684-.57-1.365-.868-2.041-.059-.134-.234-.23-.393-.249a4.439 4.439 0 0 0-.162-.016 3.385 3.385 0 0 0-.403.004l.201-.008.001.001Z"/></svg>
+    </template>
+
+    <template id="shortcutLogo5">
+        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path class="accentColor shortcutDarkColor"
+                    d="M10 0c5.529 0 10 4.471 10 10s-4.471 10-10 10S0 15.529 0 10 4.471 0 10 0ZM8.171 15.271c4.429 0 6.858-3.671 6.858-6.857V8.1a4.783 4.783 0 0 0 1.2-1.257c-.429.186-.9.314-1.386.386.5-.3.886-.772 1.057-1.329a5.215 5.215 0 0 1-1.529.586 2.405 2.405 0 0 0-1.757-.757A2.42 2.42 0 0 0 10.2 8.143c0 .186.014.371.071.543-2-.1-3.785-1.057-4.971-2.515-.2.358-.329.772-.329 1.215 0 .828.429 1.571 1.072 2-.4 0-.772-.115-1.086-.3v.028c0 1.172.829 2.143 1.929 2.372a2.3 2.3 0 0 1-.629.085c-.157 0-.3-.014-.457-.042.3.957 1.2 1.657 2.243 1.671a4.883 4.883 0 0 1-3 1.029c-.2 0-.386 0-.572-.029a6.765 6.765 0 0 0 3.686 1.086"/></svg>
+    </template>
+
+    <template id="shortcutLogo6">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" class="accentColor shortcutDarkColor"/><g style="transform: scale(0.75); transform-origin: center;"><path class="bgLightTint darkLightTint"
+                    d="M19.303 5.337A17.3 17.3 0 0 0 14.963 4c-.191.329-.403.775-.552 1.125a16.6 16.6 0 0 0-4.808 0C9.454 4.775 9.23 4.329 9.05 4a17 17 0 0 0-4.342 1.337C1.961 9.391 1.218 13.35 1.59 17.255a17.7 17.7 0 0 0 5.318 2.664 13 13 0 0 0 1.136-1.836c-.627-.234-1.22-.52-1.794-.86.149-.106.297-.223.435-.34 3.46 1.582 7.207 1.582 10.624 0 .149.117.287.234.435.34-.573.34-1.167.626-1.793.86a13 13 0 0 0 1.135 1.836 17.6 17.6 0 0 0 5.318-2.664c.457-4.52-.722-8.448-3.1-11.918M8.52 14.846c-1.04 0-1.889-.945-1.889-2.101s.828-2.102 1.89-2.102c1.05 0 1.91.945 1.888 2.102 0 1.156-.838 2.1-1.889 2.1m6.974 0c-1.04 0-1.89-.945-1.89-2.101s.828-2.102 1.89-2.102c1.05 0 1.91.945 1.889 2.102 0 1.156-.828 2.1-1.89 2.1"/></g></svg>
+    </template>
     <!-- ending-of-body -->
 
 </body>

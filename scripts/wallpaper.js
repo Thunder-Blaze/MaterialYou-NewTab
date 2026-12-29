@@ -13,17 +13,38 @@ const storeName = "backgroundImages";
 const timestampKey = "lastUpdateTime"; // Key to store last update time
 const imageTypeKey = "imageType"; // Key to store the type of image ("random" or "upload")
 
-let currentBgUrl = null;
+// Use the saved hint for widget styling while IndexedDB loads the actual image.
+if (localStorage.getItem("hasWallpaper") === "true") {
+    document.body.dataset.bg = "wallpaper";
+}
 
-// To set background image using a Blob
-function setBackground(blob) {
-    const previousUrl = currentBgUrl;
-    const newUrl = URL.createObjectURL(blob);
-    currentBgUrl = newUrl;
-    document.body.style.setProperty("--bg-image", `url(${newUrl})`);
-    toggleBackgroundType(true);
-    if (previousUrl) {
-        URL.revokeObjectURL(previousUrl);
+// A newer upload or clear must supersede any pending fetch or decode.
+let wallpaperRevision = 0;
+
+function invalidateWallpaper() {
+    wallpaperRevision++;
+}
+
+async function setBackground(blob, { saveAs, revision } = {}) {
+    const image = new Image();
+    image.id = "bg-img";
+    image.alt = "";
+    image.src = URL.createObjectURL(blob);
+    try {
+        // Validate off-screen so a broken image never replaces a usable wallpaper.
+        await image.decode();
+        if (revision !== wallpaperRevision) return;
+        if (saveAs) {
+            await saveImageToIndexedDB(blob, saveAs === "random", revision);
+            if (revision !== wallpaperRevision) return;
+        }
+
+        const previous = document.getElementById("bg-img");
+        previous.replaceWith(image);
+        if (previous.src) URL.revokeObjectURL(previous.src);
+        toggleBackgroundType(true);
+    } finally {
+        if (!image.isConnected) URL.revokeObjectURL(image.src);
     }
 }
 
@@ -41,8 +62,12 @@ function openDatabase() {
 }
 
 // Save image Blob, timestamp, and type to IndexedDB
-async function saveImageToIndexedDB(imageBlob, isRandom) {
+async function saveImageToIndexedDB(imageBlob, isRandom, revision) {
     const db = await openDatabase();
+    if (revision !== wallpaperRevision) {
+        db.close();
+        return;
+    }
     return new Promise((resolve, reject) => {
         const transaction = db.transaction(storeName, "readwrite");
         const store = transaction.objectStore(storeName);
@@ -93,67 +118,79 @@ async function clearImageFromIndexedDB() {
 }
 
 // Handle file input and save image as upload
-document.getElementById("imageUpload").addEventListener("change", function (event) {
+document.getElementById("imageUpload").addEventListener("change", async function (event) {
     const file = event.target.files[0];
-    if (file) {
-        saveImageToIndexedDB(file, false)
-            .then(() => setBackground(file))
-            .catch(error => console.error(error));
+    if (!file) return;
+    event.target.value = "";
+    await wallpaperReady;
+    try {
+        await setBackground(file, { saveAs: "upload", revision: ++wallpaperRevision });
+    } catch (error) {
+        console.error("Unable to set uploaded wallpaper:", error);
     }
 });
 
 // Fetch and apply random image as background
 const RANDOM_IMAGE_URL = "https://picsum.photos/1920/1080";
+let randomImageRunning = false;
+let nextWallpaperCommand = 0;
 
 async function applyRandomImage(showConfirmation = true) {
-    if (showConfirmation && !(await confirmPrompt(
-        translations[currentLanguage]?.confirmWallpaper || translations["en"].confirmWallpaper
-    ))) {
-        return;
-    }
+    if (randomImageRunning || (!showConfirmation && performance.now() < nextWallpaperCommand)) return;
+    randomImageRunning = true;
     try {
-        const response = await fetch(RANDOM_IMAGE_URL);
+        if (showConfirmation && !(await confirmPrompt(
+            translations[currentLanguage]?.confirmWallpaper || translations["en"].confirmWallpaper
+        ))) return;
+
+        const revision = ++wallpaperRevision;
+        const response = await fetch(RANDOM_IMAGE_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const blob = await response.blob();
-        await saveImageToIndexedDB(blob, true);
-        setBackground(blob);
+        await wallpaperReady;
+        if (revision !== wallpaperRevision) return;
+        await setBackground(blob, { saveAs: "random", revision });
     } catch (error) {
         console.error("Error fetching random image:", error);
+    } finally {
+        randomImageRunning = false;
+        if (!showConfirmation) nextWallpaperCommand = performance.now() + 1000;
     }
 }
 
 // Function to update the background type attribute
 function toggleBackgroundType(hasWallpaper) {
-    document.body.setAttribute("data-bg", hasWallpaper ? "wallpaper" : "color");
+    document.body.dataset.bg = hasWallpaper ? "wallpaper" : "color";
+    try {
+        if (hasWallpaper) localStorage.setItem("hasWallpaper", "true");
+        else localStorage.removeItem("hasWallpaper");
+    } catch (error) {
+        // The hint is optional. A full localStorage must not hide a valid IndexedDB image.
+        console.warn("Unable to cache wallpaper state:", error);
+    }
 }
 
-// Check and update image on page load
-function checkAndUpdateImage() {
-    loadImageAndDetails()
-        .then(([blob, savedTimestamp, imageType]) => {
-            const now = new Date();
-            const lastUpdate = new Date(savedTimestamp);
-
-            if (!blob || !savedTimestamp || isNaN(lastUpdate)) {
-                toggleBackgroundType(false);
-                return;
-            }
-
-            if (imageType === "upload") {
-                setBackground(blob);
-                return;
-            }
-
-            if (lastUpdate.toDateString() !== now.toDateString()) {
-                applyRandomImage(false);
-            } else {
-                setBackground(blob);
-            }
-
-        })
-        .catch((error) => {
-            console.warn("Unable to load image details:", error);
+// Restore first so an unsuccessful daily refresh leaves yesterday's image visible.
+async function restoreWallpaper() {
+    const revision = wallpaperRevision;
+    let needsRefresh = false;
+    try {
+        const [blob, savedTimestamp, imageType] = await loadImageAndDetails();
+        if (revision !== wallpaperRevision) return false;
+        const lastUpdate = new Date(savedTimestamp);
+        if (!blob || !savedTimestamp || isNaN(lastUpdate)) {
             toggleBackgroundType(false);
-        });
+            return;
+        }
+
+        needsRefresh = imageType !== "upload" && lastUpdate.toDateString() !== new Date().toDateString();
+        await setBackground(blob, { revision });
+    } catch (error) {
+        if (revision !== wallpaperRevision) return false;
+        console.warn("Unable to load image details:", error);
+        toggleBackgroundType(false);
+    }
+    return revision === wallpaperRevision && needsRefresh;
 }
 
 // Event listeners for buttons
@@ -163,6 +200,7 @@ document.getElementById("uploadTrigger").addEventListener("click", () =>
 
 document.getElementById("clearImage").addEventListener("click", async function () {
     try {
+        await wallpaperReady;
         const [blob] = await loadImageAndDetails();
         if (!blob) {
             await alertPrompt(translations[currentLanguage]?.Nobackgroundset || translations["en"].Nobackgroundset);
@@ -171,24 +209,22 @@ document.getElementById("clearImage").addEventListener("click", async function (
 
         const confirmationMessage = translations[currentLanguage]?.clearbackgroundimage || translations["en"].clearbackgroundimage;
         if (await confirmPrompt(confirmationMessage)) {
-            try {
-                await clearImageFromIndexedDB();
-                if (currentBgUrl) {
-                    URL.revokeObjectURL(currentBgUrl);
-                    currentBgUrl = null;
-                }
-                document.body.style.removeProperty("--bg-image");
-                toggleBackgroundType(false);
-            } catch (error) {
-                console.error(error);
-            }
+            const revision = ++wallpaperRevision;
+            await clearImageFromIndexedDB();
+            if (revision !== wallpaperRevision) return;
+            const image = document.getElementById("bg-img");
+            if (image.src) URL.revokeObjectURL(image.src);
+            image.removeAttribute("src");
+            toggleBackgroundType(false);
         }
     } catch (error) {
         console.error(error);
     }
 });
 
-document.getElementById("randomImageTrigger").addEventListener("click", applyRandomImage);
+document.getElementById("randomImageTrigger").addEventListener("click", () => applyRandomImage());
 
-// Start image check on page load
-checkAndUpdateImage();
+const wallpaperReady = restoreWallpaper();
+wallpaperReady.then(needsRefresh => {
+    if (needsRefresh) applyRandomImage(false);
+});

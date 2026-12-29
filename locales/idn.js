@@ -1,5 +1,24 @@
 // Indonesian
 const idn = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Bahasa sistem",
+    "editPalette": "Edit palet",
+    "palette_primary": "Utama",
+    "palette_secondary": "Sekunder",
+    "palette_background": "Latar belakang",
+    "palette_accent": "Aksen",
+    "palette_text": "Teks",
+    "palette_highlight": "Permukaan",
+    "generatePalette": "Buat dari warna utama",
+    "loadPalette": "Muat palet tersimpan",
+    "paletteContrast": "Kontras rendah. Coba ubah warna teks atau latar belakang.",
+    "classicBackdropText": "Latar air terjun di Classic",
+    "classicWidgetsTitle": "Widget Classic",
+    "weatherUnavailable": "Cuaca tidak tersedia",
+    "enableOnlineWeather": "Aktifkan cuaca daring",
+    "firefoxAdaptiveText": "Ikuti tema Firefox",
+    "fallbackProxyText": "Jika gagal, coba lagi meminta saran melalui proksi kedua",
+
     // Title
     "newTabTitle": "Tab Baru",
 
@@ -205,7 +224,7 @@ const idn = {
     // GPS
     "useGPS": "Gunakan GPS",
     "useGPSInfo": "Aktifkan GPS untuk pembaruan lokasi secara langsung",
-    "GPSDisclaimer": "Data lokasi Anda digunakan hanya sebatas untuk memberikan pembaruan cuaca yang akurat. Ini tersimpan sementara pada browser dan tidak juga dibagikan pada layanan pihak ketiga apapun dan juga tidak dapat diakses oleh Kami.\n\nDengan mengaktifkan GPS, Anda setuju untuk membagikan lokasi Anda dengan ekstensi ini secara lokal.",
+    "GPSDisclaimer": "Kirim koordinat GPS ke WeatherAPI untuk cuaca setempat? Jika GPS tidak tersedia, MYNT memperkirakan lokasi dari alamat IP Anda. Koordinat yang terdeteksi otomatis tidak disimpan.",
 
     // WeatherAPI
     "WeatherApiText": "Masukkan kunci WeatherAPI Anda",

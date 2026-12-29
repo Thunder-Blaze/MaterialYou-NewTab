@@ -1,5 +1,24 @@
 // Russian
 const ru = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Язык системы",
+    "editPalette": "Изменить палитру",
+    "palette_primary": "Основной",
+    "palette_secondary": "Дополнительный",
+    "palette_background": "Фон",
+    "palette_accent": "Акцент",
+    "palette_text": "Текст",
+    "palette_highlight": "Поверхность",
+    "generatePalette": "Создать из основного цвета",
+    "loadPalette": "Загрузить сохранённую палитру",
+    "paletteContrast": "Низкий контраст. Измените цвет текста или фона.",
+    "classicBackdropText": "Фон с водопадом в Classic",
+    "classicWidgetsTitle": "Виджеты Classic",
+    "weatherUnavailable": "Данные о погоде недоступны",
+    "enableOnlineWeather": "Включить прогноз погоды онлайн",
+    "firefoxAdaptiveText": "Использовать тему Firefox",
+    "fallbackProxyText": "При ошибке повторить запрос подсказок через второй прокси",
+
     // Title
     "newTabTitle": "Новая вкладка",
 
@@ -205,7 +224,7 @@ const ru = {
     // GPS
     "useGPS": "Использовать GPS",
     "useGPSInfo": "Включите GPS для обновления местоположения в режиме реального времени",
-    "GPSDisclaimer": "Данные о вашем местоположении используются исключительно для предоставления точных обновлений погоды. Они временно хранятся в браузере, не передаются сторонним службам и не доступны нам.\n\nВключая GPS, вы соглашаетесь на передачу данных о вашем местоположении расширению на месте.",
+    "GPSDisclaimer": "Отправить GPS-координаты в WeatherAPI для местного прогноза погоды? Если GPS недоступен, MYNT определит примерное местоположение по IP-адресу. Автоматически определённые координаты не сохраняются.",
 
     // WeatherAPI
     "WeatherApiText": "Введите свой ключ WeatherAPI",

@@ -1,14 +1,14 @@
 <!-- Initialized : Sun 20 Aug 2023 03:41:08 PM IST -->
 <h1 align="center">
 
-<a href="https://prem-k-r.github.io/MaterialYouNewTab/"><img src="https://github.com/user-attachments/assets/48c3a9cb-06fa-4c45-92ec-194cdb7c5661" width="58"></a>
+<a href="https://thunder-blaze.github.io/MaterialYou-NewTab/"><img src="https://github.com/user-attachments/assets/48c3a9cb-06fa-4c45-92ec-194cdb7c5661" width="58"></a>
 <br>
 MYNT: Material You New Tab
 
 </h1>
 <div align="center">
 
-MYNT: Material You New Tab is a versatile browser extension that personalizes your New Tab page with customizable themes, a welcoming message, and various handy tools, all while integrating seamlessly with your preferred search engine.
+A Material You new tab for Chromium and Firefox. Search the web, capture a thought, or start a focus session without leaving the page.
 
 </div>
 
@@ -27,6 +27,8 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 </div>
 
 <p align="center">
+  <a href="#classic">Classic</a> •
+  <a href="#widget-gallery">Widget gallery</a> •
   <a href="#-features">Features</a> •
   <a href="#-installation-guide">Installation Guide</a> •
   <a href="#download">Download</a> •
@@ -39,9 +41,59 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
   <a href="#-license">License</a>
 </p>
 
-<img src="https://i.postimg.cc/CF43Yzj1/material-you-new-Tab-poster.webp" alt="Screenshot 1" width="100%">
+[![Classic with the waterfall, scalloped clock, weather, search and three compact widgets](docs/classic.png)](docs/dashboard.md)
 
-#### 🔴 🟡 🟢 Test live: [https://prem-k-r.github.io/MaterialYouNewTab/](https://prem-k-r.github.io/MaterialYouNewTab/)
+**[Open the live demo](https://thunder-blaze.github.io/MaterialYou-NewTab/)** · [Load the extension](docs/build.md#load-the-source-directly) · [Build browser packages](docs/build.md#build-packages) · [Phone view](docs/classic-mobile.png) · [Settings](docs/widget-settings.png)
+
+## Classic
+
+Classic keeps the center of the waterfall in view. The clock and search stay where you expect them, and three compact widgets sit along the bottom.
+
+| Widget | What you can do |
+| --- | --- |
+| **Today** | See task progress at a glance. Open the list to add, complete or pin tasks. |
+| **Focus timer** | Start or pause with one click. Open the timer to change session lengths or take a break. |
+| **Quick notes** | Read the first line of a note, then open the notebook to type, pin or switch notes. Changes save locally. |
+
+Open **Settings → Classic widgets** to add **Calendar** or **Year progress**, or hide any of the five. Turning off the entire row leaves your saved data intact. Select the greeting to edit it. Choose **Appearance** to change the theme, upload a wallpaper or switch off **Waterfall background in Classic**.
+
+## Widget gallery
+
+Choose **Settings → Widget gallery** to pick from **36 widgets**. To try all six new tools in one dashboard, save [Everyday tools](docs/packs/everyday-tools.mynt.json) using **Download raw file**. Open **Settings → Widgets and dashboards → Import pack**, review the layout and choose **Create dashboard**.
+
+[![Everyday tools with a sample sketch, meeting times, color swatches, breathing guide, water log and lap splits](docs/everyday-tools.png)](docs/dashboard.md#six-new-offline-tools)
+
+| New offline widget | Try it |
+| --- | --- |
+| **Sketchpad** | Draw with a pen, touch, mouse or keyboard. Undo strokes and download a PNG. |
+| **Color palette** | Choose a seed color, lock swatches you like and copy their hex codes. |
+| **Meeting planner** | Compare your local time with two other zones and jump to shared working hours. |
+| **Stopwatch** | Record laps and splits. The running time survives a reload. |
+| **Breathing** | Follow an animated or reduced-motion breathing guide for up to five minutes. |
+| **Water tracker** | Set a daily goal, log a glass or undo a tap. The count resets at local midnight. |
+
+**Settings → Widgets and dashboards → Discover packs** offers **10 curated layouts**, including **Sketchbook** and **Desk break**. You can also import [Reading hour](docs/packs/reading-hour.mynt.json) or [Kitchen garden](docs/packs/garden.mynt.json). Layout packs leave private widget contents on your device. Use [Backup and restore](docs/backup.md) to move your data.
+
+<details>
+<summary><strong>Build a dashboard or design your own widget</strong></summary>
+
+Use **Edit layout** to move, resize or hide cards. The toolbar and card menus appear while editing. Return to **Widgets and dashboards → Classic** at any time.
+
+[![Productivity dashboard with tasks, a calendar, a focus timer and a notebook](docs/widget-dashboard.png)](docs/dashboard.md)
+
+Open [Widget Studio](docs/studio.md) to combine headings, clocks, dates, counters, progress bars, text, dividers and links. **Code widget** also accepts a supported subset of HTML and CSS. Chromium users can opt in to [personal JavaScript](docs/studio.md#code-widgets). Shared packs and drafts omit scripts.
+
+[![Widget Studio with a live preview and design controls](docs/widget-studio.png)](docs/studio.md)
+
+[Code editor](docs/widget-code.png) · [Dashboard guide](docs/dashboard.md) · [Discover packs](docs/community.md) · [Widget development kit](docs/widget-development.md)
+
+</details>
+
+### About this fork
+
+This 3.4.0 build includes work from [prem-k-r/MaterialYouNewTab](https://github.com/prem-k-r/MaterialYouNewTab) and features from both repositories’ development branches. The [live demo](https://thunder-blaze.github.io/MaterialYou-NewTab/) runs this fork as a website. Features that use browser extension APIs require a local installation. The store badges refer to upstream. The screenshots above use sample data.
+
+[Branch audit](docs/branch-audit.md) · [Project roadmap](docs/roadmap.md) · [Verification guide](tests/README.md)
 
 ## ✨ Features
 
@@ -60,11 +112,19 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 - **Language Support**: Use the extension in your preferred language for better accessibility.
 - **Browser Compatibility**: Supports all Chromium-based browsers, including **Chrome**, **Edge**, **Brave**, and **Opera**, as well as Firefox-based browsers like **Firefox** and **Zen**.
 
+### Try the new settings
+
+- In **Appearance → Edit palette**, choose six colors or edit their hex values. **Generate from primary** derives a complete palette. **Reset** restores the colors from when the editor opened. **Cancel** or Escape discards the preview. After saving, use **Load saved palette** to retrieve it from another preset.
+- In Firefox, **Match Firefox theme** follows installed themes that expose a color. Selecting a preset, picker color or saved palette returns to manual control. Light, Dark and System still control the display mode.
+- In **Language**, **System default** follows the browser's preferred supported language. A manual choice survives restarts.
+- Use **Set a random wallpaper** while a new tab is active. In Chromium assign it at `chrome://extensions/shortcuts`. Firefox suggests Ctrl+Shift+U or Command+Shift+U on macOS. The command changes the wallpaper immediately. The settings button asks for confirmation.
+- Under **Search Suggestions**, leave the second proxy blank to disable retries. If you enable proxying, a distinct HTTPS fallback can retry a failed request once. Use a URL prefix that accepts an encoded destination, such as `https://your-host.example/proxy?url=`. Both providers can see the query.
+
 ## 📥 Installation Guide
 
 ### Download
 
-1. **Development Version** (v3.3.*)
+1. **Upstream development version**
 
     - **Clone the Repository**:
       Use the following command to clone the repository:
@@ -199,8 +259,8 @@ Below are screenshots of the process to guide you through each step visually.
    - Clone the repository or download and extract the ZIP file.
    - **Prepare the Manifest**:
 
-     - Delete the existing `manifest.json` file.
-     - Rename `manifest(firefox).json` to `manifest.json`.
+     - Make a separate copy of the extension folder for Firefox. Keep the `_locales` folder and the bundled documentation.
+     - In that copy, replace `manifest.json` with a copy of `manifest(firefox).json`. The original checkout remains ready for Chromium.
 
    - **Load Temporary Add-on**:
      - Go to `about:debugging#/runtime/this-firefox`, select **"This Firefox"**, then click **Load Temporary Add-on**.
@@ -252,7 +312,7 @@ For a step-by-step walkthrough, watch this [installation guide video](https://yo
 | <img src='https://flagcdn.com/uz.svg' width=20> &nbsp; **Uzbek** - O'zbek                    |  uz   | [Firdavs](https://github.com/Firdavs9512/), [S0ME2](https://github.com/S0ME2/)                                            |
 | <img src='https://flagcdn.com/vn.svg' width=20> &nbsp; **Vietnamese** - Tiếng Việt           |  vn   | [Diep](https://github.com/diepdo1810/), [Tuan](https://github.com/Tuan1-2-3)          |
 
-Check the [Translation Status Page](https://prem-k-r.github.io/MaterialYouNewTab/tools/languagesAnalysis.html) for an overview of completed languages and missing strings analysis.
+Open the [translation workbench](tools/translationTool.html) from the checkout to review missing keys, import a locale, edit drafts locally and export a translation. The [previous URL](tools/languagesAnalysis.html) redirects to the workbench.
 
 If you'd like to contribute quotes in any of the languages used in MYNT, check out [Multilingual Quotes](https://github.com/prem-k-r/multilingual-quotes-api).
 
@@ -290,10 +350,11 @@ MYNT: Material You New Tab prioritizes your privacy and is focused solely on pro
 We make the following commitments:
 
 - **No commercialization** — absolutely no ads, paid features, or premium tiers
-- **No trackers** — no data collection, analytics, or background reporting of any kind
-- **No access to personal information** — all settings, cache, and preferences are stored locally in your browser
+- **No trackers** — no analytics or background reporting to the project
+- **Local settings** — your browser stores your preferences. Network features contact their respective providers. GPS weather sends coordinates to WeatherAPI. The forecast cache uses a local non-exportable key and omits automatically detected coordinates.
+- **Private backups** exclude the forecast cache and its key. Tasks, personal text, links, proxy addresses, location and your weather key are opt-in categories. Backup files are readable as plain text. Only import backups you trust.
 
-For more details, read our [Privacy Policy](https://prem-k-r.github.io/MaterialYouNewTab/privacy-policy.html).
+For more details, read this fork's [Privacy Policy](privacy-policy.html).
 
 ## 📜 License
 

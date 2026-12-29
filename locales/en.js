@@ -1,5 +1,24 @@
 // English (Default)
 const en = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "System default",
+    "editPalette": "Edit palette",
+    "palette_primary": "Primary",
+    "palette_secondary": "Secondary",
+    "palette_background": "Background",
+    "palette_accent": "Accent",
+    "palette_text": "Text",
+    "palette_highlight": "Surface",
+    "generatePalette": "Generate from primary",
+    "loadPalette": "Load saved palette",
+    "paletteContrast": "Low contrast. Try changing the text or background color.",
+    "classicBackdropText": "Waterfall background in Classic",
+    "classicWidgetsTitle": "Classic widgets",
+    "weatherUnavailable": "Weather unavailable",
+    "enableOnlineWeather": "Enable online weather",
+    "firefoxAdaptiveText": "Match Firefox theme",
+    "fallbackProxyText": "Retry failed suggestions via a second proxy",
+
     // Title
     "newTabTitle": "New Tab",
 
@@ -12,7 +31,7 @@ const en = {
 
     // Body - Search
     "enterBtn": "Search",
-    "searchPlaceholder": "Type here...",
+    "searchPlaceholder": "Search or enter a URL",
     "listenPlaceholder": "Listening...",
     "searchWithHint": "Search With",
     "searchOnHint": "Search On",
@@ -32,9 +51,9 @@ const en = {
     // Body - Left Section
     // Greeting
     greeting: {
-        "morning": "Good Morning!",
-        "afternoon": "Good Afternoon!",
-        "evening": "Good Evening!"
+        "morning": "Good morning!",
+        "afternoon": "Good afternoon!",
+        "evening": "Good evening!"
     },
 
     // Calendar
@@ -278,7 +297,7 @@ const en = {
     // GPS
     "useGPS": "Use GPS",
     "useGPSInfo": "Enable GPS for live location updates",
-    "GPSDisclaimer": "Your location data is used solely to provide accurate weather updates. It is temporarily stored within the browser and neither shared with any third-party services nor accessible to us.\n\nBy enabling GPS, you consent to sharing your location with the extension locally.",
+    "GPSDisclaimer": "Send your GPS coordinates to WeatherAPI for local weather? If GPS is unavailable, MYNT uses your approximate location based on your IP address. Automatically detected coordinates are not saved.",
 
 
     // WeatherAPI

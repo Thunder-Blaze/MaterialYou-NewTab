@@ -1,5 +1,25 @@
 // Nepali
 const ne = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "प्रणालीको भाषा",
+    "editPalette": "रङ सम्पादन गर्नुहोस्",
+    "palette_primary": "मुख्य",
+    "palette_secondary": "दोस्रो",
+    "palette_background": "पृष्ठभूमि",
+    "palette_accent": "विशेष रङ",
+    "palette_text": "पाठ",
+    "palette_highlight": "सतह",
+    "generatePalette": "मुख्य रङबाट बनाउनुहोस्",
+    "loadPalette": "सुरक्षित रङहरू लोड गर्नुहोस्",
+    "paletteContrast": "रङको भिन्नता कम छ। पाठ वा पृष्ठभूमिको रङ परिवर्तन गर्नुहोस्।",
+    "classicBackdropText": "Classic मा झरनाको पृष्ठभूमि",
+    "classicWidgetsTitle": "Classic विजेटहरू",
+    "weatherUnavailable": "मौसमको जानकारी उपलब्ध छैन",
+    "enableOnlineWeather": "अनलाइन मौसम सक्रिय गर्नुहोस्",
+    "firefoxAdaptiveText": "Firefox को थिम प्रयोग गर्नुहोस्",
+    "fallbackProxyText": "सुझाव नआए अर्को प्रोक्सीमार्फत पुनः प्रयास गर्नुहोस्",
+    "GPSDisclaimer": "स्थानीय मौसमका लागि GPS निर्देशाङ्क WeatherAPI मा पठाउने हो? GPS उपलब्ध नभएमा MYNT ले तपाईंको IP ठेगानाबाट अनुमानित स्थान पत्ता लगाउँछ। स्वतः पत्ता लागेका निर्देशाङ्क सुरक्षित गरिँदैनन्।",
+
     // Body - Weather
     "conditionText": "नमस्ते! तपाइलाई आज कस्तो छ?",
     "humidityLevel": "आर्द्रता",

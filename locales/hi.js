@@ -1,5 +1,24 @@
 // Hindi
 const hi = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "सिस्टम की भाषा",
+    "editPalette": "रंग बदलें",
+    "palette_primary": "मुख्य",
+    "palette_secondary": "द्वितीयक",
+    "palette_background": "पृष्ठभूमि",
+    "palette_accent": "उभार",
+    "palette_text": "टेक्स्ट",
+    "palette_highlight": "सतह",
+    "generatePalette": "मुख्य रंग से बनाएँ",
+    "loadPalette": "सहेजे गए रंग लोड करें",
+    "paletteContrast": "कंट्रास्ट कम है। टेक्स्ट या पृष्ठभूमि का रंग बदलें।",
+    "classicBackdropText": "Classic में झरने की पृष्ठभूमि",
+    "classicWidgetsTitle": "Classic के विजेट",
+    "weatherUnavailable": "मौसम की जानकारी उपलब्ध नहीं है",
+    "enableOnlineWeather": "ऑनलाइन मौसम चालू करें",
+    "firefoxAdaptiveText": "Firefox की थीम अपनाएँ",
+    "fallbackProxyText": "सुझाव न मिलने पर दूसरे प्रॉक्सी से फिर कोशिश करें",
+
     // Title
     "newTabTitle": "नया टैब",
 
@@ -280,7 +299,7 @@ const hi = {
     // GPS
     "useGPS": "GPS का उपयोग करें",
     "useGPSInfo": "लाइव स्थान अपडेट के लिए GPS सक्षम करें",
-    "GPSDisclaimer": "आपका स्थान का डेटा केवल सटीक मौसम अपडेट प्रदान करने के लिए उपयोग किया जाता है। इसे अस्थायी रूप से ब्राउज़र में संग्रहीत किया जाता है और न तो किसी तृतीय-पक्ष सेवा के साथ साझा किया जाता है और न ही हमारे लिए सुलभ है।\n\nGPS सक्षम करके, आप एक्सटेंशन के साथ स्थानीय रूप से अपना स्थान साझा करने की सहमति देते हैं।",
+    "GPSDisclaimer": "स्थानीय मौसम के लिए अपने GPS निर्देशांक WeatherAPI को भेजें? GPS उपलब्ध न होने पर MYNT आपके IP पते से अनुमानित स्थान का पता लगाता है। अपने आप मिले निर्देशांक सहेजे नहीं जाते।",
 
     // WeatherAPI
     "WeatherApiText": "अपनी WeatherAPI कुंजी दर्ज करें",

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+    <title>Local widget</title>
+    <script src="frame.js"></script>
+    <!-- The Blob worker inherits both policies. Block even same-site script imports after the runner loads. -->
+    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; worker-src blob:">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink, CanvasText);
+            font: 14px/1.45 var(--font, system-ui, sans-serif);
+            accent-color: var(--accent, auto);
+            overflow-wrap: anywhere;
+        }
+        button { font: inherit; }
+    </style>
+</head>
+<body>
+    <div id="widget"></div>
+</body>
+</html>

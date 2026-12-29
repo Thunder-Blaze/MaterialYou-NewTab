@@ -34,7 +34,8 @@ const COMMAND_ACTIONS = {
     "toggle-todo": "toggle-todo",
     "toggle-settings": "toggle-settings",
     "toggle-google-apps": "toggle-google-apps",
-    "voice-search": "voice-search"
+    "voice-search": "voice-search",
+    "random-wallpaper": "random-wallpaper"
 };
 
 // Keyboard shortcuts

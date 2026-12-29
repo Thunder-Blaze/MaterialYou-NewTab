@@ -6,7 +6,61 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-document.addEventListener("DOMContentLoaded", function () {
+let weatherController;
+let weatherSnapshot = { status: "loading" };
+
+function weatherEnabled() {
+    return window.myntWeatherActive !== false && localStorage.getItem("hideWeatherVisible") !== "true"
+        && window.myntDataChoices?.allowed("locationInfo") !== false;
+}
+
+// A widget mounted after the request finishes can read the same filtered
+// forecast as an existing widget. Never expose credentials or coordinates.
+function getMyntWeather() {
+    if (localStorage.getItem("hideWeatherVisible") !== "true" && window.myntDataChoices?.allowed("locationInfo") === false) {
+        return { status: "permission" };
+    }
+    if (!weatherEnabled()) return { status: "disabled" };
+    return {
+        ...weatherSnapshot,
+        fahrenheit: localStorage.getItem("fahrenheitCheckboxState") === "checked",
+        hideLocation: localStorage.getItem("locationHidden") === "true"
+    };
+}
+
+function publishWeather(status, data) {
+    weatherSnapshot = { status, data };
+    const panel = document.getElementById("hideWeather");
+    panel.dataset.state = status;
+    if (status !== "ready") {
+        const strings = translations[currentLanguage] || translations.en;
+        const condition = document.getElementById("conditionText");
+        condition.removeAttribute("title");
+        condition.textContent = status === "permission" ? strings.weatherSectionTitle :
+            status === "loading" ? `${strings.weatherSectionTitle}…` : strings.weatherUnavailable;
+    }
+    window.dispatchEvent(new Event("mynt-weather-update"));
+}
+
+function cancelWeatherRequests() {
+    weatherController?.abort();
+    weatherCache.clear();
+    publishWeather(window.myntDataChoices?.allowed("locationInfo") === false ? "permission" : "unavailable");
+}
+
+// Another new tab can revoke GPS or change the saved location while this
+// page is still waiting for the browser's geolocation prompt.
+window.addEventListener("storage", ({ key }) => {
+    if (key === null || ["hideWeatherVisible", "useGPS", "weatherLocation", "weatherApiKey"].includes(key)) {
+        cancelWeatherRequests();
+    } else if (key === "fahrenheitCheckboxState" || key === "locationHidden") {
+        window.dispatchEvent(new Event("mynt-weather-update"));
+    }
+});
+
+// Listen on window so the dashboard's document listeners have already applied
+// the selected layout before the first request chooses its optional fields.
+window.addEventListener("DOMContentLoaded", function () {
     const hideWeather = document.getElementById("hideWeather");
     const hideWeatherCheckbox = document.getElementById("hideWeatherCheckbox");
     const weatherHeader = document.getElementById("weatherHeader");
@@ -28,10 +82,31 @@ document.addEventListener("DOMContentLoaded", function () {
     // Apply initial state
     applyWeatherState(isHidden);
 
-    // Show weather widgets only if toggle is unchecked
-    if (!isHidden) {
-        getWeatherData();
+    // Keep the user's weather preference independent of the current layout.
+    let refresh;
+    function syncWeather() {
+        if (!hideWeatherCheckbox.checked) refresh ??= setupWeather();
+        if (!weatherEnabled() || hideWeatherCheckbox.checked) {
+            if (weatherController && !weatherController.signal.aborted) cancelWeatherRequests();
+            else if (window.myntDataChoices?.allowed("locationInfo") === false) publishWeather("permission");
+            return;
+        }
+        if (weatherController && !weatherController.signal.aborted) return;
+        refresh();
     }
+
+    window.addEventListener("mynt-weather-visibility", syncWeather);
+    window.addEventListener("mynt-data-choice", ({detail}) => {
+        if (detail !== "locationInfo") return;
+        if (!window.myntDataChoices.allowed(detail)) {
+            cancelWeatherRequests();
+            document.getElementById("locationSuggestions").replaceChildren();
+        } else {
+            publishWeather("loading");
+            syncWeather();
+        }
+    });
+    syncWeather();
 
     hideWeatherCheckbox.addEventListener("change", () => {
         const hidden = hideWeatherCheckbox.checked;
@@ -39,24 +114,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         applyWeatherState(hidden);
 
-        if (!hidden) {
-            getWeatherData();
-        }
+        if (hidden) cancelWeatherRequests();
+        else syncWeather();
     });
 });
 
-async function getWeatherData() {
-    // Display texts 
-    document.getElementById("conditionText").textContent = translations[currentLanguage]?.conditionText || translations["en"].conditionText;
-    document.getElementById("humidityLevel").textContent = translations[currentLanguage]?.humidityLevel || translations["en"].humidityLevel;
-    document.getElementById("location").textContent = translations[currentLanguage]?.location || translations["en"].location;
-
+function setupWeather() {
     // Cache DOM elements
     const userAPIInput = document.getElementById("userAPI");
     const userLocInput = document.getElementById("userLoc");
     const saveAPIButton = document.getElementById("saveAPI");
     const saveLocButton = document.getElementById("saveLoc");
     const gpsToggle = document.getElementById("useGPScheckbox");
+    const hideWeatherCheckbox = document.getElementById("hideWeatherCheckbox");
     const locationCont = document.getElementById("locationCont");
     const locationSuggestions = document.getElementById("locationSuggestions");
 
@@ -67,14 +137,12 @@ async function getWeatherData() {
     // Pre-fill input fields with saved data
     if (savedLocation) userLocInput.value = savedLocation;
     if (savedApiKey) userAPIInput.value = savedApiKey;
+    gpsToggle.checked = localStorage.getItem("useGPS") === "true";
+    locationCont.classList.toggle("inactive", gpsToggle.checked);
 
     const minMaxTempCheckbox = document.getElementById("minMaxTempCheckbox");
     const isMinMaxEnabled = localStorage.getItem("minMaxTempEnabled") === "true";
     minMaxTempCheckbox.checked = isMinMaxEnabled;
-
-    document.getElementById("feelsLike").textContent = isMinMaxEnabled
-        ? translations[currentLanguage]?.minMaxTemp || translations["en"].minMaxTemp
-        : translations[currentLanguage]?.feelsLike || translations["en"].feelsLike;
 
     // Function to simulate button click on Enter key press
     function handleEnterPress(event, buttonId) {
@@ -90,6 +158,7 @@ async function getWeatherData() {
     // Save API key to localStorage
     saveAPIButton.addEventListener("click", () => {
         const apiKey = userAPIInput.value.trim();
+        cancelWeatherRequests();
         localStorage.setItem("weatherApiKey", apiKey);
         userAPIInput.value = "";
         location.reload();
@@ -111,6 +180,7 @@ async function getWeatherData() {
             localStorage.setItem("useGPS", false);
             locationCont.classList.remove("inactive");
         }
+        cancelWeatherRequests();
         location.reload();
     });
 
@@ -120,7 +190,7 @@ async function getWeatherData() {
         localStorage.setItem("weatherLocation", userLocation);
         localStorage.setItem("useGPS", false);
         userLocInput.value = "";
-        fetchWeather();
+        cancelWeatherRequests();
         location.reload();
     });
 
@@ -168,7 +238,7 @@ async function getWeatherData() {
 
     // Fetch location suggestions from weatherAPI
     async function fetchLocationSuggestions(query) {
-        if (!savedApiKey || query.length < 3) {
+        if (!weatherEnabled() || !savedApiKey || query.length < 3) {
             suggestions = [];
             locationSuggestions.style.display = "none";
             toggleAutocomplete();
@@ -176,8 +246,11 @@ async function getWeatherData() {
         }
 
         try {
-            const response = await fetch(`https://api.weatherapi.com/v1/search.json?key=${savedApiKey}&q=${query}`);
-            suggestions = await response.json();
+            const { signal } = weatherController;
+            const response = await fetch(`https://api.weatherapi.com/v1/search.json?key=${savedApiKey}&q=${encodeURIComponent(query)}`, { signal });
+            const locations = await response.json();
+            if (signal.aborted || !weatherEnabled()) return;
+            suggestions = locations;
 
             if (suggestions.length > 0) {
                 displaySuggestions(suggestions);
@@ -252,7 +325,6 @@ async function getWeatherData() {
         userLocInput.value = locationText;
 
         locationSuggestions.style.display = "none";
-        localStorage.setItem("weatherLocation", JSON.stringify(selectedLocation));
         saveLocButton.click();
         suggestions = [];
         toggleAutocomplete();
@@ -301,15 +373,6 @@ async function getWeatherData() {
         }
     });
 
-    // Determine the location to use
-    let currentUserLocation = savedLocation;
-
-    // Load the saved GPS state from localStorage
-    const useGPS = JSON.parse(localStorage.getItem("useGPS")) || false;
-    gpsToggle.checked = useGPS;
-    if (useGPS) locationCont.classList.add("inactive");
-
-
     // Function to fetch GPS-based location
     async function fetchGPSLocation() {
         const getLocationFromGPS = () => {
@@ -322,7 +385,7 @@ async function getWeatherData() {
                         });
                     },
                     (error) => reject(error),
-                    { timeout: 6000 }
+                    { timeout: 20000 }
                 );
             });
         };
@@ -335,91 +398,65 @@ async function getWeatherData() {
         }
     }
 
-    // Fetch location based on user preference
-    await (async function initializeLocation() {
+    // Bind settings once, but start a fresh request each time weather is shown.
+    return async function refreshWeather() {
+        if (!weatherEnabled()) return;
+        weatherController?.abort();
+        weatherController = new AbortController();
+        const { signal } = weatherController;
+        publishWeather("loading");
+        const useGPS = localStorage.getItem("useGPS") === "true";
+        gpsToggle.checked = useGPS;
+        locationCont.classList.toggle("inactive", useGPS);
+        let currentUserLocation = localStorage.getItem("weatherLocation");
         try {
             if (useGPS) currentUserLocation = await fetchGPSLocation();
+            // getCurrentPosition itself cannot be aborted.
+            if (signal.aborted || !weatherEnabled() || hideWeatherCheckbox.checked) return;
 
             if (!currentUserLocation) {
                 // Fallback to IP-based location if no manual input
                 const ipInfo = "https://ipinfo.io/json/";
-                const locationData = await fetch(ipInfo);
+                const locationData = await fetch(ipInfo, { signal });
                 const ipLocation = await locationData.json();
-                currentUserLocation = ipLocation.loc;
+                currentUserLocation = ipLocation.loc || "auto:ip";
             }
 
-            // Fetch weather data
-            fetchWeather();
         } catch (error) {
+            if (signal.aborted) return;
             console.warn("Unable to retrieve IP-based location:", error);
             currentUserLocation = "auto:ip";
-            fetchWeather();
         }
-    })();
+        if (!signal.aborted && weatherEnabled()) await fetchWeather(currentUserLocation, signal);
+    };
 
     // Fetch weather data based on a location
-    async function fetchWeather() {
+    async function fetchWeather(currentUserLocation, signal) {
         try {
-            let parsedData = JSON.parse(localStorage.getItem("weatherParsedData"));
-            const weatherParsedTime = parseInt(localStorage.getItem("weatherParsedTime"));
-            const weatherParsedLocation = localStorage.getItem("weatherParsedLocation");
-            const weatherParsedLang = localStorage.getItem("weatherParsedLang");
-
             const retentionTime = savedApiKey ? 435000 : 960000; // 7.25 min for user-entered API key, 16 min otherwise
+            let parsedData = await weatherCache.read(currentUserLocation, currentLanguage, retentionTime);
+            if (signal.aborted || !weatherEnabled() || hideWeatherCheckbox.checked) return;
 
-            if (!parsedData ||
-                ((Date.now() - weatherParsedTime) > retentionTime) ||
-                (weatherParsedLocation !== currentUserLocation) ||
-                (weatherParsedLang !== currentLanguage)) {
+            if (!parsedData) {
 
                 // Language code for Weather API
                 let lang = currentLanguage === "zh_TW" ? currentLanguage : currentLanguage.split("_")[0];
 
                 // Fetch weather data using Weather API
-                let weatherApi = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${currentUserLocation}&days=1&aqi=no&alerts=no&lang=${lang}`;
+                const aqi = document.body.classList.contains("mynt-dashboard") ? "yes" : "no";
+                let weatherApi = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(currentUserLocation)}&days=1&aqi=${aqi}&alerts=no&lang=${lang}`;
 
-                let data = await fetch(weatherApi);
+                let data = await fetch(weatherApi, { signal });
                 parsedData = await data.json();
-                if (!parsedData.error) {
-                    // Extract only the necessary fields before saving
-                    const filteredData = {
-                        location: {
-                            name: parsedData.location.name,
-                        },
-                        current: {
-                            condition: {
-                                text: parsedData.current.condition.text,
-                                icon: parsedData.current.condition.icon,
-                            },
-                            temp_c: parsedData.current.temp_c,
-                            temp_f: parsedData.current.temp_f,
-                            humidity: parsedData.current.humidity,
-                            feelslike_c: parsedData.current.feelslike_c,
-                            feelslike_f: parsedData.current.feelslike_f,
-                        },
-                        forecast: {
-                            forecastday: [
-                                {
-                                    day: {
-                                        mintemp_c: parsedData.forecast.forecastday[0].day.mintemp_c,
-                                        maxtemp_c: parsedData.forecast.forecastday[0].day.maxtemp_c,
-                                        mintemp_f: parsedData.forecast.forecastday[0].day.mintemp_f,
-                                        maxtemp_f: parsedData.forecast.forecastday[0].day.maxtemp_f
-                                    }
-                                }
-                            ]
-                        }
-                    };
-
-                    // Save filtered weather data to localStorage
-                    localStorage.setItem("weatherParsedData", JSON.stringify(filteredData));
-                    localStorage.setItem("weatherParsedTime", Date.now()); // Save time of last fetching
-                    localStorage.setItem("weatherParsedLocation", currentUserLocation); // Save user location
-                    localStorage.setItem("weatherParsedLang", currentLanguage); // Save language preference
-                }
+                if (signal.aborted || !weatherEnabled() || hideWeatherCheckbox.checked) return;
+                if (parsedData.error) return publishWeather("unavailable");
+                parsedData = filterWeatherData(parsedData);
+                // Rendering never waits on IndexedDB or Web Crypto.
+                weatherCache.write(currentUserLocation, currentLanguage, parsedData);
             }
 
             // Update weather data
+            publishWeather("ready", parsedData);
             UpdateWeather();
 
             function UpdateWeather() {
@@ -432,7 +469,8 @@ async function getWeatherData() {
                 const feelsLikeFahrenheit = parsedData.current.feelslike_f;
 
                 // Update DOM elements with the weather data
-                document.getElementById("conditionText").textContent = conditionText;
+                const condition = document.getElementById("conditionText");
+                condition.textContent = condition.title = conditionText;
 
                 // Localize and display temperature and humidity
                 const localizedHumidity = localizeNumbers(humidity.toString(), currentLanguage);
@@ -460,6 +498,7 @@ async function getWeatherData() {
                 const fahrenheitCheckbox = document.getElementById("fahrenheitCheckbox");
                 const updateTemperatureDisplay = () => {
                     const tempElement = document.getElementById("temp");
+                    tempElement.classList.toggle("long", String(fahrenheitCheckbox.checked ? tempFahrenheit : tempCelsius).length > 2);
                     const feelsLikeElement = document.getElementById("feelsLike");
                     const feelsLikeLabel = translations[currentLanguage]?.feelsLike || translations["en"].feelsLike;
 
@@ -511,39 +550,24 @@ async function getWeatherData() {
                                 : `${feelsLikeLabel} ${localizedFeelsLikeCelsius}${feelsLikeCUnit}`;
                         }
                     }
+                    feelsLikeElement.title = feelsLikeElement.textContent;
                 };
                 updateTemperatureDisplay();
+                fahrenheitCheckbox.addEventListener("change", updateTemperatureDisplay, { signal });
 
-                // Setting weather Icon
-                const newWIcon = parsedData.current.condition.icon;
-                const weatherIcon = newWIcon.replace("//cdn.weatherapi.com/weather/64x64/", "https://cdn.weatherapi.com/weather/128x128/");
-                const wIcon = document.getElementById("wIcon");
-                wIcon.onerror = () => {
-                    wIcon.src = './svgs/defaultWeather.svg';
-                };
-                wIcon.src = weatherIcon;
-
-                // Define minimum width for the slider based on the language
-                const humidityMinWidth = {
-                    idn: "47%",
-                    hu: "48%",
-                    de: "51%",
-                    ta: "46%",
-                    sv: "45%",
-                    hy: "66%",
-                    en: "42%" // Default for English and others
-                };
-                const slider = document.getElementById("slider");
-                slider.style.minWidth = humidityMinWidth[currentLanguage] || humidityMinWidth["en"];
-
-                // Set slider width based on humidity
-                if (humidity > 40) {
-                    slider.style.width = `calc(${humidity}% - 60px)`;
-                }
+                // Keep the weather label independent of the meter's actual length.
+                document.querySelector(".humidityBar").style.setProperty("--humidity", `${humidity}%`);
+                const weatherArt = document.getElementById("wIcon");
+                weatherArt.replaceChildren();
+                import("../dashboard/weather-art.js").then(({illustration}) => {
+                    if (!signal.aborted) weatherArt.append(illustration(parsedData.current.condition));
+                }).catch(() => {
+                    // A file:// preview may block modules. The local fallback
+                    // icon and the complete text forecast remain available.
+                });
 
                 // Update location
                 let city = parsedData.location.name;
-                let maxLength = 10;
                 let isLocationHidden = localStorage.getItem("locationHidden") === "true";
 
                 const locationTile = document.querySelector(".tiles.location");
@@ -552,12 +576,13 @@ async function getWeatherData() {
 
                 // Apply initial content
                 function updateLocationText() {
+                    locationTile.setAttribute("aria-pressed", String(!isLocationHidden));
                     if (isLocationHidden) {
                         locationText.textContent = translations[currentLanguage]?.location || translations.en.location;
                     } else {
-                        const limitedText = city.length > maxLength ? city.slice(0, maxLength) + "..." : city;
-                        locationText.textContent = limitedText;
+                        locationText.textContent = city;
                     }
+                    locationTile.title = locationText.textContent;
                 }
 
                 // Initialize content on load
@@ -575,30 +600,66 @@ async function getWeatherData() {
                     hoverTimeout = setTimeout(() => {
                         locationIcon.src = getToggleIcon();
                     }, 120);
-                });
+                }, { signal });
 
                 locationTile.addEventListener("mouseleave", () => {
                     clearTimeout(hoverTimeout);
                     locationIcon.src = "./svgs/location.svg";
-                });
+                }, { signal });
+                signal.addEventListener("abort", () => clearTimeout(hoverTimeout), { once: true });
 
                 // Toggle on click
-                locationIcon.addEventListener("click", (e) => {
+                locationTile.addEventListener("click", (e) => {
                     e.stopPropagation();
                     isLocationHidden = !isLocationHidden;
                     localStorage.setItem("locationHidden", isLocationHidden);
                     updateLocationText();
+                    window.dispatchEvent(new Event("mynt-weather-update"));
 
                     // Update icon immediately
                     if (locationTile.matches(":hover")) {
                         locationIcon.src = getToggleIcon();
                     }
-                });
+                }, { signal });
             }
         } catch (error) {
+            if (signal.aborted) return;
+            if (weatherSnapshot.status !== "ready") publishWeather("unavailable");
             console.warn("Unable to fetch weather data:", error);
         }
     }
+}
+
+// Only these fields are shared with the dashboard and the encrypted cache.
+// In particular, neither the request's location query nor lat/lon is retained.
+function filterWeatherData({ location, current, forecast }) {
+    const { day, astro, hour } = forecast.forecastday[0];
+    const { mintemp_c, maxtemp_c, mintemp_f, maxtemp_f } = day;
+    const { temp_c, temp_f, humidity, feelslike_c, feelslike_f, condition, air_quality } = current;
+    const hours = Array.isArray(hour) ? hour.slice(0, 25).filter(item =>
+        Number.isSafeInteger(item?.time_epoch) && item.time_epoch > 0 && item.time_epoch < 8640000000000
+    ).map(item => ({
+        time_epoch: item.time_epoch, time: item.time,
+        temp_c: item.temp_c, temp_f: item.temp_f,
+        chance_of_rain: item.chance_of_rain,
+        condition: item.condition?.text
+    })) : [];
+    return {
+        location: { name: location.name, tz_id: location.tz_id },
+        current: {
+            condition: { text: condition.text, icon: condition.icon },
+            temp_c, temp_f, humidity, feelslike_c, feelslike_f,
+            last_updated: current.last_updated, last_updated_epoch: current.last_updated_epoch,
+            air_quality: { "us-epa-index": air_quality?.["us-epa-index"], aqi: air_quality?.aqi }
+        },
+        forecast: {
+            forecastday: [{
+                day: { mintemp_c, maxtemp_c, mintemp_f, maxtemp_f },
+                astro: { sunrise: astro?.sunrise, sunset: astro?.sunset },
+                hour: hours
+            }]
+        }
+    };
 }
 
 // Save and load toggle state
@@ -611,6 +672,7 @@ hideWeatherCard.addEventListener("change", function () {
 
 fahrenheitCheckbox.addEventListener("change", function () {
     saveCheckboxState("fahrenheitCheckboxState", fahrenheitCheckbox);
+    window.dispatchEvent(new Event("mynt-weather-update"));
 });
 
 loadCheckboxState("hideWeatherCardState", hideWeatherCard);

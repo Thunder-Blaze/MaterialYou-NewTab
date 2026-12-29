@@ -1,5 +1,24 @@
 // French
 const fr = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Langue du système",
+    "editPalette": "Modifier la palette",
+    "palette_primary": "Principale",
+    "palette_secondary": "Secondaire",
+    "palette_background": "Arrière-plan",
+    "palette_accent": "Accent",
+    "palette_text": "Texte",
+    "palette_highlight": "Surface",
+    "generatePalette": "Générer à partir de la couleur principale",
+    "loadPalette": "Charger la palette enregistrée",
+    "paletteContrast": "Contraste faible. Modifiez la couleur du texte ou du fond.",
+    "classicBackdropText": "Fond d’écran cascade dans Classic",
+    "classicWidgetsTitle": "Widgets de Classic",
+    "weatherUnavailable": "Météo indisponible",
+    "enableOnlineWeather": "Activer la météo en ligne",
+    "firefoxAdaptiveText": "Utiliser le thème de Firefox",
+    "fallbackProxyText": "Réessayer les suggestions via un second proxy en cas d’échec",
+
     // Title
     "newTabTitle": "Nouvel Onglet",
 
@@ -205,7 +224,7 @@ const fr = {
     // GPS
     "useGPS": "Utiliser le GPS",
     "useGPSInfo": "Activer le GPS pour des mises à jour en temps réel de la localisation",
-    "GPSDisclaimer": "Vos données de localisation sont utilisées uniquement pour fournir des mises à jour météorologiques précises. Elles sont stockées temporairement dans le navigateur et ne sont ni partagées avec des services tiers, ni accessibles à nous.\n\nEn activant le GPS, vous consentez à partager localement votre localisation avec l'extension.",
+    "GPSDisclaimer": "Envoyer vos coordonnées GPS à WeatherAPI pour la météo locale ? Si le GPS est indisponible, MYNT utilise votre position approximative d’après votre adresse IP. Les coordonnées détectées automatiquement ne sont pas enregistrées.",
 
     // WeatherAPI
     "WeatherApiText": "Entrez votre clé WeatherAPI",

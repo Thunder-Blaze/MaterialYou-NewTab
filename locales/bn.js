@@ -1,5 +1,24 @@
 // Bengali
 const bn = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "সিস্টেমের ভাষা",
+    "editPalette": "রঙের প্যালেট সম্পাদনা",
+    "palette_primary": "প্রধান",
+    "palette_secondary": "গৌণ",
+    "palette_background": "পটভূমি",
+    "palette_accent": "বিশেষ রং",
+    "palette_text": "লেখা",
+    "palette_highlight": "পৃষ্ঠ",
+    "generatePalette": "প্রধান রং থেকে তৈরি করুন",
+    "loadPalette": "সংরক্ষিত প্যালেট লোড করুন",
+    "paletteContrast": "বৈসাদৃশ্য কম। লেখা বা পটভূমির রং পরিবর্তন করুন।",
+    "classicBackdropText": "Classic-এ জলপ্রপাতের পটভূমি",
+    "classicWidgetsTitle": "Classic উইজেট",
+    "weatherUnavailable": "আবহাওয়ার তথ্য পাওয়া যাচ্ছে না",
+    "enableOnlineWeather": "অনলাইনে আবহাওয়া চালু করুন",
+    "firefoxAdaptiveText": "Firefox থিমের সাথে মেলান",
+    "fallbackProxyText": "সাজেশন না এলে অন্য প্রক্সি দিয়ে আবার চেষ্টা করুন",
+
     // Title
     "newTabTitle": "নতুন ট্যাব",
 
@@ -280,7 +299,7 @@ const bn = {
     // GPS
     "useGPS": "জিপিএস ব্যবহার করুন",
     "useGPSInfo": "লাইভ লোকেশন আপডেটের জন্য জিপিএস সক্ষম করুন",
-    "GPSDisclaimer": "আপনার অবস্থানের তথ্য শুধুমাত্র সঠিক আবহাওয়ার আপডেট প্রদানের জন্য ব্যবহার করা হয়। এটি অস্থায়ীভাবে ব্রাউজারের মধ্যে সংরক্ষণ করা হয় এবং কোনও তৃতীয় পক্ষের পরিষেবার সাথে শেয়ার করা হয় না এবং আমাদের কাছে অ্যাক্সেসযোগ্যও নয়।\n\nজিপিএস সক্ষম করার মাধ্যমে, আপনি স্থানীয়ভাবে এক্সটেনশনের সাথে আপনার অবস্থান শেয়ার করে নেওয়ার জন্য সম্মতি দিচ্ছেন।",
+    "GPSDisclaimer": "স্থানীয় আবহাওয়ার জন্য আপনার GPS স্থানাঙ্ক WeatherAPI-তে পাঠাবেন? GPS না থাকলে MYNT আপনার IP ঠিকানা থেকে আনুমানিক অবস্থান নির্ধারণ করে। স্বয়ংক্রিয়ভাবে শনাক্ত স্থানাঙ্ক সংরক্ষণ করা হয় না।",
 
     // WeatherAPI
     "WeatherApiText": "আপনার WeatherAPI কী লিখুন",

@@ -4,17 +4,24 @@
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  */
 
-const themeStorageKey = "selectedTheme";
-const customThemeStorageKey = "customThemeColor";
 const darkModeCheckboxKey = "enableDarkModeCheckboxState";
-const storedTheme = localStorage.getItem(themeStorageKey);
-const storedCustomColor = localStorage.getItem(customThemeStorageKey);
-const radioButtons = document.querySelectorAll(".colorPlate");
+const radioButtons = document.querySelectorAll("input.colorPlate");
 const colorPicker = document.getElementById("colorPicker");
 const colorPickerLabel = document.getElementById("rangColor");
 
 // MediaQuery for system theme detection
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+// These startup hints are optional. A full profile must not strand the
+// user behind the loading screen or prevent the theme controls from binding.
+function saveThemeHint(key, value) {
+    try {
+        if (localStorage.getItem(key) !== value) localStorage.setItem(key, value);
+        return true;
+    } catch {
+        return false;
+    }
+}
 
 const syncThemeChange = (MediaQuery) => {
     document.body.setAttribute("sysTheme", MediaQuery.matches ? "systemDark" : "systemLight");
@@ -22,6 +29,11 @@ const syncThemeChange = (MediaQuery) => {
 
 // Initialize system theme attribute immediately
 syncThemeChange(systemTheme);
+
+// The bundled scene sits behind Classic only. Wallpaper uploads retain priority.
+const classicBackdrop = document.getElementById("classicBackdropToggle");
+loadCheckboxState("classicBackdropState", classicBackdrop, true);
+classicBackdrop.addEventListener("change", () => saveCheckboxState("classicBackdropState", classicBackdrop));
 
 // ===== Segmented Control for Dark Mode =====
 (function () {
@@ -40,8 +52,9 @@ syncThemeChange(systemTheme);
 
     // Apply theme mode (light/dark/system)
     function applyThemeMode(theme) {
-        localStorage.setItem(preferredThemeKey, theme);
+        saveThemeHint(preferredThemeKey, theme);
         segment.dataset.active = theme;
+        buttons.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.theme === theme)));
         moveIndicator(theme);
 
         // Update sysTheme attribute when system mode is selected
@@ -61,23 +74,13 @@ syncThemeChange(systemTheme);
     systemTheme.addEventListener('change', syncThemeChange);
 
     function initializeThemeMode() {
-        const darkModeCheckboxState = localStorage.getItem(darkModeCheckboxKey);
-        const savedPreferredTheme = localStorage.getItem(preferredThemeKey);
-
-        let initialTheme;
-
-        if (darkModeCheckboxState === "checked") {
-            // Migrate old checkbox users to "dark" mode
-            initialTheme = "dark";
-            localStorage.removeItem(darkModeCheckboxKey);
-            localStorage.setItem(preferredThemeKey, "dark");
-        } else if (savedPreferredTheme) {
-            initialTheme = savedPreferredTheme; // Use saved preference
-        } else {
-            initialTheme = "light"; // First time user
-        }
-
+        // Reuse the early-paint choice so the first frame and controls agree.
+        const initialTheme = document.documentElement.dataset.preferredTheme;
         applyThemeMode(initialTheme);
+        if (localStorage.getItem(darkModeCheckboxKey) === "checked" &&
+            localStorage.getItem(preferredThemeKey) === initialTheme) {
+            localStorage.removeItem(darkModeCheckboxKey);
+        }
     }
 
     // Initialize
@@ -85,27 +88,6 @@ syncThemeChange(systemTheme);
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Check for custom color
-    const storedCustomColor = localStorage.getItem(customThemeStorageKey);
-    if (storedCustomColor) {
-        applyCustomTheme(storedCustomColor);
-        // Uncheck all radio buttons
-        radioButtons.forEach(radio => {
-            radio.checked = false;
-        });
-    }
-    // Check for regular theme
-    else {
-        const storedTheme = localStorage.getItem(themeStorageKey);
-        if (storedTheme) {
-            applySelectedTheme(storedTheme);
-            const selectedRadioButton = document.querySelector(`.colorPlate[value="${storedTheme}"]`);
-            if (selectedRadioButton) {
-                selectedRadioButton.checked = true;
-            }
-        }
-    }
-
     // Remove Loading Screen when the DOM and the theme has loaded
     document.getElementById("LoadingScreen").style.display = "none";
 
@@ -122,61 +104,15 @@ document.addEventListener("DOMContentLoaded", () => {
 // Function to load background color 
 function ApplyLoadingColor() {
     let LoadingScreenColor = getComputedStyle(document.body).getPropertyValue("background-color");
-    localStorage.setItem("LoadingScreenColor", LoadingScreenColor);
+    saveThemeHint("LoadingScreenColor", LoadingScreenColor);
 }
-
-const resetDarkTheme = () => {
-    // Remove the dark theme class
-    document.documentElement.classList.remove("black-theme");
-};
-
-// Function to apply the selected theme
-const applySelectedTheme = (colorValue) => {
-    const isDarkMode = colorValue === "dark";
-
-    // Reset dark theme if not in dark mode
-    if (!isDarkMode) resetDarkTheme();
-
-    // Reset color picker label border when switching to predefined theme
-    colorPickerLabel.style.borderColor = "";
-
-    // Set CSS variables based on the selected color theme
-    if (colorValue === "blue") {
-        document.documentElement.style.setProperty("--bg-color-blue", "#BBD6FD");
-        document.documentElement.style.setProperty("--accentLightTint-blue", "#E2EEFF");
-        document.documentElement.style.setProperty("--darkerColor-blue", "#3569B2");
-        document.documentElement.style.setProperty("--darkColor-blue", "#4382EC");
-        document.documentElement.style.setProperty("--textColorDark-blue", "#1B3041");
-        document.documentElement.style.setProperty("--whitishColor-blue", "#ffffff");
-    } else {
-        const prefix = isDarkMode ? "dark" : colorValue;
-        document.documentElement.style.setProperty("--bg-color-blue", `var(--bg-color-${prefix})`);
-        document.documentElement.style.setProperty("--accentLightTint-blue", `var(--accentLightTint-${prefix})`);
-        document.documentElement.style.setProperty("--darkerColor-blue", `var(--darkerColor-${prefix})`);
-        document.documentElement.style.setProperty("--darkColor-blue", `var(--darkColor-${prefix})`);
-        document.documentElement.style.setProperty("--textColorDark-blue", `var(--textColorDark-${prefix})`);
-
-        if (!isDarkMode) {
-            document.documentElement.style.setProperty("--whitishColor-blue", `var(--whitishColor-${colorValue})`);
-        }
-    }
-
-    // Handle dark mode specific changes
-    if (isDarkMode) {
-        document.documentElement.classList.add("black-theme");
-    }
-
-    changeFaviconColor();
-    ApplyLoadingColor();
-};
 
 function changeFaviconColor() {
     // Fetch colors from CSS variables
     const rootStyles = getComputedStyle(document.documentElement);
     const darkColor = rootStyles.getPropertyValue("--darkColor-blue");
-    //const bgColor = rootStyles.getPropertyValue("--bg-color-blue");
     let accentLightTintColor = rootStyles.getPropertyValue("--accentLightTint-blue");
-    localStorage.setItem("accentLightTintColor", accentLightTintColor);
+    saveThemeHint("accentLightTintColor", accentLightTintColor);
 
     const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -189,80 +125,101 @@ function changeFaviconColor() {
     favicon.href = encodedSvg;
     favicon.setAttribute('type', 'image/svg+xml');
 }
-changeFaviconColor();
 
-// --------------------- Color Picker ---------------------
-const applyCustomTheme = (color) => {
-    let adjustedColor = window.ThemeHelpers.isNearWhite(color) ? "#696969" : color;
+// Firefox supplies colors only for installed themes. Preserve manual settings
+// while following the browser so they are available when sync is turned off.
+const themeSettings = (() => {
+    const { apply, readTheme, fromColor } = window.ThemeHelpers;
+    const adaptive = document.getElementById("firefoxAdaptiveToggle");
+    const api = globalThis.browser?.theme;
+    const supported = !!(api?.getCurrent && api?.onUpdated);
+    let revision = 0;
 
-    const lighterColorHex = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.7);
-    const lightTin = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.9);
-    const darkerColorHex = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.3, false);
-    const darkTextColor = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.8, false);
-
-    document.documentElement.style.setProperty("--bg-color-blue", lighterColorHex);
-    document.documentElement.style.setProperty("--accentLightTint-blue", lightTin);
-    document.documentElement.style.setProperty("--darkerColor-blue", darkerColorHex);
-    document.documentElement.style.setProperty("--darkColor-blue", adjustedColor);
-    document.documentElement.style.setProperty("--textColorDark-blue", darkTextColor);
-    document.documentElement.style.setProperty("--whitishColor-blue", "#ffffff");
-    colorPickerLabel.style.borderColor = color;
-    document.getElementById("dfChecked").checked = false;
-
-    changeFaviconColor();
-    ApplyLoadingColor();
-};
-
-// Handle radio button changes
-const handleThemeChange = function () {
-    if (this.checked) {
-        const colorValue = this.value;
-        localStorage.setItem(themeStorageKey, colorValue);
-        localStorage.removeItem(customThemeStorageKey); // Clear custom theme
-        applySelectedTheme(colorValue);
+    function render(theme) {
+        apply(theme);
+        for (const radio of radioButtons) radio.checked = radio.value === theme.preset;
+        if (theme.color) colorPicker.value = theme.color;
+        colorPickerLabel.style.borderColor = theme.color || "";
+        document.getElementById("themeButton").classList.toggle("palette-active", !!theme.palette && !theme.color);
+        changeFaviconColor();
+        ApplyLoadingColor();
     }
-};
 
-// Remove any previously attached listeners and add only one
-radioButtons.forEach(radioButton => {
-    radioButton.removeEventListener("change", handleThemeChange); // Remove if already attached
-    radioButton.addEventListener("change", handleThemeChange);    // Add fresh listener
-});
-
-// Handle color picker changes
-const handleColorPickerChange = function (event) {
-    const selectedColor = event.target.value;
-    resetDarkTheme(); // Clear dark theme if active
-    localStorage.setItem(customThemeStorageKey, selectedColor); // Save custom color
-    localStorage.removeItem(themeStorageKey); // Clear predefined theme
-    applyCustomTheme(selectedColor);
-
-    // Uncheck all radio buttons
-    radioButtons.forEach(radio => {
-        radio.checked = false;
-    });
-};
-
-// Throttle for performance optimization
-const throttle = (func, limit) => {
-    let lastFunc;
-    let lastRan;
-    return (...args) => {
-        if (!lastRan) {
-            func(...args);
-            lastRan = Date.now();
-        } else {
-            clearTimeout(lastFunc);
-            lastFunc = setTimeout(() => {
-                if (Date.now() - lastRan >= limit) {
-                    func(...args);
-                    lastRan = Date.now();
-                }
-            }, limit - (Date.now() - lastRan));
+    function select({ preset, color, palette }) {
+        revision++;
+        if (adaptive.checked) {
+            adaptive.checked = false;
+            localStorage.removeItem("firefoxAdaptiveToggleState");
+            api.onUpdated.removeListener(refreshFirefoxTheme);
         }
-    };
-};
+        if (palette) localStorage.setItem("themeColors", JSON.stringify(palette));
+        if (color) {
+            localStorage.setItem("customThemeColor", color);
+            localStorage.removeItem("selectedTheme");
+        } else {
+            localStorage.removeItem("customThemeColor");
+            localStorage.setItem("selectedTheme", preset || "customTheme");
+        }
+        render(readTheme());
+    }
 
-// Add listeners for color picker
-colorPicker.removeEventListener("input", handleColorPickerChange); // Ensure no duplicate listeners
-colorPicker.addEventListener("input", throttle(handleColorPickerChange, 10));
+    // Firefox accepts CSS strings and RGB(A) arrays. Resolve them locally
+    // through the canvas color parser and ignore fully transparent colors.
+    function toHex(value) {
+        if (Array.isArray(value)) value = `rgba(${value[0]},${value[1]},${value[2]},${value[3] ?? 1})`;
+        if (typeof value !== "string" || !CSS.supports("color", value)) return null;
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = value;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b, alpha] = ctx.getImageData(0, 0, 1, 1).data;
+        return alpha ? "#" + [r, g, b].map(c => c.toString(16).padStart(2, "0")).join("") : null;
+    }
+
+    async function refreshFirefoxTheme() {
+        const current = ++revision;
+        let color;
+        try {
+            const win = await globalThis.browser.windows?.getCurrent();
+            const { colors } = await api.getCurrent(win?.id);
+            color = toHex(colors?.frame) || toHex(colors?.toolbar);
+        } catch {
+            // Firefox can disable the API or return no theme for this window.
+        }
+        if (current !== revision || !adaptive.checked) return;
+        render(color ? { color, palette: fromColor(color) } : readTheme());
+    }
+
+    function syncFirefox() {
+        revision++;
+        if (adaptive.checked) {
+            api.onUpdated.addListener(refreshFirefoxTheme);
+            refreshFirefoxTheme();
+        } else {
+            api.onUpdated.removeListener(refreshFirefoxTheme);
+            render(readTheme());
+        }
+    }
+
+    render(readTheme());
+    if (supported) {
+        document.getElementById("firefoxAdaptiveField").hidden = false;
+        adaptive.checked = localStorage.getItem("firefoxAdaptiveToggleState") === "checked";
+        adaptive.addEventListener("change", () => {
+            saveCheckboxState("firefoxAdaptiveToggleState", adaptive);
+            syncFirefox();
+        });
+        if (adaptive.checked) syncFirefox();
+    }
+
+    for (const radio of radioButtons) {
+        radio.setAttribute("aria-label", radio.value);
+        radio.addEventListener("change", () => {
+            if (radio.checked) select({ preset: radio.value });
+        });
+    }
+    colorPicker.addEventListener("input", () => select({ color: colorPicker.value }));
+    colorPickerLabel.addEventListener("click", () => colorPicker.click());
+    return { select };
+})();

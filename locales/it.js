@@ -1,5 +1,24 @@
 // Italian
 const it = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Lingua di sistema",
+    "editPalette": "Modifica palette",
+    "palette_primary": "Primario",
+    "palette_secondary": "Secondario",
+    "palette_background": "Sfondo",
+    "palette_accent": "Accento",
+    "palette_text": "Testo",
+    "palette_highlight": "Superficie",
+    "generatePalette": "Genera dal colore primario",
+    "loadPalette": "Carica palette salvata",
+    "paletteContrast": "Contrasto basso. Prova a cambiare il colore del testo o dello sfondo.",
+    "classicBackdropText": "Sfondo con cascata in Classic",
+    "classicWidgetsTitle": "Widget di Classic",
+    "weatherUnavailable": "Meteo non disponibile",
+    "enableOnlineWeather": "Attiva il meteo online",
+    "firefoxAdaptiveText": "Usa il tema di Firefox",
+    "fallbackProxyText": "Se i suggerimenti non arrivano, riprova con un secondo proxy",
+
     // Body - Weather
     "conditionText": "Ciao! Come stai oggi?",
     "humidityLevel": "Umidità",
@@ -168,7 +187,7 @@ const it = {
     // GPS
     "useGPS": "Usa il GPS",
     "useGPSInfo": "Abilita il GPS per aggiornamenti in tempo reale sulla posizione",
-    "GPSDisclaimer": "I dati sulla tua posizione vengono utilizzati esclusivamente per fornire aggiornamenti meteo accurati. Sono temporaneamente memorizzati all'interno del browser e non vengono condivisi con servizi di terze parti né sono accessibili da noi.\n\nAbilitando il GPS, acconsenti alla condivisione della tua posizione con l'estensione a livello locale.",
+    "GPSDisclaimer": "Inviare le coordinate GPS a WeatherAPI per il meteo locale? Se il GPS non è disponibile, MYNT stima la posizione in base all’indirizzo IP. Le coordinate rilevate automaticamente non vengono salvate.",
 
     // WeatherAPI
     "WeatherApiText": "Inserisci la tua chiave WeatherAPI",

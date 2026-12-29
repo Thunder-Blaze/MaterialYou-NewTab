@@ -9,7 +9,7 @@
 const searchbar = document.getElementById("searchbar");
 const searchInput = document.getElementById("searchQ");
 
-const languageCode = (localStorage.getItem("selectedLanguage") || "en").slice(0, 2);
+const languageCode = currentLanguage.slice(0, 2);
 const searchQueryURLs = {
     engine1: "https://www.google.com/search?q=",
     engine2: "https://duckduckgo.com/?q=",
@@ -39,162 +39,116 @@ document.addEventListener("click", function (event) {
     }
 });
 
-// Search mode function
-const searchWith = document.getElementById("searchWithHint");
-const searchEngines = document.querySelectorAll(".searchEnginesContainer .search-engine");
+// Both the selector row and the compact dropdown use the original radio group.
 const searchEnginesContainer = document.querySelector(".searchEnginesContainer");
-let activeSearchMode = localStorage.getItem("activeSearchMode") || "search-with";
+const searchEngineRadio = Array.from(searchEnginesContainer.querySelectorAll('input[name="search-engine"]'));
+const searchModeHint = document.getElementById("searchWithHint");
+const searchWith = document.createElement("button");
+const searchModeLabel = document.createElement("span");
+const modeIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+const modeArrows = document.createElementNS(modeIcon.namespaceURI, "path");
+modeIcon.setAttribute("aria-hidden", "true");
+modeIcon.setAttribute("viewBox", "0 0 24 24");
+modeArrows.setAttribute("d", "M4 8h16l-4-4M20 16H4l4 4");
+modeIcon.append(modeArrows);
+searchWith.type = "button";
+searchWith.id = searchModeHint.id;
+searchWith.className = searchModeHint.className;
+searchWith.append(modeIcon, searchModeLabel);
+searchModeHint.replaceWith(searchWith);
 
-searchWith.addEventListener("click", function (event) {
-    activeSearchMode = (activeSearchMode === "search-with") ? "search-on" : "search-with";
-    searchEnginesContainer.classList.toggle("show");
-    toggleSearchEngines(activeSearchMode);
-
-    event.stopPropagation();
-    searchInput.focus();
-    searchbar.classList.add("active");
-
-    setTimeout(() => {
-        searchEnginesContainer.classList.remove("show");
-    }, 300);
-});
-
-function toggleSearchEngines(category) {
-    const defaultItems = {
-        "search-with": "engine0",
-        "search-on": "engine5",
-    };
-    const checkeditem = localStorage.getItem(`selectedSearchEngine-${category}`) || defaultItems[category];
-    const searchModeName = category === "search-with" ? "searchWithHint" : "searchOnHint";
-    searchWith.innerText = translations[currentLanguage]?.[searchModeName] || translations["en"][searchModeName];
-
-    searchEngines.forEach(engine => {
-        if (engine.getAttribute("data-category") === category) {
-            engine.style.display = "flex";
-        } else {
-            engine.style.display = "none";
-        }
-
-        if (engine.lastElementChild.value === checkeditem) {
-            const radioBtn = engine.querySelector('input[type="radio"]');
-            radioBtn.checked = true;
-            radioBtn.dispatchEvent(new Event("change"));
-        }
-    });
-}
-
-// Search function
-const dropdown = document.querySelector(".dropdown-content");
-
-dropdown.addEventListener("click", (event) => {
-    if (dropdown.classList.contains("show")) {
-        event.stopPropagation();
-        dropdown.classList.remove("show");
-        searchInput.focus();
-    }
-});
-
-document.addEventListener("click", (event) => {
-    if (dropdown.classList.contains("show")) {
-        event.stopPropagation();
-        dropdown.classList.remove("show");
-    }
-});
-
-
-document.querySelector(".dropdown-btn").addEventListener("click", function () {
-    const resultBox = document.getElementById("resultBox");
-    if (resultBox.classList.toString().includes("show")) return;
-
-    // Clear selected state and reset index when dropdown opens
-    dropdownItems.forEach(item => item.classList.remove("selected"));
-    selectedIndex = -1;
-
-    dropdown.classList.toggle("show");
-
-});
+searchEnginesContainer.id = "search-engine-options";
+searchEnginesContainer.setAttribute("role", "radiogroup");
+searchEnginesContainer.setAttribute("aria-labelledby", searchWith.id);
+searchWith.setAttribute("aria-controls", searchEnginesContainer.id);
 
 const enterBTN = document.getElementById("enterBtn");
-const searchEngineRadio = document.getElementsByName("search-engine");
-const searchDropdowns = document.querySelectorAll('[id$="-dropdown"]:not(*[data-default])');
-const defaultEngine = document.querySelector('#default-dropdown-item div[id$="-dropdown"]');
+const dropdownBtn = document.querySelector(".search-dropdown .dropdown-btn");
+const dropdown = document.querySelector(".search-dropdown .dropdown-content");
+const defaultEngine = dropdownBtn.querySelector("[data-default]");
+const searchDropdowns = Array.from(dropdown.querySelectorAll(".dropdown-item"));
+let activeSearchMode = localStorage.getItem("activeSearchMode") === "search-on" ? "search-on" : "search-with";
 
-const sortDropdown = () => {
-    // Change the elements to the array
-    const elements = Array.from(searchDropdowns);
+function focusSearchInput() {
+    searchInput.focus();
+    searchbar.classList.add("active");
+}
 
-    // Sort the dropdown
-    const sortedDropdowns = elements.sort((a, b) => {
-        const engineA = parseInt(a.getAttribute("data-engine"), 10);
-        const engineB = parseInt(b.getAttribute("data-engine"), 10);
+function searchModeName(mode) {
+    const key = mode === "search-with" ? "searchWithHint" : "searchOnHint";
+    return translations[currentLanguage]?.[key] || translations.en[key];
+}
 
-        return engineA - engineB;
-    })
+function selectSearchEngine(radio, save = true) {
+    activeSearchMode = radio.parentElement.dataset.category;
+    radio.checked = true;
+    for (const option of searchEngineRadio) {
+        option.parentElement.hidden = option.parentElement.dataset.category !== activeSearchMode;
+    }
+    const nextMode = activeSearchMode === "search-with" ? "search-on" : "search-with";
+    searchModeLabel.textContent = searchModeName(activeSearchMode);
+    searchWith.dataset.mode = activeSearchMode;
+    const action = translations[currentLanguage]?.switchSearchModes || translations.en.switchSearchModes;
+    searchWith.title = `${action} · ${searchModeName(nextMode)}`;
 
-    // get the parent
-    const parent = sortedDropdowns[0]?.parentNode;
+    const engine = radio.value.slice("engine".length);
+    if (defaultEngine.dataset.engine !== engine) {
+        swapDropdown(`[data-engine="${engine}"]`);
+        searchDropdowns.sort((a, b) => Number(a.dataset.engine) - Number(b.dataset.engine));
+        dropdown.append(...searchDropdowns);
+    }
+    dropdownBtn.setAttribute("aria-labelledby", defaultEngine.querySelector(".engine-name").id);
+    updateAiModeIconVisibility();
 
-    // Append the items if parent exists.
-    if (parent) {
-        sortedDropdowns.forEach(item => parent.appendChild(item));
+    if (save) {
+        localStorage.setItem(`selectedSearchEngine-${activeSearchMode}`, radio.value);
+        localStorage.setItem("activeSearchMode", activeSearchMode);
+        // Don't keep results from the previous provider or send the query to another one.
+        window.cancelSuggestions?.();
     }
 }
 
-// This will add event listener for click in the search bar
-searchDropdowns.forEach(element => {
-    element.addEventListener("click", () => {
-        const engine = element.getAttribute("data-engine");
-        const radioButton = document.querySelector(`input[type="radio"][value="engine${engine}"]`);
-        const selector = `*[data-engine-name=${element.getAttribute("data-engine-name")}]`;
+function toggleSearchEngines(category, save = true) {
+    const options = searchEngineRadio.filter(radio => radio.parentElement.dataset.category === category);
+    const saved = localStorage.getItem(`selectedSearchEngine-${category}`);
+    selectSearchEngine(options.find(radio => radio.value === saved) || options[0], save);
+}
 
-        radioButton.checked = true;
-        updateAiModeIconVisibility();
-
-        // Swap the dropdown and sort them
-        swapDropdown(selector);
-        sortDropdown()
-
-        localStorage.setItem(`selectedSearchEngine-${radioButton.parentElement.dataset.category}`, radioButton.value);
-        localStorage.setItem(`activeSearchMode`, radioButton.parentElement.dataset.category);
-    });
+searchWith.addEventListener("click", event => {
+    event.stopPropagation();
+    toggleSearchEngines(activeSearchMode === "search-with" ? "search-on" : "search-with");
+    if (event.detail) focusSearchInput();
 });
 
-// Make entire search-engine div clickable
-document.querySelectorAll(".search-engine").forEach((engineDiv) => {
-    engineDiv.addEventListener("click", (event) => {
+for (const radio of searchEngineRadio) {
+    const chip = radio.parentElement;
+    radio.id = "search-" + radio.value;
+    chip.querySelector("label").htmlFor = radio.id;
+    chip.querySelector("svg").setAttribute("aria-hidden", "true");
+    radio.addEventListener("change", () => selectSearchEngine(radio));
+    radio.addEventListener("click", event => {
+        // Arrow keys move within the group. Pointer selections return to the query.
         event.stopPropagation();
-        const radioButton = engineDiv.querySelector('input[type="radio"]');
-
-        radioButton.checked = true;
-        updateAiModeIconVisibility();
-
-        const radioButtonValue = radioButton.value.charAt(radioButton.value.length - 1);
-
-        const selector = `[data-engine="${radioButtonValue}"]`;
-
-        // Swap the dropdown
-        swapDropdown(selector);
-        sortDropdown();
-
-        localStorage.setItem(`selectedSearchEngine-${radioButton.parentElement.dataset.category}`, radioButton.value);
-        localStorage.setItem(`activeSearchMode`, radioButton.parentElement.dataset.category);
-
-        searchInput.focus();
-        searchbar.classList.add("active");
+        if (event.detail) focusSearchInput();
     });
-});
+    radio.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            focusSearchInput();
+        }
+    });
+}
 
 /**
  * Swap attributes and contents between the default engine and a selected element.
- * @param {HTMLElement} defaultEngine - The current default engine element.
- * @param {HTMLElement} selectedElement - The clicked or selected element.
+ * @param {string} selectedElement - Selector of the chosen engine.
  */
 function swapDropdown(selectedElement) {
-    // Swap innerHTML
     const element = document.querySelector(selectedElement);
-    const tempHTML = defaultEngine.innerHTML;
-    defaultEngine.innerHTML = element.innerHTML;
-    element.innerHTML = tempHTML;
+    if (!element || element === defaultEngine) return;
+    const previous = Array.from(defaultEngine.childNodes);
+    defaultEngine.replaceChildren(...element.childNodes);
+    element.replaceChildren(...previous);
 
     // Swap attributes
     ["data-engine", "data-engine-name", "id"].forEach(attr => {
@@ -231,8 +185,9 @@ function getValidUrl(text) {
 }
 
 // Function to perform search
-function performSearch(query) {
-    const selectedOption = document.querySelector('input[name="search-engine"]:checked').value;
+function performSearch(query, provider) {
+    const selectedOption = provider ?? document.querySelector('input[name="search-engine"]:checked').value;
+    if (selectedOption !== "engine0" && !Object.hasOwn(searchQueryURLs,selectedOption)) return;
     const searchTerm = (query || searchInput.value).trim();
 
     if (searchTerm !== "") {
@@ -331,273 +286,135 @@ if (aiModeIconCheckbox) {
     });
 }
 
-document.querySelectorAll('input[name="search-engine"]').forEach(radio => {
-    radio.addEventListener("change", updateAiModeIconVisibility);
+// Restore only an engine from the selected category, including after an old backup.
+toggleSearchEngines(activeSearchMode, false);
+
+const dropdownContainer = dropdownBtn.closest(".search-dropdown");
+dropdown.id = "search-engine-menu";
+dropdown.setAttribute("role", "menu");
+dropdown.setAttribute("aria-labelledby", dropdownBtn.id);
+dropdownBtn.setAttribute("aria-controls", dropdown.id);
+dropdownBtn.setAttribute("aria-haspopup", "menu");
+
+function setEngineMenuOpen(open) {
+    if (open) window.cancelSuggestions?.();
+    dropdownBtn.setAttribute("aria-expanded", String(open));
+    dropdown.classList.toggle("show", open);
+    dropdown.inert = !open;
+}
+
+dropdownBtn.addEventListener("click", () => {
+    setEngineMenuOpen(!dropdown.classList.contains("show"));
 });
 
-// Set selected search engine from local storage
-const storedSearchEngine = localStorage.getItem(`selectedSearchEngine-${activeSearchMode}`);
-
-toggleSearchEngines(activeSearchMode);
-
-if (storedSearchEngine) {
-    // Find Serial Number - SN with the help of charAt.
-    const storedSearchEngineSN = storedSearchEngine.charAt(storedSearchEngine.length - 1);
-    const defaultDropdownSN = document.querySelector("*[data-default]").getAttribute("data-engine");
-
-    // check if the default selected search engine is same as the stored one.
-    if (storedSearchEngineSN !== defaultDropdownSN) {
-        // The following line will find out the appropriate dropdown for the selected search engine.
-        const selector = `*[data-engine="${storedSearchEngineSN}"]`;
-
-        swapDropdown(selector);
-        sortDropdown();
-    }
-
-    const selectedRadioButton = document.querySelector(`input[name="search-engine"][value="${storedSearchEngine}"]`);
-    if (selectedRadioButton) {
-        selectedRadioButton.checked = true;
-    }
-}
-updateAiModeIconVisibility();
-
-const dropdownItems = document.querySelectorAll(".dropdown-item:not(*[data-default])");
-let selectedIndex = -1;
-
-// Function to update the selected item
-function updateSelection() {
-    // let hasSelected = [];
-    dropdownItems.forEach((item, index) => {
-
-        item.addEventListener("mouseenter", () => {
-            item.classList.add("selected");
-        })
-        item.addEventListener("mouseleave", () => {
-            item.classList.remove("selected");
-        })
-
-        if (index === selectedIndex) {
-            item.focus()
-            item.classList.add("selected");
-        } else {
-            item.focus()
-            item.classList.remove("selected");
-        }
+for (const item of searchDropdowns) {
+    item.setAttribute("role", "menuitem");
+    item.tabIndex = -1;
+    item.addEventListener("click", event => {
+        event.stopPropagation();
+        const radio = searchEngineRadio.find(option => option.value === "engine" + item.dataset.engine);
+        setEngineMenuOpen(false);
+        selectSearchEngine(radio);
+        focusSearchInput();
     });
 }
 
-// Event listener for keydown events to navigate up/down
-document.querySelector(".dropdown").addEventListener("keydown", function (event) {
-    if (dropdown.classList.contains("show")) {
-        if (event.key === "ArrowDown") {
-            event.preventDefault();  // Prevent the page from scrolling
-            selectedIndex = (selectedIndex + 1) % dropdownItems.length; // Move down, loop around
-
-            // Scroll the newly selected item into view
-            const activeElement = dropdownItems[selectedIndex];
-            activeElement.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } else if (event.key === "ArrowUp") {
-            event.preventDefault();  // Prevent the page from scrolling
-            selectedIndex = (selectedIndex - 1 + dropdownItems.length) % dropdownItems.length; // Move up, loop around
-
-            // Scroll the newly selected item into view
-            const activeElement = dropdownItems[selectedIndex];
-            activeElement.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } else if (event.key === "Enter") {
-            const selectedItem = document.querySelector(".dropdown-content .selected");
-            if (!selectedItem) return;
-
-            const engine = selectedItem.getAttribute("data-engine");
-            const radioButton = document.querySelector(`input[type="radio"][value="engine${engine}"]`);
-            radioButton.checked = true;
-
-            // Swap the dropdown and sort them
-            swapDropdown(`*[data-engine="${engine}"]`);
-            sortDropdown();
-
-            localStorage.setItem("selectedSearchEngine", radioButton.value);
-
-            // Close the dropdown after selection
-            dropdown.classList.remove("show");
-            searchInput.focus();
-        }
-        updateSelection();
+dropdownContainer.addEventListener("keydown", event => {
+    const open = dropdown.classList.contains("show");
+    const current = searchDropdowns.indexOf(event.target);
+    if (open && event.key === "Escape") {
+        event.preventDefault();
+        setEngineMenuOpen(false);
+        dropdownBtn.focus();
+    } else if (open && current !== -1 && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        searchDropdowns[current].click();
+    } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        if (!open) setEngineMenuOpen(true);
+        const count = searchDropdowns.length;
+        let index = event.key === "End" ? count - 1 : 0;
+        if (event.key === "ArrowDown") index = (current + 1) % count;
+        if (event.key === "ArrowUp") index = current <= 0 ? count - 1 : current - 1;
+        searchDropdowns[index].focus();
     }
 });
 
-// Initial setup for highlighting
-updateSelection();
-
-// Event listener for search engine radio buttons
-searchEngineRadio.forEach((radio) => {
-    radio.addEventListener("change", () => {
-        const selectedOption = document.querySelector('input[name="search-engine"]:checked');
-        localStorage.setItem(`selectedSearchEngine-${selectedOption.parentElement.dataset.category}`, selectedOption.value);
-        localStorage.setItem(`activeSearchMode`, selectedOption.parentElement.dataset.category);
-    });
+dropdownContainer.addEventListener("focusout", event => {
+    if (!dropdownContainer.contains(event.relatedTarget)) setEngineMenuOpen(false);
 });
 
-/* ------ Event Listeners for Searchbar dropdown ------ */
-const searchIconContainer = document.querySelectorAll(".searchIcon");
-
-const showEngineContainer = () => {
-    searchIconContainer[1].style.display = "none";
-    searchIconContainer[0].style.display = "block";
-    document.getElementById("search-with-container").style.visibility = "visible";
-}
-
-const hideEngineContainer = () => {
-    searchIconContainer[0].style.display = "none";
-    searchIconContainer[1].style.display = "block";
-    document.getElementById("search-with-container").style.visibility = "hidden";
-}
-
-const initShortCutSwitch = (element) => {
-    if (element.checked) {
-        hideEngineContainer();
-        localStorage.setItem("showShortcutSwitch", true)
-    } else {
-        showEngineContainer();
-        localStorage.setItem("showShortcutSwitch", false)
+document.addEventListener("click", event => {
+    if (dropdown.classList.contains("show") && !dropdownContainer.contains(event.target)) {
+        setEngineMenuOpen(false);
     }
-}
+});
 
-// Hiding Search Icon And Search With Options for Search switch shortcut
+// The original switch also controls the quotes panel in quotes.js.
 const hideSearchWith = document.getElementById("shortcut_switchcheckbox");
-hideSearchWith.addEventListener("change", (e) => {
-    initShortCutSwitch(e.target);
+const searchIconContainer = searchbar.querySelectorAll(".searchIcon");
+const searchWithContainer = document.getElementById("search-with-container");
 
-    // Fetch active search mode from storage
-    let activeSearchMode = localStorage.getItem("activeSearchMode") || "search-with";
-    toggleSearchEngines(activeSearchMode);
-
-    // Get the selected search engine from localStorage
-    const storedSearchEngine = localStorage.getItem(`selectedSearchEngine-${activeSearchMode}`);
-
-    // Find the corresponding radio button
-    const selectedRadioButton = document.querySelector(`input[name="search-engine"][value="${storedSearchEngine}"]`);
-    selectedRadioButton.checked = true;
-
-    // Ensure UI is updated properly
-    const storedSearchEngineSN = storedSearchEngine.charAt(storedSearchEngine.length - 1);
-    const selector = `*[data-engine="${storedSearchEngineSN}"]`;
-
-    swapDropdown(selector);
-    sortDropdown();
-});
-
-// Intialize shortcut switch
-if (localStorage.getItem("showShortcutSwitch")) {
-    const isShortCutSwitchEnabled = localStorage.getItem("showShortcutSwitch").toString() === "true";
-    document.getElementById("shortcut_switchcheckbox").checked = isShortCutSwitchEnabled;
-
-    if (isShortCutSwitchEnabled) {
-        hideEngineContainer();
-    } else if (!isShortCutSwitchEnabled) {
-        showEngineContainer()
-    }
-} else {
-    localStorage.setItem("showShortcutSwitch", false);
+function updateSearchPickerVisibility() {
+    const hidden = hideSearchWith.checked;
+    searchIconContainer[0].style.display = hidden ? "none" : "block";
+    searchIconContainer[1].style.display = hidden ? "block" : "none";
+    searchWithContainer.style.visibility = hidden ? "hidden" : "visible";
+    setEngineMenuOpen(false);
 }
 
-initShortCutSwitch(hideSearchWith);
+hideSearchWith.checked = localStorage.getItem("showShortcutSwitch") === "true";
+hideSearchWith.addEventListener("change", () => {
+    localStorage.setItem("showShortcutSwitch", String(hideSearchWith.checked));
+    updateSearchPickerVisibility();
+});
+updateSearchPickerVisibility();
 
-// Swipe/Scroll to change search engines
+// Swipe/scroll through both categories from the compact dropdown.
 let engineSwipeStartY = 0;
 let engineSwipeEndY = 0;
 let isEngineSwiping = false;
 let isEngineSwitching = false;
-let engineSwitchTimeout = null;
-let currentSearchEngineIndex = 0;
-const dropdownBtn = document.querySelector('.dropdown-btn');
 
-// Get all search engines from both modes combined
-function getAllEngines() {
-    return Array.from(searchEngines);
-}
-
-// Get current selected engine index from all engines
-function getCurrentSearchEngineIndex() {
-    const allEngines = getAllEngines();
-    const selectedOption = document.querySelector('input[name="search-engine"]:checked');
-    return allEngines.findIndex(engine =>
-        engine.querySelector('input[type="radio"]').value === selectedOption.value
-    );
-}
-
-// Switch to next or previous engine
 function switchEngine(direction) {
     if (isEngineSwitching) return;
-
-    const allEngines = getAllEngines();
-    if (allEngines.length <= 1) return;
-
-    currentSearchEngineIndex = getCurrentSearchEngineIndex();
-    let newIndex;
-
-    if (direction === 'next') {
-        newIndex = (currentSearchEngineIndex + 1) % allEngines.length;
-    } else {
-        newIndex = (currentSearchEngineIndex - 1 + allEngines.length) % allEngines.length;
-    }
-
-    const newEngine = allEngines[newIndex];
-    const radioButton = newEngine.querySelector('input[type="radio"]');
-
-    // Store direction for CSS animation
-    searchbar.setAttribute('data-switch-direction', direction);
-
-    // Add transition class to searchbar
-    searchbar.classList.add('engine-switching');
-
-    // Delay the actual swap until fade-out completes (45% of 400ms = 180ms)
-    setTimeout(() => {
-        radioButton.checked = true;
-
-        const radioButtonValue = radioButton.value.charAt(radioButton.value.length - 1);
-        const selector = `[data-engine="${radioButtonValue}"]`;
-
-        swapDropdown(selector);
-        sortDropdown();
-
-        localStorage.setItem(`selectedSearchEngine-${radioButton.parentElement.dataset.category}`, radioButton.value);
-        localStorage.setItem(`activeSearchMode`, radioButton.parentElement.dataset.category);
-
-        // Update the search mode hint text
-        const newCategory = radioButton.parentElement.dataset.category;
-        toggleSearchEngines(newCategory);
-    }, 180);
-
-    // Remove transition class after animation
-    setTimeout(() => {
-        searchbar.classList.remove('engine-switching');
-        searchbar.removeAttribute('data-switch-direction');
-    }, 400);
-
-    // Prevent rapid scrolling
     isEngineSwitching = true;
-    clearTimeout(engineSwitchTimeout);
-    engineSwitchTimeout = setTimeout(() => {
+    const index = searchEngineRadio.findIndex(option => option.checked);
+    const count = searchEngineRadio.length;
+    const next = (index + (direction === "next" ? 1 : -1) + count) % count;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        selectSearchEngine(searchEngineRadio[next]);
+    } else {
+        searchbar.dataset.switchDirection = direction;
+        searchbar.classList.add("engine-switching");
+        // Swap at the midpoint of the existing icon animation.
+        setTimeout(() => {
+            if (searchEngineRadio[index].checked) selectSearchEngine(searchEngineRadio[next]);
+        }, 180);
+    }
+    setTimeout(() => {
+        searchbar.classList.remove("engine-switching");
+        delete searchbar.dataset.switchDirection;
         isEngineSwitching = false;
     }, 400);
 }
 
 // Touch event handlers for swipe
-dropdownBtn?.addEventListener('touchstart', (e) => {
-    if (!hideSearchWith.checked || dropdown.classList.contains("show")) return;
+dropdownBtn.addEventListener('touchstart', (e) => {
+    if (dropdown.classList.contains("show")) return;
     e.stopPropagation();
     engineSwipeStartY = e.changedTouches[0].screenY;
     isEngineSwiping = false;
 }, { passive: true });
 
-dropdownBtn?.addEventListener('touchmove', (e) => {
-    if (!hideSearchWith.checked || dropdown.classList.contains("show")) return;
+dropdownBtn.addEventListener('touchmove', (e) => {
+    if (dropdown.classList.contains("show")) return;
     e.preventDefault();
     isEngineSwiping = true;
 }, { passive: false });
 
-dropdownBtn?.addEventListener('touchend', (e) => {
-    if (!hideSearchWith.checked || dropdown.classList.contains("show")) return;
+dropdownBtn.addEventListener('touchend', (e) => {
+    if (dropdown.classList.contains("show")) return;
     e.stopPropagation();
     engineSwipeEndY = e.changedTouches[0].screenY;
 
@@ -609,8 +426,8 @@ dropdownBtn?.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 // Mouse wheel event handler for scroll
-dropdownBtn?.addEventListener('wheel', (e) => {
-    if (!hideSearchWith.checked || dropdown.classList.contains("show")) return;
+dropdownBtn.addEventListener('wheel', (e) => {
+    if (dropdown.classList.contains("show") || !e.deltaY) return;
     e.preventDefault();
     e.stopPropagation();
     switchEngine(e.deltaY > 0 ? 'next' : 'prev'); // Scroll down = next, Scroll up = previous
@@ -620,6 +437,8 @@ document.addEventListener("keydown", function (event) {
     // Prevent shortcut if modal, menu, or bookmarks sidebar is open
     const modalContainer = document.getElementById("prompt-modal-container");
     if (
+        document.body.classList.contains("board-no-search") ||
+        document.querySelector("dialog[open]") ||
         modalContainer?.style.display === "flex" ||
         menuBar.style.display !== "none" ||
         bookmarkSidebar.classList.contains("open")

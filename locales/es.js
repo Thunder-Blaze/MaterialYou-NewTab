@@ -1,5 +1,24 @@
 // Spanish
 const es = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Idioma del sistema",
+    "editPalette": "Editar paleta",
+    "palette_primary": "Principal",
+    "palette_secondary": "Secundario",
+    "palette_background": "Fondo",
+    "palette_accent": "Acento",
+    "palette_text": "Texto",
+    "palette_highlight": "Superficie",
+    "generatePalette": "Generar a partir del color principal",
+    "loadPalette": "Cargar paleta guardada",
+    "paletteContrast": "Poco contraste. Prueba a cambiar el color del texto o del fondo.",
+    "classicBackdropText": "Fondo de cascada en Classic",
+    "classicWidgetsTitle": "Widgets de Classic",
+    "weatherUnavailable": "Tiempo no disponible",
+    "enableOnlineWeather": "Activar el tiempo en línea",
+    "firefoxAdaptiveText": "Usar el tema de Firefox",
+    "fallbackProxyText": "Reintentar las sugerencias fallidas mediante otro proxy",
+
     // Title
     "newTabTitle": "Nueva Pestaña",
 
@@ -205,7 +224,7 @@ const es = {
     // GPS
     "useGPS": "Usar GPS",
     "useGPSInfo": "Habilitar GPS para actualizaciones de ubicación",
-    "GPSDisclaimer": "Tus datos de ubicación se usan únicamente para ofrecer actualizaciones meteorológicas precisas. Se almacenan temporalmente en el navegador y no se comparten con servicios de terceros ni son accesibles para nosotros.\n\nAl habilitar el GPS, aceptas compartir tu ubicación con la extensión de forma local.",
+    "GPSDisclaimer": "¿Enviar tus coordenadas GPS a WeatherAPI para obtener el tiempo local? Si el GPS no está disponible, MYNT estima tu ubicación a partir de tu dirección IP. Las coordenadas detectadas automáticamente no se guardan.",
 
     // WeatherAPI
     "WeatherApiText": "Ingresa tu clave de WeatherAPI",

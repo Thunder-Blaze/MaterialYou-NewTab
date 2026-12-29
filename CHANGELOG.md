@@ -13,7 +13,33 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - `Localized` - for updates related to translations, localization, or internationalization.
 - `Other` - for technical updates.
 
-## [Unreleased](https://github.com/prem-k-r/MaterialYouNewTab/compare/v3.3...main)
+## 3.4.0 · Local fork build
+
+### Widget dashboard
+
+- Added compact Today, Focus timer and Quick notes cards to Classic, with optional Calendar and Year progress cards in Settings. The full cards load on demand.
+- Expanded the gallery to 36 bundled widgets with Sketchpad, Color palette, Meeting planner, Stopwatch, Breathing and Water tracker. All six work offline and include localized controls and previews.
+- Added switchable dashboards with search, favorites, keyboard controls, drag and resize, undo and redo.
+- Restored the original clock, greeting and weather above added cards. Moved dashboard management into Settings and refined the search mode and provider selector.
+- Added isolated HTML and CSS cards with optional device-local JavaScript in Chromium. Shared layouts exclude executable scripts.
+- Added Widget Studio with eight block types, live previews, editable reading collections, named drafts and installation into the local library.
+- Added ten curated packs, including Sketchbook and Desk break, plus a downloadable [Everyday tools](docs/packs/everyday-tools.mynt.json) layout. The development kit includes scaffolding, validation and isolated previews.
+- Extended private dashboard archives to cover Classic notes and events, sketches, palettes, water logs, meeting times and paused stopwatch snapshots.
+- Refined the widget layouts and brought theme-aware illustrations, responsive controls and keyboard navigation to the gallery, settings and editor.
+- Made private settings opt-in on export. Added a separate local data archive and an import review screen. Firefox can now grant or revoke weather, suggestion and remote icon transfers separately.
+- Added a local pack library, shareable layouts and downloadable collections of facts, quotes and vocabulary. Pack imports accept validated data only.
+- Added local wallpaper collections, light and dark pairs, image-derived colors, and theme import and export.
+- Shared the existing task list and weather controller with dashboard cards. Added calendar-file import, weekly scheduling, local notes and offline timers.
+- Added a typed widget API, browser-specific Vite packages, a standalone web demo, Vitest checks, browser regression tests and upgrade checks.
+
+### Fork integration
+
+- Added a six-color editor with generated shades, hex and alpha inputs, live preview, contrast guidance, reset and saved palettes. Firefox can follow installed browser themes.
+- Added system language detection, translated extension metadata and new controls across 33 languages.
+- Added a reduced-motion-aware wallpaper fade and an active-tab random wallpaper command. Display a local shortcut icon while remote icons load.
+- Added an optional user-specified HTTPS fallback for suggestion requests and cancellation of outdated searches.
+- Protected weather caching, removed stored automatic coordinates and excluded temporary weather records from backups. Validate wallpaper data before replacing settings and recover if the import fails.
+- Added the offline translation workbench and updated feedback page. See the [branch audit](docs/branch-audit.md) for source branches and attribution.
 
 ### Added
 

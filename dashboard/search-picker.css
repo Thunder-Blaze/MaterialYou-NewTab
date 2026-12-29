@@ -1,0 +1,196 @@
+/* The same native search row is used in Classic and on dashboards. */
+#search-with-container {
+    --picker-accent: color-mix(in srgb, var(--darkerColor-blue) 66%, var(--textColorDark-blue));
+    --picker-on-accent: var(--whitishColor-blue);
+    --picker-height: 44px;
+    container-type: inline-size;
+    margin-top: clamp(14px, var(--gap), 20px);
+    gap: 12px;
+    overflow: visible;
+    font-size: .875rem;
+    line-height: 1.25;
+    color: var(--textColorDark-blue);
+}
+
+.black-theme #search-with-container {
+    --picker-on-accent: var(--darkColor-blue);
+}
+
+#search-with-container .hint,
+#search-with-container .search-engine {
+    min-width: 0;
+    min-height: var(--picker-height);
+    height: auto;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 0;
+    border-radius: var(--round);
+    color: inherit;
+    font: inherit;
+    transition: background-color .18s, color .18s, border-radius .2s var(--md-motion-ease),
+        transform .18s var(--md-motion-decelerate);
+}
+
+#search-with-container .hint {
+    min-width: 20%;
+    max-width: 25%;
+    margin: 0;
+    border-radius: 16px;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    color: var(--picker-accent);
+    background-color: var(--picker-on-accent);
+}
+
+#searchWithHint svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .32s var(--md-motion-ease);
+}
+
+#searchWithHint[data-mode="search-on"] svg {
+    transform: rotate(180deg);
+}
+
+#search-with-container .searchEnginesContainer {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+    padding: 0;
+    flex-wrap: nowrap;
+    transform: none;
+}
+
+#search-with-container .search-engine {
+    flex: 1 1 auto;
+    padding-inline: 3px;
+    gap: 4px;
+}
+
+#search-with-container .search-engine[hidden] {
+    display: none;
+}
+
+#search-with-container .search-engine svg {
+    min-width: 16px;
+    width: 21px;
+    height: 21px;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    fill: var(--picker-accent);
+}
+
+#search-with-container .engine-name {
+    flex: none;
+    max-width: calc(100% - 20px);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Keep the real radios focusable. Their labels cover the entire chip. */
+#search-with-container .engine-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--round);
+}
+
+#search-with-container input[type="radio"] {
+    position: absolute;
+    inset-inline-start: 0;
+    margin: 0;
+    width: 32px;
+    height: 100%;
+    opacity: 0;
+}
+
+#search-with-container .search-engine:has(:checked) {
+    border-radius: 15px;
+    color: var(--picker-on-accent);
+    background-color: var(--picker-accent);
+}
+
+#search-with-container .search-engine:has(:checked) svg {
+    fill: currentColor !important; /* The black theme supplies an explicit icon fill. */
+}
+
+@media (hover: hover) {
+    #search-with-container .hint:hover,
+    #search-with-container .search-engine:not(:has(:checked)):hover {
+        background-color: var(--picker-on-accent);
+        color: var(--picker-accent);
+        transform: translateY(-2px);
+    }
+}
+
+#search-with-container :is(.hint, .search-engine):active {
+    transform: scale(.96);
+    border-radius: 12px;
+}
+
+#search-with-container .hint:focus-visible,
+#search-with-container .search-engine:has(:focus-visible),
+#default-dropdown-item:focus-visible {
+    outline: 2px solid var(--textColorDark-blue) !important;
+    outline-offset: 3px;
+}
+
+.search-dropdown .dropdown-content .dropdown-item:is(:hover, :focus-visible) {
+    background-color: var(--bg-color-blue);
+}
+
+/* A dashboard can hide the row independently of the global settings switch. */
+body.board-no-engines #searchbar .searchIcon:first-child {
+    display: none !important;
+}
+
+body.board-no-engines #searchbar .searchIcon:nth-child(2) {
+    display: block !important;
+}
+
+@container (width < 622px) {
+    #search-with-container .hint,
+    #search-with-container .search-engine {
+        flex-direction: column;
+        padding: 8px 3px;
+        gap: 4px;
+        font-size: .8125rem;
+        border-radius: 18px;
+    }
+
+    #search-with-container .engine-name {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #search-with-container :is(.hint, .search-engine, svg),
+    #searchbar .dropdown-btn > * {
+        transition: none;
+    }
+
+    #search-with-container :is(.hint, .search-engine):is(:hover, :active) {
+        transform: none;
+    }
+}
+
+@media (forced-colors: active) {
+    #search-with-container :is(.hint, .search-engine) {
+        border: 1px solid ButtonText;
+    }
+
+    #search-with-container .search-engine:has(:checked) {
+        box-shadow: none;
+        outline: 3px solid Highlight;
+        outline-offset: -4px;
+    }
+}

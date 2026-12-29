@@ -1,5 +1,25 @@
 // Turkish
 const tr = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Sistem dili",
+    "editPalette": "Paleti düzenle",
+    "palette_primary": "Birincil",
+    "palette_secondary": "İkincil",
+    "palette_background": "Arka plan",
+    "palette_accent": "Vurgu",
+    "palette_text": "Metin",
+    "palette_highlight": "Yüzey",
+    "generatePalette": "Birincil renkten oluştur",
+    "loadPalette": "Kayıtlı paleti yükle",
+    "paletteContrast": "Düşük kontrast. Metin veya arka plan rengini değiştirin.",
+    "classicBackdropText": "Classic için şelale arka planı",
+    "classicWidgetsTitle": "Classic araç takımları",
+    "weatherUnavailable": "Hava durumu kullanılamıyor",
+    "enableOnlineWeather": "Çevrimiçi hava durumunu etkinleştir",
+    "firefoxAdaptiveText": "Firefox temasını kullan",
+    "fallbackProxyText": "Öneriler alınamazsa ikinci bir vekil sunucu üzerinden tekrar dene",
+    "GPSDisclaimer": "Yerel hava durumu için GPS koordinatlarınız WeatherAPI'ye gönderilsin mi? GPS kullanılamıyorsa MYNT, IP adresinizden yaklaşık konumunuzu belirler. Otomatik algılanan koordinatlar kaydedilmez.",
+
     // Body - Weather
     "conditionText": "Merhaba! Bugün nasılsın?",
     "humidityLevel": "Nem",

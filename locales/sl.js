@@ -1,5 +1,25 @@
 // Slovenian
 const sl = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Sistemski jezik",
+    "editPalette": "Uredi paleto",
+    "palette_primary": "Glavna",
+    "palette_secondary": "Sekundarna",
+    "palette_background": "Ozadje",
+    "palette_accent": "Poudarek",
+    "palette_text": "Besedilo",
+    "palette_highlight": "Površina",
+    "generatePalette": "Ustvari iz glavne barve",
+    "loadPalette": "Naloži shranjeno paleto",
+    "paletteContrast": "Nizek kontrast. Spremenite barvo besedila ali ozadja.",
+    "classicBackdropText": "Ozadje s slapom v postavitvi Classic",
+    "classicWidgetsTitle": "Gradniki v postavitvi Classic",
+    "weatherUnavailable": "Vremenski podatki niso na voljo",
+    "enableOnlineWeather": "Omogoči spletno vreme",
+    "firefoxAdaptiveText": "Uporabi temo Firefoxa",
+    "fallbackProxyText": "Ob napaki znova pridobi predloge prek drugega posredniškega strežnika",
+    "GPSDisclaimer": "Pošljem koordinate GPS storitvi WeatherAPI za lokalno vreme? Če GPS ni na voljo, MYNT oceni lokacijo na podlagi naslova IP. Samodejno zaznane koordinate se ne shranijo.",
+
     // Body - Weather
     "conditionText": "Živijo! Kako ste danes?",
     "humidityLevel": "Vlažnost",

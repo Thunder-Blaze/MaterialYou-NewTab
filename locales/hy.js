@@ -1,5 +1,24 @@
 // Armenian (Հայերեն)
 const hy = {
+    // Appearance, language and proxy settings
+    "systemLanguage": "Համակարգի լեզու",
+    "editPalette": "Փոխել գունապնակը",
+    "palette_primary": "Հիմնական",
+    "palette_secondary": "Երկրորդական",
+    "palette_background": "Ֆոն",
+    "palette_accent": "Շեշտադրում",
+    "palette_text": "Տեքստ",
+    "palette_highlight": "Մակերես",
+    "generatePalette": "Ստեղծել հիմնական գույնից",
+    "loadPalette": "Բեռնել պահված գունապնակը",
+    "paletteContrast": "Ցածր հակադրություն։ Փոխեք տեքստի կամ ֆոնի գույնը։",
+    "classicBackdropText": "Ջրվեժի ֆոն Classic-ում",
+    "classicWidgetsTitle": "Classic-ի վիջեթներ",
+    "weatherUnavailable": "Եղանակի տվյալներն անհասանելի են",
+    "enableOnlineWeather": "Միացնել եղանակի առցանց տվյալները",
+    "firefoxAdaptiveText": "Օգտագործել Firefox-ի թեման",
+    "fallbackProxyText": "Ձախողման դեպքում առաջարկները կրկին հայցել երկրորդ միջնորդ սերվերի միջոցով",
+
     // Title
     "newTabTitle": "Նոր ներդիր",
 
@@ -207,7 +226,7 @@ const hy = {
     // GPS
     "useGPS": "Օգտագործել GPS",
     "useGPSInfo": "Միացնել GPS-ը՝ տեղադրության ընթացիկ թարմացումների համար",
-    "GPSDisclaimer": "Ձեր տեղադրության տվյալներն օգտագործվում են միայն եղանակի ճշգրիտ տեղեկություններ տրամադրելու համար։ Դրանք ժամանակավորապես պահվում են դիտարկիչում, չեն փոխանցվում երրորդ կողմի ծառայություններին և մեզ հասանելի չեն։\n\nՄիացնելով GPS-ը՝ դուք համաձայնում եք ձեր տեղադրությունը տեղայնորեն տրամադրել ընդլայնմանը։",
+    "GPSDisclaimer": "Ուղարկե՞լ GPS կոորդինատները WeatherAPI-ին՝ տեղական եղանակը ստանալու համար։ Եթե GPS-ը հասանելի չէ, MYNT-ը մոտավոր տեղը որոշում է IP հասցեով։ Ինքնաբերաբար հայտնաբերված կոորդինատները չեն պահվում։",
 
     // WeatherAPI
     "WeatherApiText": "Մուտքագրեք ձեր WeatherAPI բանալին",

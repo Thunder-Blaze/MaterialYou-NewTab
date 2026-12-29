@@ -1,4 +1,4 @@
-// Material You New Tab · GPL-3.0
+// Skylight · GPL-3.0
 // Shared by the native temperature pill and forecast cards.
 // Current conditions can be translated. Use the provider's language-independent
 // icon number when available. Its URL is never loaded or embedded in the card.

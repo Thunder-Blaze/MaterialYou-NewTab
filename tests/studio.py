@@ -111,6 +111,7 @@ def check_install(browser):
     expect(button(root, "Preview")).to_be_focused()
     with TemporaryDirectory() as folder, page.expect_download() as download:
         button(root, "Download JSON").click()
+        assert download.value.suggested_filename == "Field-kit.skylight.json"
         path = Path(folder) / "pack.json"
         download.value.save_as(path)
         pack = json.loads(path.read_text("utf-8"))

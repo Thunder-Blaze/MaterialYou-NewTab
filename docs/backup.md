@@ -43,6 +43,6 @@ This archive excludes connected widgets, media files, custom designs, layout det
 - If a write fails, check browser storage space and dashboard capacity. The restore rolls back its changes on a failed write or aborted image transaction. You can retry from the dialog.
 - A successful restore reloads the page after you acknowledge the message.
 
-New files use version 1 of `mynt-settings` or `mynt-dashboard-data`. A settings file declares private categories in `include`. A dashboard archive contains typed offline widget records. The importer validates their allowed fields and creates layouts from the packaged catalog. It never imports a module path, storage key or active dashboard from an archive.
+Skylight names new downloads `Skylight_Backup_*.json` and `Skylight_Dashboard_*.json`. Existing MYNT files still work without renaming. Both generations use version 1 of `mynt-settings` or `mynt-dashboard-data`. A settings file declares private categories in `include`. A dashboard archive contains typed offline widget records. The importer validates their allowed fields and creates layouts from the packaged catalog. It never imports a module path, storage key or active dashboard from an archive.
 
 Run `npx vitest run tests/backup.test.js` for the format and privacy checks. With the [browser test prerequisites](../tests/README.md#browser-checks) installed, run `python -B tests/backup.py` for both Chromium and Firefox. The browser checks use isolated profiles and mocked requests.

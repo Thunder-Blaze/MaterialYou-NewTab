@@ -202,7 +202,7 @@ const de = {
     // GPS
     "useGPS": "GPS verwenden",
     "useGPSInfo": "GPS für Live-Standortaktualisierungen aktivieren",
-    "GPSDisclaimer": "GPS-Koordinaten für das lokale Wetter an WeatherAPI senden? Ohne GPS ermittelt MYNT deinen ungefähren Standort über die IP-Adresse. Automatisch ermittelte Koordinaten werden nicht gespeichert.",
+    "GPSDisclaimer": "GPS-Koordinaten für das lokale Wetter an WeatherAPI senden? Ohne GPS ermittelt Skylight deinen ungefähren Standort über die IP-Adresse. Automatisch ermittelte Koordinaten werden nicht gespeichert.",
 
     // WeatherAPI
     "WeatherApiText": "Geben Sie Ihren WeatherAPI-Schlüssel ein",
@@ -251,6 +251,6 @@ const de = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Homepage aktualisieren",
-    "updateFirefoxHomepageInfo": "Um Ihre Homepage wie auch den neuen Tab zu ändern, besuchen Sie <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">diesen Link</a> und folgen Sie den Anweisungen.",
+    "updateFirefoxHomepageInfo": "Um Ihre Homepage wie auch den neuen Tab zu ändern, besuchen Sie <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">diesen Link</a> und folgen Sie den Anweisungen.",
     "dontShowTips": "Nicht mehr anzeigen"
 };

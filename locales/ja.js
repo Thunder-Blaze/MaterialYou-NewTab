@@ -302,7 +302,7 @@ const ja = {
     // GPS
     "useGPS": "GPSを使う",
     "useGPSInfo": "ライブ位置情報更新用にGPSを有効にする",
-    "GPSDisclaimer": "地域の天気を取得するために GPS 座標を WeatherAPI に送信しますか？ GPS が使えない場合、MYNT は IP アドレスからおおよその位置を推定します。自動検出した座標は保存されません。",
+    "GPSDisclaimer": "地域の天気を取得するために GPS 座標を WeatherAPI に送信しますか？ GPS が使えない場合、Skylight は IP アドレスからおおよその位置を推定します。自動検出した座標は保存されません。",
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPIキーを入力",
@@ -358,6 +358,6 @@ const ja = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "ホームページを更新",
-    "updateFirefoxHomepageInfo": "ホームページも新しいタブと同じように変更するには、<a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">こちらのリンク</a>の手順に従ってください。",
+    "updateFirefoxHomepageInfo": "ホームページも新しいタブと同じように変更するには、<a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">こちらのリンク</a>の手順に従ってください。",
     "dontShowTips": "今後表示しない"
 };

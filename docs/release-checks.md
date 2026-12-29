@@ -18,7 +18,7 @@ Use `python -B tests/upgrade.py --browser chromium` or `--browser firefox` to is
 
 ## What the checks exercise
 
-On a fresh profile, check that Classic shows Today, Focus timer and Quick notes below the clock and search. Test **Settings → Classic widgets** with zero, three and five cards. Open and close a note with the keyboard, start the timer and verify a second tab sees it. Import [Everyday tools](packs/everyday-tools.mynt.json) with the network offline. All six cards should work without granting provider access.
+On a fresh profile, check that Classic shows Today, Focus timer and Quick notes below the clock and search. Test **Settings → Classic widgets** with zero, three and five cards. Open and close a note with the keyboard, start the timer and verify a second tab sees it. Import [Everyday tools](packs/everyday-tools.skylight.json) with the network offline. All six cards should work without granting provider access.
 
 | Check | Expected result |
 | --- | --- |

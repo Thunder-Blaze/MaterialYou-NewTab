@@ -1,4 +1,4 @@
-// Material You New Tab · GPL-3.0
+// Skylight · GPL-3.0
 import {restore, nextPhase, toggleTimer, timerText} from "../dashboard/focus-timer.js";
 
 const styles = `

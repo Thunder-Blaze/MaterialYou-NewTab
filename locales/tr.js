@@ -23,7 +23,7 @@ const tr = {
     "enableOnlineWeather": "Çevrimiçi hava durumunu etkinleştir",
     "firefoxAdaptiveText": "Firefox temasını kullan",
     "fallbackProxyText": "Öneriler alınamazsa ikinci bir vekil sunucu üzerinden tekrar dene",
-    "GPSDisclaimer": "Yerel hava durumu için GPS koordinatlarınız WeatherAPI'ye gönderilsin mi? GPS kullanılamıyorsa MYNT, IP adresinizden yaklaşık konumunuzu belirler. Otomatik algılanan koordinatlar kaydedilmez.",
+    "GPSDisclaimer": "Yerel hava durumu için GPS koordinatlarınız WeatherAPI'ye gönderilsin mi? GPS kullanılamıyorsa Skylight, IP adresinizden yaklaşık konumunuzu belirler. Otomatik algılanan koordinatlar kaydedilmez.",
 
     // Body - Weather
     "conditionText": "Merhaba! Bugün nasılsın?",

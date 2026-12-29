@@ -7,7 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 from browser_smoke import ROOT, check_backups_and_wallpaper, open_page
 
 
-def download(page, action, prefix="MYNT_Backup_"):
+def download(page, action, prefix="Skylight_Backup_"):
     with page.expect_download() as result:
         action()
     assert result.value.suggested_filename.startswith(prefix)
@@ -290,7 +290,7 @@ def check_offline_widgets(browser):
         localStorage.setItem(DATA+"classic-calendar",JSON.stringify({events:[
             {id:"e",title:"Field trip",date:"2026-06-08",time:"10:20"}
         ]}));
-    }""",json.loads((ROOT/"docs/packs/everyday-tools.mynt.json").read_text(encoding="utf8")))
+    }""",json.loads((ROOT/"docs/packs/everyday-tools.skylight.json").read_text(encoding="utf8")))
     page.reload()
     expect(page.locator("mynt-widget:not([aria-busy])")).to_have_count(6)
     page.get_by_label("Drawing canvas").click()
@@ -318,7 +318,7 @@ def check_offline_widgets(browser):
     expect(dialog).to_contain_text("5 saved widgets across 1 dashboard")
     selector.select_option("classic")
     expect(dialog).to_contain_text("2 saved widgets across 1 dashboard")
-    exported = download(page, dialog.get_by_role("button", name="Download archive").click, "MYNT_Dashboard_")
+    exported = download(page, dialog.get_by_role("button", name="Download archive").click, "Skylight_Dashboard_")
     assert exported["boards"] == archive["boards"][1:]
     page.evaluate("file => restoreDashboardArchive(file)", archive)
     state = page.evaluate("JSON.parse(localStorage.getItem('mynt.dashboard.v1'))")
@@ -355,7 +355,7 @@ def check_dashboard_archive(browser):
     dialog = page.locator("#backupDialog")
     dialog.get_by_role("radio", name="Dashboard data").check()
     expect(dialog).to_contain_text("6 saved widgets across 1 dashboard")
-    archive = download(page, dialog.get_by_role("button", name="Download archive").click, "MYNT_Dashboard_")
+    archive = download(page, dialog.get_by_role("button", name="Download archive").click, "Skylight_Dashboard_")
     assert archive["format"] == "mynt-dashboard-data" and archive["version"] == 1
     assert "secret-" not in json.dumps(archive) and "mynt.widget." not in json.dumps(archive)
     assert len(archive["boards"][0]["widgets"]) == 6

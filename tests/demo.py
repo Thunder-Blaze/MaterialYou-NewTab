@@ -35,7 +35,10 @@ def check_demo(browser):
     page.set_default_timeout(10000)
     page.goto(ORIGIN + BASE + "index.html")
     expect(page.locator("#searchQ")).to_be_visible()
+    expect(page).to_have_title("Skylight · New Tab")
     page.locator("#menuButton").click()
+    expect(page.locator("#menuBar h1")).to_have_text("Skylight")
+    page.locator("#menuBar h1 img").evaluate("img => img.decode()")
     page.locator("#menuBar #overviewPage #openBoards").click()
     expect(page.locator("#menuBar")).to_be_hidden()
     page.get_by_role("button", name="Create widget", exact=True).click()
@@ -52,9 +55,12 @@ def check_demo(browser):
     page.reload()
     expect(page.locator("body.mynt-dashboard #widgetGrid")).to_be_visible()
     expect(page.locator("mynt-widget[data-type=custom]")).to_be_visible()
-    for endpoint in ["tools/translationTool.html","tools/widget-kit/index.html","docs/feedback.html","docs/whats-new.html"]:
+    for endpoint in ["tools/translationTool.html", "tools/widget-kit/index.html", "docs/feedback.html",
+                     "docs/whats-new.html", "privacy-policy.html", "docs/Get_WeatherAPI_Key.html"]:
         response = page.goto(ORIGIN + BASE + endpoint)
         assert response.ok, endpoint
+        assert "Skylight" in page.title(), endpoint
+        assert page.locator('link[rel="icon"]').evaluate("icon => icon.href") == ORIGIN + BASE + "favicon/skylight.svg"
     assert not missing, missing
     assert not errors, errors
     context.close()

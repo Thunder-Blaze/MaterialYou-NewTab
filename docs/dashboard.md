@@ -50,7 +50,7 @@ Keep up to 12 dashboards with 32 cards each and 48 installed packs. Browser stor
 
 ## Available cards
 
-The gallery contains 36 card types. The [Everyday tools pack](packs/everyday-tools.mynt.json) collects the six latest additions into one offline layout.
+The gallery contains 36 card types. The [Everyday tools pack](packs/everyday-tools.skylight.json) collects the six latest additions into one offline layout.
 
 | Group | Cards and behavior |
 | --- | --- |
@@ -85,9 +85,9 @@ Open **Import calendar** and choose an iCalendar file of up to 1 MB and 1,000 ev
 
 ## Install and share
 
-1. Save [Everyday tools](packs/everyday-tools.mynt.json), [Reading hour](packs/reading-hour.mynt.json) or [Kitchen garden](packs/garden.mynt.json) locally. On GitHub, use **Download raw file**.
+1. Save [Everyday tools](packs/everyday-tools.skylight.json), [Reading hour](packs/reading-hour.skylight.json) or [Kitchen garden](packs/garden.skylight.json) locally. On GitHub, use **Download raw file**.
 2. Choose **Import pack** and select the file. Review the cards and example text. **Install in library** makes its cards available from the gallery. **Create dashboard** uses the complete layout.
-3. Choose **Download pack** on a gallery item to share that card. Choose **Export** beside a dashboard to share its layout. Uninstalling a pack leaves existing dashboards intact.
+3. Choose **Download pack** on a gallery item to share that card. Choose **Export** beside a dashboard to share its layout. Both options save a `.skylight.json` file. You can still import `.mynt.json` packs. Uninstalling a pack leaves existing dashboards intact.
 
 Packs include layout names, card types and styles, visibility preferences, reading entries, custom text, link destinations, HTML, CSS and initial counter values. Review those fields before sharing. Notes, events, snippet contents, local JavaScript, photos, API keys and feed addresses stay separate. See the [pack format and contribution guide](widget-development.md).
 

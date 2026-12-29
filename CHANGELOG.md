@@ -13,6 +13,11 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - `Localized` - for updates related to translations, localization, or internationalization.
 - `Other` - for technical updates.
 
+## Unreleased
+
+- Renamed this fork to Skylight and updated the extension icons, settings, support pages and widget tools.
+- New packs use `.skylight.json`. Existing MYNT packs, settings, themes and dashboard data remain compatible.
+
 ## 3.4.0 · Local fork build
 
 ### Widget dashboard

@@ -31,8 +31,12 @@ test("the hosted demo keeps the workbench, SDK and runtime but excludes privileg
     const files = unzipSync(archive);
     for (const path of ["tools/translationTool.html", "tools/widget-kit/index.html",
         "dashboard/main.js", "dashboard/studio.js", "widgets/custom.js", "widgets/frame.html", "privacy-policy.html",
-        "docs/packs/garden.mynt.json", "docs/packs/everyday-tools.mynt.json", "docs/everyday-tools.png"]) {
+        "docs/packs/garden.skylight.json", "docs/packs/everyday-tools.skylight.json", "docs/everyday-tools.png"]) {
         expect(readFileSync(path).equals(files[path]),path).toBe(true);
+    }
+    for (const pack of ["garden", "reading-hour", "everyday-tools"]) {
+        const base = "docs/packs/" + pack;
+        expect(readFileSync(base + ".skylight.json").equals(files[base + ".mynt.json"])).toBe(true);
     }
     expect(Object.keys(files).filter(name =>
         /^(manifest|_locales|tests\/|scripts\/background|node_modules\/)|\.mjs$/.test(name))).toEqual([]);

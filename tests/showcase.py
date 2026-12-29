@@ -91,7 +91,7 @@ def showcase(browser):
     capture(page,"widget-dashboard.png")
     page.locator("#menuButton").click()
     page.locator("#openBoards").click()
-    page.locator('#boardDialog input[type=file]').set_input_files(ROOT/"docs/packs/everyday-tools.mynt.json")
+    page.locator('#boardDialog input[type=file]').set_input_files(ROOT/"docs/packs/everyday-tools.skylight.json")
     click("Create dashboard")
     expect(page.locator("mynt-widget:not([aria-busy])")).to_have_count(6)
     page.set_viewport_size({"width":1440,"height":1170})

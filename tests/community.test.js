@@ -100,7 +100,7 @@ test("malformed data and fields outside the catalog schema fail closed", async (
         JSON.stringify({...pack, tiles: [{...pack.tiles[0], url: file}]})
     ]) {
         vi.stubGlobal("fetch", async () => new Response(body));
-        await expect(read()).rejects.toThrow(/not a valid MYNT/);
+        await expect(read()).rejects.toThrow(/not a valid Skylight/);
     }
 });
 

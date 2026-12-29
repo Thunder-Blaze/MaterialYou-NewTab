@@ -302,7 +302,7 @@ const en = {
     // GPS
     "useGPS": "Use GPS",
     "useGPSInfo": "Enable GPS for live location updates",
-    "GPSDisclaimer": "Send your GPS coordinates to WeatherAPI for local weather? If GPS is unavailable, MYNT uses your approximate location based on your IP address. Automatically detected coordinates are not saved.",
+    "GPSDisclaimer": "Send your GPS coordinates to WeatherAPI for local weather? If GPS is unavailable, Skylight uses your approximate location based on your IP address. Automatically detected coordinates are not saved.",
 
 
     // WeatherAPI
@@ -360,6 +360,6 @@ const en = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Update Homepage",
-    "updateFirefoxHomepageInfo": "To change your homepage like the new tab as well, visit <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">this link</a> and follow the instructions.",
+    "updateFirefoxHomepageInfo": "To change your homepage like the new tab as well, visit <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">this link</a> and follow the instructions.",
     "dontShowTips": "Don't show it again"
 };

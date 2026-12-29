@@ -40,7 +40,7 @@ html::-webkit-scrollbar-thumb:hover {
     --ctp-border: rgba(91, 151, 189, 0.22);
     --ctp-text: #2F3E4E;
     --ctp-subtext: #62758A;
-    --ctp-blue: #4E8BB3;       /* Deepened Sky Dream (#A6CCE3) */
+    --ctp-blue: #3946AD;
     --ctp-sapphire: #48978E;   /* Deepened Mint Breeze (#B9E3DD) */
     --ctp-green: #3E8A72;      /* Deepened Sage/Mint */
     --ctp-yellow: #B87B3E;     /* Deepened Vanilla Cream (#FDEBDD) */
@@ -59,7 +59,7 @@ html::-webkit-scrollbar-thumb:hover {
     --mynt-err-banner-bg: color-mix(in srgb, #FFD1DC 38%, #FFFFFF);
     --mynt-err-border: rgba(196, 92, 122, 0.32);
     --mynt-ok-bg: color-mix(in srgb, #B9E3DD 45%, #FFFFFF);
-    --mynt-header-bg: linear-gradient(135deg, #5B97BD 0%, #68A8A2 100%);
+    --mynt-header-bg: linear-gradient(135deg, #243778, #3946ad);
     font-family: Poppins, system-ui, sans-serif;
     margin: 0;
     padding: 0;
@@ -85,7 +85,7 @@ html::-webkit-scrollbar-thumb:hover {
     --ctp-border: rgba(166, 204, 227, 0.16);
     --ctp-text: #E4EEF5;
     --ctp-subtext: #9FB4C7;
-    --ctp-blue: #A6CCE3;       /* Sky Dream */
+    --ctp-blue: #B1BDFF;
     --ctp-sapphire: #B9E3DD;   /* Mint Breeze */
     --ctp-green: #B9E3DD;      /* Mint Breeze */
     --ctp-yellow: #FDEBDD;     /* Vanilla Cream */
@@ -145,7 +145,7 @@ html::-webkit-scrollbar-thumb:hover {
 /* ── Header ── */
 .mynt-lka .tool-header {
     background: var(--mynt-header-bg);
-    color: #eff1f5;
+    color: #fff;
     padding: 0.85rem 2rem;
     box-shadow: var(--mynt-shadow);
     border-bottom: 1px solid var(--mynt-border);
@@ -167,7 +167,6 @@ html::-webkit-scrollbar-thumb:hover {
     align-items: center;
     justify-content: space-between;
     gap: var(--mynt-gap);
-    flex-wrap: wrap;
 }
 
 .mynt-lka .tool-brand {
@@ -179,15 +178,12 @@ html::-webkit-scrollbar-thumb:hover {
 .mynt-lka .tool-brand-icon {
     width: 40px;
     height: 40px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
-    object-fit: contain;
-    padding: 4px;
+    flex: none;
 }
 
 .mynt-lka .tool-brand h1 {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 4vw, 1.2rem);
     font-weight: 700;
 }
 

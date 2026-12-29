@@ -74,7 +74,8 @@ test("every supported locale is selectable, importable and has new settings and 
         assert.ok(home.includes(`<option value="${code}"`), code);
         for (const key of keys) assert.ok(data[key]?.trim(), code + "." + key);
         const info = json(`_locales/${metadataCodes[code] || code}/messages.json`);
-        assert.ok(info.extensionName.message && info.extensionDescription.message, code);
+        assert.equal(info.extensionName.message, "Skylight", code);
+        assert.ok(info.extensionDescription.message, code);
         const again = parseLocale(JSON.stringify(data), code + ".json");
         assert.deepEqual(again.data, data);
     }

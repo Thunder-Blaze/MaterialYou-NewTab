@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug in Material You NewTab.
+description: Report a bug in Skylight.
 title: "[Bug]: "
 labels: ["bug"]
 assignees: []
@@ -8,9 +8,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting an issue with **Material You NewTab**!
-        Before submitting, please check if the issue already exists in the [issues list](https://github.com/prem-k-r/MaterialYouNewTab/issues).
-        If you need help, feel free to ask in our [Telegram support group](https://t.me/Material_You_NewTab).
+        Thanks for reporting an issue with **Skylight**!
+        Before submitting, please check if the issue already exists in the Skylight [issues list](https://github.com/Thunder-Blaze/MaterialYou-NewTab/issues).
 
   - type: input
     id: contact
@@ -34,7 +33,7 @@ body:
     id: extension-version
     attributes:
       label: Extension Version
-      description: What version of Material You NewTab are you using?
+      description: What version of Skylight are you using?
       options:
         - Latest Stable Release (Chrome Web Store)
         - Development Build (Main Branch)
@@ -112,7 +111,7 @@ body:
     id: terms
     attributes:
       label: Agreement
-      description: By submitting this issue, you agree to follow the project's [Code of Conduct](https://github.com/prem-k-r/MaterialYouNewTab/blob/main/CODE_OF_CONDUCT.md).
+      description: By submitting this issue, you agree to follow the project's [Code of Conduct](https://github.com/Thunder-Blaze/MaterialYou-NewTab/blob/main/CODE_OF_CONDUCT.md).
       options:
         - label: I have searched for existing issues and checked the FAQs before submitting this.
           required: true

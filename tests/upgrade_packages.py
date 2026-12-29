@@ -104,6 +104,7 @@ def check_chromium(chromium, folder, extension):
         site = Site(context, extension)
         page = new_tab(context, extension)
         assert page.evaluate("chrome.runtime.id") == identity
+        assert page.evaluate("chrome.runtime.getManifest().name") == "Skylight"
         check_upgrade(page, saved)
         assert not release_tabs(context), "Restart reopened What's New"
         site.check()
@@ -112,6 +113,7 @@ def check_chromium(chromium, folder, extension):
     with chromium_profile(chromium, extension, folder / "fresh", "fr-FR") as context:
         site = Site(context, extension)
         page = new_tab(context, extension)
+        assert page.evaluate("chrome.runtime.getManifest().name") == "Skylight"
         check_fresh(page)
         assert not release_tabs(context), "Fresh installation opened What's New"
         site.check()

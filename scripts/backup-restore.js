@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Skylight
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -169,7 +169,7 @@ function downloadBackup(backup) {
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const type = backup.format === "mynt-dashboard-data" ? "Dashboard" : "Backup";
     const link = document.createElement("a");
-    link.download = "MYNT_" + type + "_" + day + month + date.getFullYear() + ".json";
+    link.download = "Skylight_" + type + "_" + day + month + date.getFullYear() + ".json";
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }));
     try {
         link.href = url;

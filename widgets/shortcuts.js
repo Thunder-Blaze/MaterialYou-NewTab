@@ -1,4 +1,4 @@
-// A collection shows a subset of MYNT's manual shortcuts. Use local initials
+// A collection shows a subset of Skylight's manual shortcuts. Use local initials
 // so previewing a card never requests a favicon or exposes the user's links.
 export function mount({root, read, write, signal}) {
     const style = document.createElement("style");

@@ -216,7 +216,7 @@ const mr = {
     // GPS
     "useGPS": "GPSचा उपयोग",
     "useGPSInfo": "लाइव स्थान अपडेट करण्यासाठी GPS सुरू करा",
-    "GPSDisclaimer": "स्थानिक हवामानासाठी GPS निर्देशांक WeatherAPI कडे पाठवायचे का? GPS उपलब्ध नसल्यास MYNT तुमच्या IP पत्त्यावरून अंदाजे स्थान ठरवते. आपोआप शोधलेले निर्देशांक जतन केले जात नाहीत.",
+    "GPSDisclaimer": "स्थानिक हवामानासाठी GPS निर्देशांक WeatherAPI कडे पाठवायचे का? GPS उपलब्ध नसल्यास Skylight तुमच्या IP पत्त्यावरून अंदाजे स्थान ठरवते. आपोआप शोधलेले निर्देशांक जतन केले जात नाहीत.",
 
     // WeatherAPI
     "WeatherApiText": "आपली WeatherAPI key नोंदवा",
@@ -272,6 +272,6 @@ const mr = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "होमपेज अपडेट करा",
-    "updateFirefoxHomepageInfo": 'आपल्या होमपेजला सुद्धा नवीन टॅबाप्रमाणे बदलण्यासाठी, <a href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target="_blank">या लिंक</a> वर जा आणि दिलेल्या सूचनांचे पालन करा.',
+    "updateFirefoxHomepageInfo": 'आपल्या होमपेजला सुद्धा नवीन टॅबाप्रमाणे बदलण्यासाठी, <a href="https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target="_blank">या लिंक</a> वर जा आणि दिलेल्या सूचनांचे पालन करा.',
     "dontShowTips": "हे पुन्हा दाखवू नका"
 };

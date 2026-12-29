@@ -1,8 +1,8 @@
-# Material You NewTab roadmap
+# Skylight roadmap
 
 ## Implementation status
 
-The local **3.4.0** build includes 36 card types, a [visual creator](studio.md), ten [curated packs](community.md) and the [developer kit](widget-development.md). Classic starts with three compact widgets. Management controls stay in Settings. Start with the [dashboard guide](dashboard.md) or import the [Everyday tools sample](packs/everyday-tools.mynt.json).
+The local **3.4.0** build includes 36 card types, a [visual creator](studio.md), ten [curated packs](community.md) and the [developer kit](widget-development.md). Classic starts with three compact widgets. Management controls stay in Settings. Start with the [dashboard guide](dashboard.md) or import the [Everyday tools sample](packs/everyday-tools.skylight.json).
 
 | Milestone | Implemented locally | How to verify |
 | --- | --- | --- |

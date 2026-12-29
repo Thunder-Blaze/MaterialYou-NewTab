@@ -41,13 +41,13 @@ export function curatedPacks() {
             description: "Start a soundscape, check in on habits and take a moment to reflect.",
             pack: layout("Slow mornings", [
                 card("quotes", 2, {height: 2, entries: [
-                    ["What would make this morning feel a little less rushed?", "MYNT", "Slow mornings"],
-                    ["What did you notice on your last walk that you usually pass by?", "MYNT", "Slow mornings"],
-                    ["Which small routine made yesterday easier?", "MYNT", "Slow mornings"],
-                    ["Who would you like to make time for today?", "MYNT", "Slow mornings"],
-                    ["What can wait until tomorrow?", "MYNT", "Slow mornings"],
-                    ["Which sound in the room feels farthest away?", "MYNT", "Slow mornings"],
-                    ["What is one thing you are looking forward to?", "MYNT", "Slow mornings"]
+                    ["What would make this morning feel a little less rushed?", "Skylight", "Slow mornings"],
+                    ["What did you notice on your last walk that you usually pass by?", "Skylight", "Slow mornings"],
+                    ["Which small routine made yesterday easier?", "Skylight", "Slow mornings"],
+                    ["Who would you like to make time for today?", "Skylight", "Slow mornings"],
+                    ["What can wait until tomorrow?", "Skylight", "Slow mornings"],
+                    ["Which sound in the room feels farthest away?", "Skylight", "Slow mornings"],
+                    ["What is one thing you are looking forward to?", "Skylight", "Slow mornings"]
                 ]}), card("habits", 2), card("ambient", 2)
             ], {gap: 24, font: "serif"}, 44)
         },
@@ -230,7 +230,7 @@ export async function fetchPack(value, signal) {
         const text = new TextDecoder("utf-8", {fatal: true}).decode(bytes.subarray(0, length));
         return validatePack(JSON.parse(text));
     } catch {
-        throw new Error("This file is not a valid MYNT version 1 layout. Nothing was changed.");
+        throw new Error("This file is not a valid Skylight version 1 layout. Nothing was changed.");
     }
 }
 
@@ -257,7 +257,7 @@ function toolbar(filters, count, signal, onPreview) {
     address.autocomplete = "off";
     address.autocapitalize = "off";
     address.spellcheck = false;
-    address.placeholder = "https://example.org/layout.mynt.json";
+    address.placeholder = "https://example.org/layout.skylight.json";
     const hint = el("small", "", URL_HELP);
     hint.id = "community-url-hint";
     address.setAttribute("aria-describedby", hint.id);

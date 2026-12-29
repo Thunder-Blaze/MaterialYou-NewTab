@@ -229,7 +229,7 @@ const zh = {
     // GPS
     "useGPS": "使用GPS",
     "useGPSInfo": "启用GPS获取实时位置更新",
-    "GPSDisclaimer": "是否将 GPS 坐标发送至 WeatherAPI 以获取当地天气？如果 GPS 不可用，MYNT 将根据 IP 地址估算你的位置。自动检测到的坐标不会被保存。",
+    "GPSDisclaimer": "是否将 GPS 坐标发送至 WeatherAPI 以获取当地天气？如果 GPS 不可用，Skylight 将根据 IP 地址估算你的位置。自动检测到的坐标不会被保存。",
 
     // WeatherAPI
     "WeatherApiText": "输入WeatherAPI密钥",
@@ -285,6 +285,6 @@ const zh = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "更新主页",
-    "updateFirefoxHomepageInfo": "<a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">点击此处</a>查看主页设置指南",
+    "updateFirefoxHomepageInfo": "<a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">点击此处</a>查看主页设置指南",
     "dontShowTips": "不再显示"
 };

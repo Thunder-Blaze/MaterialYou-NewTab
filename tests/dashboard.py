@@ -176,7 +176,7 @@ def check_disabled_weather(browser):
 def check_packs_and_drag(browser):
     page, queries, errors = open_page(browser)
     click(page,"Widgets and dashboards")
-    pack = json.loads((ROOT / "docs/packs/garden.mynt.json").read_text(encoding="utf8"))
+    pack = json.loads((ROOT / "docs/packs/garden.skylight.json").read_text(encoding="utf8"))
     sample = "<img src=x onerror=alert('bad')>"
     for entry in pack["tiles"][0]["entries"]:
         entry[1] = sample
@@ -347,7 +347,7 @@ def check_long_board(browser):
 def check_reading_pack(browser):
     page, queries, errors = open_page(browser)
     click(page,"Widgets and dashboards")
-    page.locator("#boardDialog input[type=file]").set_input_files(ROOT / "docs/packs/reading-hour.mynt.json")
+    page.locator("#boardDialog input[type=file]").set_input_files(ROOT / "docs/packs/reading-hour.skylight.json")
     click(page,"Create dashboard")
     expect(page.locator("[data-type=facts] h3")).to_have_text("Reading prompts")
     click(page,"Increase Pages read")

@@ -11,7 +11,7 @@ const manifests = {
 const runtimeGlobs = [
     "_locales/*/messages.json", "locales/*.js", "scripts/*.js",
     "dashboard/*.js", "dashboard/*.css", "widgets/*.js", "widgets/*.css", "widgets/frame.html",
-    "favicon/*.png", "images/*.png", "images/classic-waterfall.webp", "fonts/*.ttf", "svgs/*.svg",
+    "favicon/*.png", "favicon/skylight.svg", "images/*.png", "images/classic-waterfall.webp", "fonts/*.ttf", "svgs/*.svg",
 ];
 
 // The demo shares the same relative module graph as the extension. Contributor
@@ -43,7 +43,7 @@ function packageMessages(sources) {
     if (!records.has("en") || Object.keys(sources).filter(f => f.startsWith("locales/")).length !== records.size) {
         throw new Error("The locale directory and script list differ.");
     }
-    const packed = `// Generated from the bundled MYNT locales. GPL-3.0.
+    const packed = `// Generated from the bundled Skylight locales. GPL-3.0.
 const packedLocales = Object.create(null);
 for (const [code, json] of Object.entries(${JSON.stringify(Object.fromEntries(records))})) {
     let messages;
@@ -60,7 +60,13 @@ function outputFiles(browser, sources) {
     if (browser === "demo") {
         const files = Object.entries(sources).filter(([path]) =>
             !path.startsWith("_locales/") && path !== "scripts/background.js");
-        for (const path of globSync(demoFiles)) files.push([path.replaceAll("\\","/"),readFileSync(path)]);
+        for (const path of globSync(demoFiles)) {
+            const name = path.replaceAll("\\","/");
+            const bytes = readFileSync(path);
+            files.push([name, bytes]);
+            // Older shared links fetch the JSON directly and cannot follow redirects.
+            if (name.endsWith(".skylight.json")) files.push([name.replace(".skylight.json", ".mynt.json"), bytes]);
+        }
         return Object.fromEntries(files.sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0));
     }
     if (!Object.hasOwn(manifests, browser)) throw new Error(`Unknown browser: ${browser}`);
@@ -74,7 +80,7 @@ function browserOutput(browser, outDir, sources) {
     return {
         dir: join(outDir, browser),
         plugins: [{
-            name: `mynt-${browser}`,
+            name: `skylight-${browser}`,
             generateBundle(_, bundle) {
                 // Let Vite validate module imports, then preserve the native scripts,
                 // load order and asset URLs used by the unpacked checkout.
@@ -92,7 +98,7 @@ function browserOutput(browser, outDir, sources) {
 }
 
 export const extensionPackages = {
-    name: "mynt-extension-packages",
+    name: "skylight-extension-packages",
     apply: "build",
     config({ build }, { mode }) {
         const browsers = mode === "production" ? [...Object.keys(manifests),"demo"] : [mode];

@@ -229,7 +229,7 @@ const uk = {
     // GPS
     "useGPS": "Використовувати GPS",
     "useGPSInfo": "Включити GPS для оновлення локації в реальному часі",
-    "GPSDisclaimer": "Надіслати GPS-координати до WeatherAPI для місцевого прогнозу погоди? Якщо GPS недоступний, MYNT визначить приблизне розташування за IP-адресою. Автоматично визначені координати не зберігаються.",
+    "GPSDisclaimer": "Надіслати GPS-координати до WeatherAPI для місцевого прогнозу погоди? Якщо GPS недоступний, Skylight визначить приблизне розташування за IP-адресою. Автоматично визначені координати не зберігаються.",
 
     // WeatherAPI
     "WeatherApiText": "Введіть ваш WeatherAPI ключ",
@@ -285,6 +285,6 @@ const uk = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Оновити стартову сторінку",
-    "updateFirefoxHomepageInfo": "Щоб змінити свою домашню сторінку, як і нову вкладку, відвідайте <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\" rel=\"noopener noreferrer\">це посилання</a> і дотримуйтесь інструкцій.",
+    "updateFirefoxHomepageInfo": "Щоб змінити свою домашню сторінку, як і нову вкладку, відвідайте <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\" rel=\"noopener noreferrer\">це посилання</a> і дотримуйтесь інструкцій.",
     "dontShowTips": "Не показувати знову"
 };

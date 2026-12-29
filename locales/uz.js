@@ -212,7 +212,7 @@ const uz = {
     // GPS
     "useGPS": "GPSdan foydalanish",
     "useGPSInfo": "Jonli lokatsiya yangilanishlari uchun GPSni yoqish",
-    "GPSDisclaimer": "Mahalliy ob-havo uchun GPS koordinatalaringiz WeatherAPI xizmatiga yuborilsinmi? GPS mavjud boʻlmasa, MYNT IP manzilingiz orqali joylashuvingizni taxmin qiladi. Avtomatik aniqlangan koordinatalar saqlanmaydi.",
+    "GPSDisclaimer": "Mahalliy ob-havo uchun GPS koordinatalaringiz WeatherAPI xizmatiga yuborilsinmi? GPS mavjud boʻlmasa, Skylight IP manzilingiz orqali joylashuvingizni taxmin qiladi. Avtomatik aniqlangan koordinatalar saqlanmaydi.",
 
     // WeatherAPI
     "WeatherApiText": "WeatherAPI kalitini kiritish",
@@ -268,6 +268,6 @@ const uz = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Bosh sahifani yangilash",
-    "updateFirefoxHomepageInfo": "Yangi varaq bilan bir xil bosh sahifa qilish uchun <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">ushbu havola</a> orqali o'ting va ko'rsatmalarga amal qiling.",
+    "updateFirefoxHomepageInfo": "Yangi varaq bilan bir xil bosh sahifa qilish uchun <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">ushbu havola</a> orqali o'ting va ko'rsatmalarga amal qiling.",
     "dontShowTips": "Qayta ko'rsatilmasin"
 };

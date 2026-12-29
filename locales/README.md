@@ -3,6 +3,7 @@
 1. **Create a New Translation File**
     - Name the file using the appropriate language code (e.g., `de.js` for German or `ar_SA.js` for Arabic).
     - Copy the content from `en.js` and paste it into the new file. Translate the strings as needed.
+    - Keep the name **Skylight** in English in every language. Leave translation keys and URLs unchanged.
     - Delete any inline comments meant for instructions.
     - Place this file in the `locales` directory.
 

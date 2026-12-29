@@ -229,7 +229,7 @@ const hu = {
     // GPS
     "useGPS": "GPS használata",
     "useGPSInfo": "GPS engedélyezése az élő helyzet frissítéséhez",
-    "GPSDisclaimer": "Elküldöd a GPS-koordinátáidat a WeatherAPI-nak a helyi időjáráshoz? Ha a GPS nem érhető el, a MYNT az IP-címed alapján becsüli meg a helyzetedet. Az automatikusan észlelt koordinátákat nem menti.",
+    "GPSDisclaimer": "Elküldöd a GPS-koordinátáidat a WeatherAPI-nak a helyi időjáráshoz? Ha a GPS nem érhető el, a Skylight az IP-címed alapján becsüli meg a helyzetedet. Az automatikusan észlelt koordinátákat nem menti.",
 
     // WeatherAPI
     "WeatherApiText": "Adja meg a WeatherAPI kulcsát",
@@ -285,6 +285,6 @@ const hu = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Kezdőlap frissítése",
-    "updateFirefoxHomepageInfo": "Ha a kezdőlapot is új lapként szeretné kezelni, látogasson el <a href='https://github.com/prem-k-r/MaterialYouNewTab#-firefox' target='_blank'>erre a linkre</a> és kövesse a lépéseket.",
+    "updateFirefoxHomepageInfo": "Ha a kezdőlapot is új lapként szeretné kezelni, látogasson el <a href='https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox' target='_blank'>erre a linkre</a> és kövesse a lépéseket.",
     "dontShowTips": "Ne mutassa újra"
 };

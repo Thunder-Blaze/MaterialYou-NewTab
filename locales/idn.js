@@ -229,7 +229,7 @@ const idn = {
     // GPS
     "useGPS": "Gunakan GPS",
     "useGPSInfo": "Aktifkan GPS untuk pembaruan lokasi secara langsung",
-    "GPSDisclaimer": "Kirim koordinat GPS ke WeatherAPI untuk cuaca setempat? Jika GPS tidak tersedia, MYNT memperkirakan lokasi dari alamat IP Anda. Koordinat yang terdeteksi otomatis tidak disimpan.",
+    "GPSDisclaimer": "Kirim koordinat GPS ke WeatherAPI untuk cuaca setempat? Jika GPS tidak tersedia, Skylight memperkirakan lokasi dari alamat IP Anda. Koordinat yang terdeteksi otomatis tidak disimpan.",
 
     // WeatherAPI
     "WeatherApiText": "Masukkan kunci WeatherAPI Anda",
@@ -285,6 +285,6 @@ const idn = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Perbarui Beranda",
-    "updateFirefoxHomepageInfo": "Untuk mengubah beranda Anda seperti tab baru juga, kunjungi <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">tautan ini</a> dan ikuti intruksi-nya.",
+    "updateFirefoxHomepageInfo": "Untuk mengubah beranda Anda seperti tab baru juga, kunjungi <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">tautan ini</a> dan ikuti intruksi-nya.",
     "dontShowTips": "Jangan tampilkan lagi"
 };

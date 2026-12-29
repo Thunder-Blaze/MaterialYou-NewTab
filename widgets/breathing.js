@@ -1,4 +1,4 @@
-// Material You New Tab · GPL-3.0
+// Skylight · GPL-3.0
 const inhale = 4000;
 const cycle = inhale + 6000;
 const durations = [1, 2, 3, 5];

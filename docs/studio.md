@@ -56,7 +56,7 @@ Add **Random facts**, **Daily quote** or **Vocabulary**. Each uses its built-in 
 - **Back** or Escape closes the editor. Save a draft first to retain your changes.
 - **Install pack** adds a validated copy to your library. Choose **Create dashboard** from the pack details to use it. Remixing leaves the original pack intact.
 - To change an existing custom widget or reading collection, choose **Edit layout**, open the card’s options, then choose **Edit design**. Install the updated single card and choose **Save** in the layout editor to apply the change to that dashboard.
-- **Download JSON** saves a portable `.mynt.json` file. **Import JSON** opens a validated version 1 layout in the editor. Files can contain up to 32 cards and 64 KB of JSON. Invalid files leave the current work intact.
+- **Download JSON** saves a portable `.skylight.json` file. **Import JSON** opens a validated version 1 layout in the editor, including older `.mynt.json` files. Files can contain up to 32 cards and 64 KB of JSON. Invalid files leave the current work intact.
 
 The canvas uses local samples for bundled widgets. It never mounts a connected widget or reads your tasks, files, weather settings or account data. Custom cards use the dashboard renderer with navigation and counter changes disabled. Review custom text, reading entries and full link addresses before sharing. All of these are included in the pack.
 

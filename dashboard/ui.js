@@ -127,7 +127,7 @@ export function download(pack) {
     const file = new Blob([JSON.stringify(validatePack(pack))], {type:"application/json"});
     const link = el("a");
     link.href = URL.createObjectURL(file);
-    link.download = pack.name.replace(/[^\p{L}\p{N}_-]+/gu, "-") + ".mynt.json";
+    link.download = pack.name.replace(/[^\p{L}\p{N}_-]+/gu, "-") + ".skylight.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
@@ -135,5 +135,5 @@ export function download(pack) {
 export async function readPack(file) {
     if (file.size > 65536) throw new Error("Choose a widget pack smaller than 64 KB.");
     try { return validatePack(JSON.parse(await file.text())); }
-    catch { throw new Error("This file is not a valid MYNT version 1 layout. Nothing was changed."); }
+    catch { throw new Error("This file is not a valid Skylight version 1 layout. Nothing was changed."); }
 }

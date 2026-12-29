@@ -202,7 +202,7 @@ const pl = {
     // GPS
     "useGPS": "Używaj GPS",
     "useGPSInfo": "Włącz GPS dla aktualizacji lokalizacji na żywo",
-    "GPSDisclaimer": "Wysłać współrzędne GPS do WeatherAPI, aby uzyskać lokalną prognozę? Gdy GPS jest niedostępny, MYNT przybliża lokalizację na podstawie adresu IP. Automatycznie wykryte współrzędne nie są zapisywane.",
+    "GPSDisclaimer": "Wysłać współrzędne GPS do WeatherAPI, aby uzyskać lokalną prognozę? Gdy GPS jest niedostępny, Skylight przybliża lokalizację na podstawie adresu IP. Automatycznie wykryte współrzędne nie są zapisywane.",
 
     // WeatherAPI
     "WeatherApiText": "Wprowadź swój klucz WeatherAPI",
@@ -251,6 +251,6 @@ const pl = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Zaktualizuj stronę główną",
-    "updateFirefoxHomepageInfo": "Aby zmienić stronę główną również na nową kartę, odwiedź <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">ten link</a> i postępuj zgodnie z instrukcjami.",
+    "updateFirefoxHomepageInfo": "Aby zmienić stronę główną również na nową kartę, odwiedź <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">ten link</a> i postępuj zgodnie z instrukcjami.",
     "dontShowTips": "Nie pokazuj tego ponownie"
 };

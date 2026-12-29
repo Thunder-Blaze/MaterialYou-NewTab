@@ -88,7 +88,7 @@ def check_instances(page):
 
 
 def check_packs(page):
-    garden = ROOT / "docs/packs/garden.mynt.json"
+    garden = ROOT / "docs/packs/garden.skylight.json"
     pack = json.loads(garden.read_text(encoding="utf-8"))
     control = page.locator("#pack")
     control.set_input_files(garden)

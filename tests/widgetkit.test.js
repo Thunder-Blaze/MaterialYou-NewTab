@@ -20,7 +20,7 @@ function run(...args) {
 }
 
 test("the CLI validates a single file and the example directory from any working directory", () => {
-    const result = run("validate", join(examples, "garden.mynt.json"), examples);
+    const result = run("validate", join(examples, "garden.skylight.json"), examples);
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout.match(/Kitchen garden/g)).toHaveLength(2);
 });

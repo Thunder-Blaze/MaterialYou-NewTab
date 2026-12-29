@@ -302,7 +302,7 @@ const cs = {
     // GPS
     "useGPS": "Použít GPS",
     "useGPSInfo": "Zapne GPS pro průběžnou aktualizaci polohy",
-    "GPSDisclaimer": "Odeslat souřadnice GPS službě WeatherAPI pro místní předpověď? Pokud není GPS dostupné, MYNT odhadne polohu podle IP adresy. Automaticky zjištěné souřadnice se neukládají.",
+    "GPSDisclaimer": "Odeslat souřadnice GPS službě WeatherAPI pro místní předpověď? Pokud není GPS dostupné, Skylight odhadne polohu podle IP adresy. Automaticky zjištěné souřadnice se neukládají.",
 
     // WeatherAPI
     "WeatherApiText": "Zadejte svůj klíč k WeatherAPI",
@@ -358,6 +358,6 @@ const cs = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Aktualizace domovské stránky",
-    "updateFirefoxHomepageInfo": "Pro změnu domovské stránky, stejně jako nové karty, navštivte <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">tento odkaz</a> a následujte instrukce (anglicky).",
+    "updateFirefoxHomepageInfo": "Pro změnu domovské stránky, stejně jako nové karty, navštivte <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">tento odkaz</a> a následujte instrukce (anglicky).",
     "dontShowTips": "Již nezobrazovat"
 };

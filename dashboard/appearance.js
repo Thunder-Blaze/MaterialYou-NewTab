@@ -27,7 +27,7 @@ function colors(value) {
             return {palette: Object.fromEntries(properties.map(key => [key, normalizeHex(palette[key])]))};
         }
     }
-    throw new AppearanceError("Choose a valid MYNT theme file.");
+    throw new AppearanceError("Choose a valid Skylight theme file.");
 }
 
 function currentColors() {
@@ -37,11 +37,11 @@ function currentColors() {
 }
 
 async function readThemeFile(file) {
-    if (!file.size || file.size > 16384) throw new AppearanceError("Choose a MYNT theme file up to 16 KB.");
+    if (!file.size || file.size > 16384) throw new AppearanceError("Choose a Skylight theme file up to 16 KB.");
     let data;
     try { data = JSON.parse(await file.text()); } catch { /* Invalid JSON. */ }
     if (data?.format !== "mynt-theme" || data.version !== 1 || !MODES.includes(data.mode) ||
-        Object.keys(data).length !== 4) throw new AppearanceError("Choose a valid MYNT theme file.");
+        Object.keys(data).length !== 4) throw new AppearanceError("Choose a valid Skylight theme file.");
     return {mode: data.mode, theme: colors(data.theme)};
 }
 
@@ -49,7 +49,7 @@ function exportTheme() {
     const data = {format: "mynt-theme", version: 1, mode: mode(), theme: currentColors()};
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: "application/json"}));
-    link.download = "MYNT-theme.json";
+    link.download = "Skylight-theme.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }

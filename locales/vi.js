@@ -23,7 +23,7 @@ const vi = {
     "enableOnlineWeather": "Bật thời tiết trực tuyến",
     "firefoxAdaptiveText": "Dùng chủ đề Firefox",
     "fallbackProxyText": "Thử lại qua proxy thứ hai nếu không nhận được gợi ý",
-    "GPSDisclaimer": "Gửi tọa độ GPS đến WeatherAPI để xem thời tiết địa phương? Nếu không có GPS, MYNT sẽ ước tính vị trí dựa trên địa chỉ IP của bạn. Tọa độ tự động phát hiện sẽ không được lưu.",
+    "GPSDisclaimer": "Gửi tọa độ GPS đến WeatherAPI để xem thời tiết địa phương? Nếu không có GPS, Skylight sẽ ước tính vị trí dựa trên địa chỉ IP của bạn. Tọa độ tự động phát hiện sẽ không được lưu.",
 
     // Body - Weather
     "conditionText": "Xin chào! Bạn cảm thấy thế nào hôm nay?",

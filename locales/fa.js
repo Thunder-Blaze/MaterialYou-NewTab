@@ -231,7 +231,7 @@ const fa = {
     // GPS
     "useGPS": "استفاده از GPS",
     "useGPSInfo": "فعال کردن GPS برای به‌روزرسانی زنده موقعیت مکانی",
-    "GPSDisclaimer": "مختصات GPS برای دریافت آب‌وهوای محلی به WeatherAPI فرستاده شود؟ اگر GPS در دسترس نباشد، MYNT مکان تقریبی را از نشانی IP تخمین می‌زند. مختصات تشخیص‌داده‌شده به‌طور خودکار ذخیره نمی‌شوند.",
+    "GPSDisclaimer": "مختصات GPS برای دریافت آب‌وهوای محلی به WeatherAPI فرستاده شود؟ اگر GPS در دسترس نباشد، Skylight مکان تقریبی را از نشانی IP تخمین می‌زند. مختصات تشخیص‌داده‌شده به‌طور خودکار ذخیره نمی‌شوند.",
 
     // WeatherAPI
     "WeatherApiText": "کلید WeatherAPI خود را وارد کنید",
@@ -287,6 +287,6 @@ const fa = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "به‌روزرسانی صفحه اصلی",
-    "updateFirefoxHomepageInfo": 'برای تغییر صفحه اصلی خود مانند برگه جدید نیز، از <a href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox" target="_blank">این پیوند</a> بازدید کنید و دستورالعمل‌ها را دنبال کنید.',
+    "updateFirefoxHomepageInfo": 'برای تغییر صفحه اصلی خود مانند برگه جدید نیز، از <a href="https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox" target="_blank">این پیوند</a> بازدید کنید و دستورالعمل‌ها را دنبال کنید.',
     "dontShowTips": "دیگر نمایش نده"
 };

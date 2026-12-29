@@ -1,4 +1,4 @@
-// Material You New Tab · GPL-3.0
+// Skylight · GPL-3.0
 const styles = `
     .countdown {
         --tint: var(--soft, color-mix(in srgb, var(--accent) 12%, var(--surface)));

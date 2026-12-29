@@ -61,6 +61,7 @@ def import_theme(panel, data):
 def export_theme(page, panel):
     with page.expect_download() as download:
         act(panel, "Export theme")
+    assert download.value.suggested_filename == "Skylight-theme.json"
     return json.loads(download.value.path().read_text(encoding="utf-8"))
 
 

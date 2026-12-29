@@ -231,7 +231,7 @@ const pt = {
     // GPS
     "useGPS": "Usar GPS",
     "useGPSInfo": "Ativar GPS para atualização de localização",
-    "GPSDisclaimer": "Enviar suas coordenadas GPS ao WeatherAPI para obter a previsão local? Se o GPS estiver indisponível, o MYNT estima sua localização pelo endereço IP. As coordenadas detectadas automaticamente não são salvas.",
+    "GPSDisclaimer": "Enviar suas coordenadas GPS ao WeatherAPI para obter a previsão local? Se o GPS estiver indisponível, o Skylight estima sua localização pelo endereço IP. As coordenadas detectadas automaticamente não são salvas.",
 
     // WeatherAPI
     "WeatherApiText": "Digite sua chave WeatherAPI",
@@ -287,6 +287,6 @@ const pt = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Atualizar Pagina Inicial",
-    "updateFirefoxHomepageInfo": "Para mudar sua página inicial como o NewTab, visite <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">este link</a> e siga as instruções.",
+    "updateFirefoxHomepageInfo": "Para mudar sua página inicial como o NewTab, visite <a href=\"https://github.com/Thunder-Blaze/MaterialYou-NewTab#firefox\" target=\"_blank\">este link</a> e siga as instruções.",
     "dontShowTips": "Não mostrar novamente"
 };

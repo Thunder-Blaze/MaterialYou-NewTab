@@ -108,7 +108,7 @@ def check_collection(f):
         f.button("Back").click()
     with page.expect_download() as event:
         f.button("Download " + entries[0]["pack"]["name"]).click()
-    assert event.value.suggested_filename.endswith(".mynt.json")
+    assert event.value.suggested_filename.endswith(".skylight.json")
     assert json.loads(Path(event.value.path()).read_bytes()) == entries[0]["pack"]
     expect(page.locator("#community-style")).to_have_count(1)
     assert not f.requests and not page.evaluate("calls.length")
@@ -168,7 +168,7 @@ def check_recovery(f):
         (dict(status=302, headers={**cors, "Location": "https://other.example.org/two.json"}), "CORS"),
         (dict(status=404, headers=cors), "HTTP 404"),
         (dict(body="x" * 65537, headers=cors), "64 KB"),
-        (dict(body='{"module":"evil.js"}', headers=cors), "valid MYNT"),
+        (dict(body='{"module":"evil.js"}', headers=cors), "valid Skylight"),
     ]:
         f.reply = reply
         f.button("Fetch preview").click()

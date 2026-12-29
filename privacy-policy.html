@@ -4,16 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy for MYNT</title>
-    <link href="favicon/icon128.png" rel="icon">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>Privacy policy · Skylight</title>
+    <link rel="icon" type="image/svg+xml" href="favicon/skylight.svg">
     <style>
+        @font-face {
+            font-family: Poppins;
+            src: url("fonts/Poppins-Regular.ttf") format("truetype");
+            font-display: swap;
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f3f4f6;
-            color: #333;
+            font-family: Poppins, system-ui, sans-serif;
+            background-color: #e7f1ff;
+            color: #1b304a;
             margin: 0;
-            padding: 20px;
+            padding: clamp(10px, 3vw, 32px);
             line-height: 1.6;
             transition: background 0.3s, color 0.3s;
         }
@@ -22,10 +27,19 @@
             max-width: 800px;
             margin: auto;
             background: white;
-            padding: 20px 30px;
-            border-radius: 8px;
+            padding: clamp(16px, 4vw, 40px);
+            overflow-wrap: anywhere;
+            border-radius: 24px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 1.375rem;
+            font-weight: bold;
         }
 
         h1 {
@@ -47,7 +61,6 @@
 
         p {
             margin: 10px 0;
-            text-align: justify;
         }
 
         li {
@@ -55,12 +68,12 @@
         }
 
         a {
-            color: #6200ea;
-            text-decoration: none;
+            color: #3946ad;
+            text-underline-offset: 0.2em;
         }
 
         a:hover {
-            text-decoration: underline;
+            text-decoration-thickness: 2px;
         }
 
         code {
@@ -76,31 +89,29 @@
 
         /* Dark mode styles */
         body.dark-mode {
-            background-color: #181a20;
-            color: #e0e0e0;
+            background-color: #101827;
+            color: #e5edf9;
         }
 
         .container.dark-mode {
-            background: #23262f;
-            color: #e0e0e0;
+            background: #1c2a3d;
+            color: #e5edf9;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
         }
 
         body.dark-mode a {
-            color: #bb86fc;
+            color: #b1bdff;
         }
 
         body.dark-mode code {
-            background-color: #23262f;
-            color: #bb86fc;
+            background-color: #1c2a3d;
+            color: #b1bdff;
         }
 
         .dark-mode-toggle {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: #fff;
-            color: #333;
+            margin-left: auto;
+            background: #e7f1ff;
+            color: #3946ad;
             border: none;
             border-radius: 16px;
             padding: 8px;
@@ -111,7 +122,6 @@
             cursor: pointer;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
             transition: background 0.3s, color 0.3s;
-            z-index: 10;
         }
 
         .dark-mode-toggle:hover svg {
@@ -119,8 +129,8 @@
         }
 
         body.dark-mode .dark-mode-toggle {
-            background: #23262f;
-            color: #e0e0e0;
+            background: #1c2a3d;
+            color: #e5edf9;
             border: 1px solid #444;
         }
     </style>
@@ -128,30 +138,24 @@
 
 <body>
 
-    <button class="dark-mode-toggle" id="darkModeToggle">
-        <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path id="iconPath" d="" fill="currentColor" />
-        </svg>
-    </button>
-
     <div class="container" id="mainContainer">
-        <h1>Privacy Policy for MYNT: Material You New Tab</h1>
+        <header>
+            <img src="favicon/skylight.svg" alt="" width="38" height="38">
+            Skylight
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark mode" aria-pressed="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path id="iconPath" d="" fill="currentColor" />
+                </svg>
+            </button>
+        </header>
 
-        <h2>Introduction</h2>
-        <p>"MYNT: Material You New Tab" is an open-source extension designed to enhance the appearance of your browser’s
-            default home page and new tab. It was originally developed as a personal project using HTML, CSS, and
-            JavaScript. Due to positive feedback, it was later made available on both the Firefox and Chrome Web Stores.
-        </p>
-
-        <h2>Community Contributions</h2>
-        <p>Since its release, talented developers from the community have contributed to improving the extension through
-            GitHub. These contributors have added new features and fixed bugs, making the extension even better. Each
-            pull request is carefully reviewed, tested, and verified to ensure it meets our standards before being
-            merged.
-        </p>
+        <h1>Privacy policy</h1>
+        <p>Skylight is an open-source new tab extension based on
+            <a href="https://github.com/prem-k-r/MaterialYouNewTab">Material You New Tab</a>
+            by prem-k-r and contributors.</p>
 
         <h2>Data Collection and Permissions</h2>
-        <p>MYNT saves preferences in your browser. Features such as weather, search suggestions and online
+        <p>Skylight saves preferences in your browser. Features such as weather, search suggestions and online
             icons contact the services listed below. The extension includes no analytics, tracking scripts
             or remote logging systems.
         </p>
@@ -171,26 +175,26 @@
                 Chromium and included in the Firefox manifest.</li>
             <li><strong>Top sites</strong> optionally populates the Most Visited section from your browser.</li>
             <li><strong>Reading List</strong> optionally displays and updates saved articles in supported Chromium browsers.</li>
-            <li><strong>Favicon</strong> lets Chromium provide cached icons. If an icon is unavailable, MYNT may
+            <li><strong>Favicon</strong> lets Chromium provide cached icons. If an icon is unavailable, Skylight may
                 request one from Google as explained below.</li>
         </ul>
 
         <h3>Browser APIs</h3>
         <ul>
             <li><strong>Speech recognition</strong> starts when you use the microphone control or the
-                voice-search command. Your browser handles audio processing. MYNT does not save a recording.
+                voice-search command. Your browser handles audio processing. Skylight does not save a recording.
                 Transcribed words appear in the search field and can trigger enabled suggestions.</li>
             <li><strong>Geolocation:</strong> If you enable GPS and grant browser permission, the extension sends
                 your coordinates to WeatherAPI to request a local forecast. If GPS is unavailable, it falls back
                 to approximate IP-based location. You can enter a city instead or hide the weather widget.</li>
-            <li><strong>Firefox theme:</strong> When enabled, MYNT reads the active theme's colors locally.
+            <li><strong>Firefox theme:</strong> When enabled, Skylight reads the active theme's colors locally.
                 It does not change the browser theme.</li>
         </ul>
 
         <h3>Weather storage and backups</h3>
-        <p>MYNT does not write automatically detected coordinates to storage. It reuses an encrypted forecast
+        <p>Skylight does not write automatically detected coordinates to storage. It reuses an encrypted forecast
             for up to 16 minutes. Its non-exportable key stays in this browser profile. If protected storage is
-            unavailable, MYNT skips the cache. Hiding weather clears the cache. Settings backups exclude the cache
+            unavailable, Skylight skips the cache. Hiding weather clears the cache. Settings backups exclude the cache
             and its key. The weather key, saved location and GPS preference are included only when you select
             the corresponding private categories. Older backups may include them in plain text.</p>
 
@@ -291,7 +295,7 @@
 
         <h3>Proxy Server (Optional)</h3>
         <p>
-            MYNT: Material You New Tab includes an optional proxy feature that is <strong>disabled by default</strong>.
+            Skylight includes an optional proxy that is <strong>disabled by default</strong>.
             This feature can be used to bypass CORS restrictions when fetching search suggestions.
         </p>
         <p>
@@ -303,21 +307,14 @@
             If enabled and left at the default setting, search suggestion requests will be routed through the public
             proxy at: <code>https://mynt-proxy.rhythmcorehq.com</code>.
         </p>
-        <p>If you enter a second proxy URL, MYNT can retry failed suggestion requests through that service.
+        <p>If you enter a second proxy URL, Skylight can retry failed suggestion requests through that service.
             Both proxies can see the search text. Leave the second URL blank to disable retries.</p>
 
-        <h2>Transparency and Security</h2>
-        <p>While we strive to keep our code secure, we acknowledge that no project is entirely immune to potential
-            issues. In rare cases, unintended code or errors could be introduced through contributions. We encourage
-            users to review the source code directly on GitHub for peace of mind. Please use this extension only when
-            you are fully comfortable with its contents.</p>
-
-        <h2>Thank You</h2>
-        <p>Thank you for your trust in the MYNT: Material You New Tab extension. We hope it enhances your browsing
-            experience with every new tab you open!</p>
-
+        <h2>Source code and feedback</h2>
+        <p>You can review <a href="https://github.com/Thunder-Blaze/MaterialYou-NewTab">Skylight’s source code</a>
+            or <a href="docs/feedback.html">see how to share feedback</a>.
+            Please keep personal information out of public comments.</p>
     </div>
-
 
     <script>
         // Dark mode toggle logic
@@ -333,6 +330,7 @@
         function setDarkMode(isDark) {
             document.body.classList.toggle('dark-mode', isDark);
             container.classList.toggle('dark-mode', isDark);
+            toggleBtn.setAttribute('aria-pressed', String(isDark));
             iconPath.setAttribute('d', isDark ? sunPath : moonPath);
             localStorage.setItem('mynt-dark-mode', isDark);
         }

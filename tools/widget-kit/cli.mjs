@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { catalog } from "../../dashboard/catalog.js";
 import { checkSize, parsePack } from "./pack.js";
 
-const usage = `MYNT widget kit
+const usage = `Skylight widget kit
   node tools/widget-kit/cli.mjs validate <file.json|directory> [...]
   node tools/widget-kit/cli.mjs create <widget-id> [parent-directory]
 
@@ -63,12 +63,12 @@ function create(id, parent = ".") {
     copyFileSync(new URL("./starter.js.txt", import.meta.url), join(directory, id + ".js"), constants.COPYFILE_EXCL);
     writeFileSync(join(directory, "README.md"), `# ${name}
 
-Edit \`${id}.js\` to build your widget. It uses the MYNT WidgetContext API.
+Edit \`${id}.js\` to build your widget. It uses the Skylight WidgetContext API.
 The example counter keeps state per instance and reports failed writes.
 
-## Try it in MYNT
+## Try it in Skylight
 
-1. Review the source and copy it to \`widgets/${id}.js\` in the MYNT checkout.
+1. Review the source and copy it to \`widgets/${id}.js\` in the Skylight checkout.
 2. In \`dashboard/catalog.js\`, add this row to an appropriate group. Edit the name, description and icon as needed.
 
    \`\`\`js

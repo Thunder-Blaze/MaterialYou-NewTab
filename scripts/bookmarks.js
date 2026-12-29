@@ -285,6 +285,9 @@ function updateRecentCountUI() {
     bookmarkRecentMinusEls.forEach(button => { button.disabled = !recentShown || count <= RECENT_COUNT_MIN; });
     bookmarkRecentPlusEls.forEach(button => { button.disabled = !recentShown || count >= RECENT_COUNT_MAX; });
     bookmarkRecentCountRow.classList.toggle("disabled", !recentShown);
+    const recentLabel = document.getElementById("recentCount");
+    recentLabel.textContent = recentShown ? getTranslation("recentCount")
+        : getTranslation("enableSettingHint").replace("{setting}", getTranslation("showRecent"));
 }
 
 function syncBookmarkMenuState() {

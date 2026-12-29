@@ -358,6 +358,8 @@ export async function mountAppearance(root, signal) {
     const match = input("checkbox", false);
     const matchField = field("Match colors to wallpaper", match);
     const clear = button("Clear wallpaper", () => run(clearWallpaper, "Wallpaper cleared."));
+    const imageHint = el("small", "", getTranslation("selectWallpaperHint"));
+    imageHint.id = "wallpaperRequirement";
     let busy = false;
 
     function showError(error) {
@@ -373,6 +375,11 @@ export async function mountAppearance(root, signal) {
         match.checked = !!activeMatch();
         match.disabled = !selection;
         clear.disabled = !byId("bg-img").src;
+        imageHint.hidden = !clear.disabled && (!match.disabled || matchField.hidden);
+        for (const control of [match, clear]) {
+            if (control.disabled) control.setAttribute("aria-describedby", imageHint.id);
+            else control.removeAttribute("aria-describedby");
+        }
         for (const item of gallery.querySelectorAll("[data-wallpaper]")) {
             item.setAttribute("aria-current", String(item.dataset.wallpaper === selection?.active));
         }
@@ -492,7 +499,7 @@ export async function mountAppearance(root, signal) {
         el("small", "", "Theme files include colors and mode. Images stay on this device."),
         el("h3", "", "Wallpaper collections"), row(field("Collection", collection), ...addFiles), names,
         el("small", "", "Choose JPEG, PNG, WebP or AVIF images up to 12 MB each. Select a thumbnail for both modes."),
-        gallery, pair, row(matchField, clear), status);
+        gallery, pair, row(matchField, clear), imageHint, status);
     root.append(panel);
     signal.addEventListener("abort", () => panel.remove(), {once: true});
     changes.addEventListener("update", event => {

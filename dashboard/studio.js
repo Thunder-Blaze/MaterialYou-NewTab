@@ -4,6 +4,7 @@ import {validDesign} from "./design.js";
 import {checkMarkup} from "./markup.js";
 import {renderDesign} from "../widgets/custom.js";
 import {renderCode, supportsCodeScript} from "../widgets/code.js";
+import {searchRequirement} from "./requirements.js";
 
 const DRAFTS = "mynt.dashboard.studio.v1";
 const MAX_BYTES = 65536;
@@ -1084,13 +1085,11 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
         }
         font.value = pack.font;
         font.onchange = () => change(() => pack.font = font.value, font);
+        const search = toggle("Show search", pack.search, value => pack.search = value);
         const engines = toggle("Search engines", pack.engines !== false, value => pack.engines = value);
-        engines.querySelector("input").disabled = !pack.search;
+        const requirement = searchRequirement(search.querySelector("input"), engines.querySelector("input"), "studioSearchHint");
         inspector.append(section("Pack style", field("Font", font), slider("Spacing", pack, "gap", 8, 32, "px")),
-            section("New tab", toggle("Show search", pack.search, value => {
-                pack.search = value;
-                engines.querySelector("input").disabled = !value;
-            }), engines,
+            section("New tab", search, engines, requirement,
                 toggle("Show shortcuts", pack.shortcuts, value => pack.shortcuts = value),
                 el("p", "st-hint", "Installed dashboards use your existing search and shortcut settings.")));
         if (pack.tiles.length) {
@@ -1276,7 +1275,8 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
             run.disabled = !!issue || (script && !scripting);
             if (script) {
                 help.textContent = scripting
-                    ? "Drafts and JSON omit JavaScript. Use widget.text(id, value), widget.on(id, callback) and setInterval. No DOM, browser or network access."
+                    ? (local.javascript.trim() ? "" : "Enter JavaScript to enable installation. ") +
+                        "Drafts and JSON omit JavaScript. Use widget.text(id, value), widget.on(id, callback) and setInterval. No DOM, browser or network access."
                     : "This browser supports HTML and CSS widgets only. JavaScript cannot run or be installed here.";
             } else if (local.pane === "css") {
                 help.textContent = "Use var(--ink), var(--surface) and var(--accent) for theme colors. URLs, imports and external fonts are blocked.";

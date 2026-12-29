@@ -339,6 +339,9 @@ function updateAddToolButtonState() {
     // Count the draft, not storage: a delete still pending Save already frees a slot for a replacement.
     // If the modal is then cancelled, storage can end up slightly over the limit, which is harmless
     aiToolAddBtn.disabled = customToolsDraft.length >= MAX_CUSTOM_AI_TOOLS;
+    const label = getTranslation("aiToolAddButton");
+    document.getElementById("aiToolAddBtnText").textContent = aiToolAddBtn.disabled
+        ? label + " (" + customToolsDraft.length + "/" + MAX_CUSTOM_AI_TOOLS + ")" : label;
 }
 
 // Live preview of the icon in the editor (debounced, as it may fetch a favicon)

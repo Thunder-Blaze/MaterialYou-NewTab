@@ -319,8 +319,7 @@ document.addEventListener("DOMContentLoaded", function () {
         loadCheckboxState("shortcutsCheckboxState", dom.shortcutsCheckbox);
         loadCheckboxState("adaptiveIconToggle", dom.adaptiveIconToggle);
         loadCheckboxState(MOST_VISITED_KEY, dom.mostVisitedCheckbox, false);
-        loadActiveStatus("shortcutEditField", dom.shortcutEditField);
-        loadActiveStatus("adaptiveIconField", dom.adaptiveIconField);
+        dom.shortcutEditField.classList.toggle("inactive", !dom.shortcutsCheckbox.checked);
         loadDisplayStatus("shortcutsDisplayStatus", dom.shortcuts);
 
         updateDockVisibility();
@@ -390,6 +389,13 @@ document.addEventListener("DOMContentLoaded", function () {
         scheduled = true;
         queueMicrotask(() => {
             scheduled = false;
+            const hint = document.getElementById("shortcutLimitHint");
+            const count = dom.shortcutSettingsContainer.childElementCount;
+            hint.hidden = count !== 1 && count < MAX_SHORTCUTS;
+            if (!hint.hidden) {
+                hint.textContent = count === 1 ? getTranslation("shortcutMinimumHint") :
+                    getTranslation("shortcutLimitReached").replace("{max}", localizeNumbers(String(MAX_SHORTCUTS), currentLanguage));
+            }
             window.dispatchEvent(new Event("mynt-shortcuts"));
         });
     }

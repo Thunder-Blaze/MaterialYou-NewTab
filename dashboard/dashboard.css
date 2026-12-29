@@ -458,35 +458,21 @@ body.board-no-engines #search-with-container,
 body.board-no-shortcuts #shortcuts-section { display:none !important; }
 body.board-no-clock.board-no-search.board-no-weather .centerDiv { display:none; }
 body.board-no-search.board-no-weather #rightDiv { display:none; }
-@media (min-width: 801px) {
-    body.mynt-dashboard .centerDiv {
-        width: min(1120px,90%);
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap: 40px;
+/* Classic and dashboards use the same responsive header (classic.css).
+   A dashboard supplies its own outer spacing and can omit either half. */
+body.mynt-dashboard.board-no-search #motivationalQuotesCont { display: none !important; }
+body.mynt-dashboard.board-no-weather #searchbar { margin-top: 0; }
+@media (min-width: 1001px) {
+    body.board-native .centerDiv { width: min(1120px, 90%); }
+    body.board-no-clock .centerDiv {
+        grid-template-columns: min(640px, 86vw);
+        justify-content: center;
     }
-    body.mynt-dashboard .centerDiv :is(#leftDiv,#rightDiv) {
-        transform: none;
-        scale: none;
-        margin: 0;
+    body.board-no-search:is(.board-no-weather, :has(.weather-hidden)) .centerDiv {
+        grid-template-columns: 300px;
+        justify-content: center;
     }
-    body.mynt-dashboard .centerDiv #leftDiv { position:relative; flex:none; display:block; }
-    body.mynt-dashboard .centerDiv #leftDiv.clock-hidden-left { display:none; }
-    body.mynt-dashboard .centerDiv .ttteexxtt { position:static; margin:20px 0 0; display:block; width:300px; }
-    body.mynt-dashboard #rightDiv { width:min(640px,100%); }
-    body.mynt-dashboard .centerDiv :is(#leftDiv,#rightDiv):only-child,
-    body.mynt-dashboard.board-no-clock .centerDiv #rightDiv,
-    body.mynt-dashboard .centerDiv:has(.clock-hidden-left) #rightDiv,
-    body.mynt-dashboard.board-no-search.board-no-weather .centerDiv #leftDiv { margin-inline:auto; }
-    body.mynt-dashboard #hideWeather:is(.weather-hidden) + .searchbar,
-    body.board-no-weather #searchbar { margin-top:0; }
-}
-@media (min-width:801px) and (max-width:1110px) {
-    body.mynt-dashboard .centerDiv { zoom:.8; width:94%; }
-}
-@media (min-width:501px) and (max-width:800px) {
-    body.mynt-dashboard .centerDiv { padding-top:0; }
+    body.board-no-search:has(.weather-hidden) #rightDiv { display: none; }
 }
 body.mynt-dashboard:not(.board-native) .centerDiv {
     width:min(92%,640px);
@@ -523,7 +509,6 @@ body.mynt-dashboard #shortcuts-section {
     body.mynt-dashboard #shortcuts-section { width: 100%; max-width: 100%; scale: none; }
     body.mynt-dashboard #shortcutsContainer { gap: 14px; }
     body.mynt-dashboard #shortcutsContainer .shortcuts { flex-shrink: 0; }
-    body.board-native .centerDiv:has(#hideWeather:not(.weather-hidden)) { margin-bottom: 54px; }
 }
 #widgetGrid {
     --surface: var(--accentLightTint-blue);

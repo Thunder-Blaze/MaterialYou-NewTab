@@ -188,8 +188,47 @@ function setupSettingsAccess() {
 
     // Feature scripts can enable or disable rows asynchronously (permissions,
     // custom prompts and cross-tab updates). Follow their state, even mid-session.
+    const requires = {
+        shortcutEditField: "shortcutsText",
+        adaptiveIconField: ["shortcutsText", "mostVisitedText"],
+        aiToolsEditField: "ai_tools_button",
+        timeformatField: "digitalclocktitle",
+        greetingField: "digitalclocktitle",
+        quotesToggle: "hideSearchWith",
+        proxybypassField: "search_suggestions_button",
+        proxyField: "useproxytitletext",
+        locationCont: "useGPS"
+    };
+    for (const [id, dependency] of Object.entries(requires)) {
+        const row = byId(id);
+        const name = Array.isArray(dependency)
+            ? getTranslation("eitherSettingHint").replace("{first}", getTranslation(dependency[0]))
+                .replace("{second}", getTranslation(dependency[1]))
+            : getTranslation(dependency);
+        const hint = document.createElement("div");
+        hint.className = "setting-reason";
+        hint.id = id + "Reason";
+        hint.tabIndex = -1;
+        hint.setAttribute("role", "note");
+        const action = id === "locationCont" ? "disableSettingHint" : "enableSettingHint";
+        hint.textContent = getTranslation(action).replace("{setting}", name);
+        row.querySelector(".texts").append(hint);
+    }
+
     function syncAvailability(element) {
-        if (element.matches(".ttcont, .shortcutDelete button, #newShortcutButton")) {
+        if (element.matches(".ttcont") && Object.hasOwn(requires, element.id)) {
+            const disabled = element.classList.contains("inactive");
+            // Keep the explanation readable while skipping the locked controls.
+            element.inert = false;
+            for (const child of element.children) {
+                if (child !== element.firstElementChild) child.inert = disabled;
+            }
+            const hint = byId(element.id + "Reason");
+            hint.hidden = !disabled;
+            const control = element.querySelector("input, button");
+            const description = element.querySelector(".infoText").id;
+            control.setAttribute("aria-describedby", disabled ? description + " " + hint.id : description);
+        } else if (element.matches(".ttcont, .shortcutDelete button, #newShortcutButton")) {
             element.inert = element.classList.contains("inactive");
         } else if (element.id === "tips") {
             element.inert = element.classList.contains("tips-hidden");
@@ -417,10 +456,9 @@ function setupSettingsFinder(header, sections, labels) {
         dismissResults();
         if (element === classic) classic.parentElement.open = true;
         if (toggle.getAttribute("aria-expanded") === "false") toggle.click();
-        // A disabled or conditional row still belongs to a useful section.
-        // Take the user to its header rather than enabling a dependency.
+        // A jump to a locked setting should land on the explanation.
         const target = element?.matches(".ttcont, #opacityBarControl")
-            ? element.querySelector("input, button:enabled, [role=slider]") : element;
+            ? element.querySelector(".setting-reason:not([hidden]), input, button:enabled, [role=slider]") : element;
         if (target && !target.closest("[inert]")) target.focus({ preventScroll: true });
         const destination = target === document.activeElement ? target : toggle;
         if (destination === toggle) toggle.focus({ preventScroll: true });

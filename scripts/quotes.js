@@ -352,7 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load states from localStorage
     hideSearchWith.checked = localStorage.getItem("showShortcutSwitch") === "true";
-    motivationalQuotesCheckbox.checked = localStorage.getItem("motivationalQuotesVisible") !== "false";
+    let quotesPreferred = localStorage.getItem("motivationalQuotesVisible") !== "false";
     newQuoteOnRefreshCheckbox.checked = localStorage.getItem("dailyQuoteEnabled") === "false";
 
     // Initialize language tracking
@@ -364,10 +364,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Function to update quotes visibility and handle state changes
     const updateMotivationalQuotesState = () => {
         const isHideSearchWithEnabled = hideSearchWith.checked;
-        const isMotivationalQuotesEnabled = motivationalQuotesCheckbox.checked;
-
-        // Save state to localStorage
-        localStorage.setItem("motivationalQuotesVisible", isMotivationalQuotesEnabled);
+        // Preserve the preference while the engine selector occupies this space.
+        const isMotivationalQuotesEnabled = isHideSearchWithEnabled && quotesPreferred;
+        motivationalQuotesCheckbox.checked = isMotivationalQuotesEnabled;
+        motivationalQuotesCheckbox.disabled = !isHideSearchWithEnabled;
 
         // Handle visibility based on settings
         if (!isHideSearchWithEnabled) {
@@ -381,7 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Update UI visibility
         quotesToggle.classList.remove("inactive");
-        searchWithContainer.style.display = isMotivationalQuotesEnabled ? "none" : "flex";
+        searchWithContainer.style.display = "none";
         motivationalQuotesCont.style.display = isMotivationalQuotesEnabled ? "flex" : "none";
 
         // Show/hide Daily Quote option based on whether quotes are enabled
@@ -429,6 +429,10 @@ document.addEventListener("DOMContentLoaded", () => {
         updateMotivationalQuotesState();
     });
 
-    motivationalQuotesCheckbox.addEventListener("change", updateMotivationalQuotesState);
+    motivationalQuotesCheckbox.addEventListener("change", () => {
+        quotesPreferred = motivationalQuotesCheckbox.checked;
+        localStorage.setItem("motivationalQuotesVisible", String(quotesPreferred));
+        updateMotivationalQuotesState();
+    });
 });
 

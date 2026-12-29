@@ -25,6 +25,45 @@ def settle(page):
         .some(a => a instanceof CSSTransition && a.playState === 'running')""")
 
 
+def check_drawer_motion(browser):
+    page, _, errors = open_page(browser)
+    page.emulate_media(reduced_motion="no-preference")
+    for width in (1280, 360):
+        page.set_viewport_size({"width": width, "height": 720})
+        open_settings(page)
+        settle(page)
+        # Sample the middle of a real exit without depending on machine speed.
+        assert page.evaluate("""() => {
+            const left = menuCont.getBoundingClientRect().left;
+            optCont.scrollTop = 80;
+            const scroll = optCont.scrollTop;
+            document.getElementById('settingsDismiss').click();
+            const slide = menuCont.getAnimations().find(a => a.transitionProperty === 'transform');
+            if (!slide) return false;
+            slide.pause();
+            slide.currentTime = slide.effect.getTiming().duration / 2;
+            const x = menuCont.getBoundingClientRect().left;
+            return menuBar.inert && x > left && x < innerWidth &&
+                Math.abs(optCont.getBoundingClientRect().left - x) < 1 &&
+                optCont.scrollTop === scroll && getComputedStyle(menuBar).opacity === "1" &&
+                getComputedStyle(optCont).opacity === "1" && getComputedStyle(optCont).transform === "none";
+        }""")
+        expect(page.locator("#menuButton")).to_be_focused()
+        page.keyboard.press("Enter")
+        settle(page)
+        expect(page.locator("#settingsSearch")).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(page.locator("#menuBar")).to_be_hidden()
+    page.emulate_media(reduced_motion="reduce")
+    open_settings(page)
+    assert page.evaluate("""() => {
+        closeMenuBar();
+        return menuBar.style.display === "none";
+    }""")
+    assert not errors, errors
+    page.close()
+
+
 def check_navigation(browser):
     page, _, errors = open_page(browser)
     page.emulate_media(reduced_motion="reduce")
@@ -357,7 +396,7 @@ if __name__ == "__main__":
         for engine in (playwright.chromium, playwright.firefox):
             browser = engine.launch()
             try:
-                for check in (check_navigation, check_editor, check_shortcut_order, check_dependencies, check_locked_settings,
+                for check in (check_drawer_motion, check_navigation, check_editor, check_shortcut_order, check_dependencies, check_locked_settings,
                               check_subdialogs, check_location, check_appearance):
                     check(browser)
                     print(f"{engine.name} {check.__name__} passed", flush=True)

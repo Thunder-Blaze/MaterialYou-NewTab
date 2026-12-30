@@ -19,6 +19,8 @@ const zh_TW = {
     "disableSettingHint": "請先關閉「{setting}」。",
     "eitherSettingHint": "{first}或{second}",
     "classicWidgetsTitle": "Classic 小工具",
+    "copyAnswer": "複製",
+    "copiedAnswer": "已複製",
     "weatherSetup": "設定天氣",
     "meteoTitle": "使用 Open-Meteo",
     "meteoHint": "無需 API 金鑰即可取得當地天氣預報。",

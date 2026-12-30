@@ -8,9 +8,17 @@ Open **Settings → Widget Studio**. The editor starts with *Morning light*, a s
 2. Choose **New custom widget**. Give the card its own title, then choose its tone and alignment. To rename a built-in card, select it and edit **Widget title**. Clear the field to use its translated name again.
 3. Select a block on the canvas or in **Properties** to edit it. **Add block** offers headings, plain text, clocks, dates, links, dividers, progress bars and counters. Use the arrows to change the order. A card holds 1–10 blocks.
 4. Set the width, height, opacity, background blur and corner radius in **Widget**. Use **Layout** to adjust the whole pack’s font, spacing, search bar, engine choices and shortcuts.
-5. Use **Desktop** or **Phone** to check the layout. **Preview** hides the editor controls and any widgets you’ve hidden. Press Escape or choose **Back to editor** to return.
+5. Use the width and theme controls above the canvas to [check the layout](#preview-a-design). **Preview** hides the editor panels and any widgets you’ve hidden. Press Escape or choose **Back to editor** to return.
 
 For example, a reading tracker could contain a heading for the book, a date, a counter labeled *Chapters read*, and a link to your reading list. Links need a complete HTTPS address without credentials. Progress and counter values run from 0 to 100. The pack includes the counter’s starting value. After installation, each dashboard keeps its own count.
+
+## Preview a design
+
+Choose **Desktop** (up to four columns), **Tablet** (up to two) or **Phone** (one). Wide cards shrink to fit while keeping their saved widths. The footer shows the grid width and the scale used to fit it on screen. Studio starts in Phone on screens up to 580 pixels wide. Once you choose a width, it stays selected as you resize the editor.
+
+Use **Preview theme** to compare the **Light** and **Dark** sample palettes. **Current** follows your page colors. The palette applies to the canvas and to **Run preview** for code widgets. Switching palettes keeps JavaScript stopped on the canvas.
+
+Both controls work in the editor and in **Preview**. Focus the width tabs and use Left or Right to switch, or Home and End for Desktop and Phone. Press Tab to reach the theme menu. These choices last until you close Studio and leave your dashboard, saved theme, pack, drafts and undo history unchanged.
 
 ## Code widgets
 
@@ -33,9 +41,9 @@ Check **Install JavaScript on this device** before **Install pack** to retain th
 
 **Templates** lets you search bundled widgets by name, description or category. Selecting a widget adds it to the current pack. Choosing a preset under **Layouts** replaces the current design. **Undo** can reverse either action.
 
-Select a card on the canvas or choose it from the widget selector in **Properties**. Drag it onto another card, use the move buttons, or focus it and press Alt+Up or Alt+Down. You can also reorder cards under **Layout**. The phone layout uses a single column and keeps the desktop widths in the pack.
+Select a card on the canvas or choose it from the widget selector in **Properties**. Drag it onto another card, use the move buttons, or focus it and press Alt+Up or Alt+Down. You can also reorder cards under **Layout**.
 
-On a small screen, switch between **Templates**, **Canvas** and **Properties** with the tabs at the bottom. The editor starts in phone preview on screens up to 580 pixels wide.
+On a small screen, switch between **Templates**, **Canvas** and **Properties** with the tabs at the bottom.
 
 ### Reading collections
 

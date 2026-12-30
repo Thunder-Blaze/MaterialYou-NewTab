@@ -19,6 +19,8 @@ const bn = {
     "disableSettingHint": "আগে {setting} বন্ধ করুন।",
     "eitherSettingHint": "{first} অথবা {second}",
     "classicWidgetsTitle": "Classic উইজেট",
+    "copyAnswer": "কপি করুন",
+    "copiedAnswer": "কপি হয়েছে",
     "weatherSetup": "আবহাওয়া সেট করুন",
     "meteoTitle": "Open-Meteo ব্যবহার করুন",
     "meteoHint": "API কী ছাড়াই স্থানীয় আবহাওয়ার পূর্বাভাস পান।",

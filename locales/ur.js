@@ -19,6 +19,8 @@ const ur = {
     "disableSettingHint": "پہلے {setting} کو بند کریں۔",
     "eitherSettingHint": "{first} یا {second}",
     "classicWidgetsTitle": "Classic کے ویجٹس",
+    "copyAnswer": "کاپی کریں",
+    "copiedAnswer": "کاپی ہوگیا",
     "weatherSetup": "موسم سیٹ کریں",
     "meteoTitle": "Open-Meteo استعمال کریں",
     "meteoHint": "API کلید کے بغیر مقامی موسم کی پیش گوئی حاصل کریں۔",

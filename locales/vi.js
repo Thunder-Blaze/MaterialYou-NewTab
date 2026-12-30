@@ -19,6 +19,8 @@ const vi = {
     "disableSettingHint": "Tắt {setting} trước.",
     "eitherSettingHint": "{first} hoặc {second}",
     "classicWidgetsTitle": "Tiện ích trong Classic",
+    "copyAnswer": "Sao chép",
+    "copiedAnswer": "Đã sao chép",
     "weatherSetup": "Thiết lập thời tiết",
     "meteoTitle": "Sử dụng Open-Meteo",
     "meteoHint": "Xem dự báo thời tiết địa phương mà không cần khóa API.",

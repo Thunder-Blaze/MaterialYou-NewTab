@@ -19,6 +19,8 @@ const ru = {
     "disableSettingHint": "Сначала отключите «{setting}».",
     "eitherSettingHint": "{first} или {second}",
     "classicWidgetsTitle": "Виджеты Classic",
+    "copyAnswer": "Копировать",
+    "copiedAnswer": "Скопировано",
     "weatherSetup": "Настроить погоду",
     "meteoTitle": "Использовать Open-Meteo",
     "meteoHint": "Получайте местный прогноз погоды без ключа API.",

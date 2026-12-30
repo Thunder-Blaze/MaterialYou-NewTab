@@ -65,6 +65,128 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+// ---------------------------- Local answers ----------------------------
+
+// Each group shares a base unit. Temperature offsets are applied before scaling.
+const searchUnits = new Map();
+const temperatureUnits = [[1, "°C c celsius"], [5 / 9, "°F f fahrenheit", 32], [1, "K kelvin", 273.15]];
+for (const group of [
+    [
+        [1, "m meter meters metre metres"], [1000, "km kilometer kilometers kilometre kilometres"],
+        [.01, "cm centimeter centimeters centimetre centimetres"], [.001, "mm millimeter millimeters millimetre millimetres"],
+        [.0254, "in inch inches"], [.3048, "ft foot feet"], [.9144, "yd yard yards"], [1609.344, "mi mile miles"]
+    ],
+    [
+        [1, "kg kilogram kilograms kilo kilos"], [.001, "g gram grams"], [.000001, "mg milligram milligrams"],
+        [.45359237, "lb lbs pound pounds"], [.45359237 / 16, "oz ounce ounces"], [1000, "t tonne tonnes"]
+    ],
+    temperatureUnits,
+    [[1, "L liter liters litre litres"], [.001, "mL milliliter milliliters millilitre millilitres"]],
+    [[1, "km/h kmh kph"], [1.609344, "mph"], [3.6, "m/s"], [1.852, "kn knot knots"]],
+    [
+        [1, "s sec secs second seconds"], [.001, "ms millisecond milliseconds"], [60, "min mins minute minutes"],
+        [3600, "h hr hrs hour hours"], [86400, "d day days"], [604800, "wk week weeks"]
+    ]
+]) {
+    for (const [scale, names, offset = 0] of group) {
+        const aliases = names.split(" ");
+        const unit = {group, scale, offset, symbol: aliases[0]};
+        for (const alias of aliases) searchUnits.set(alias.toLowerCase(), unit);
+    }
+}
+
+// A short expression, with the calculator's precedence (including right-associative powers).
+// Tokenize every non-space character so a stray character can never be silently skipped.
+function searchArithmetic(source) {
+    const tokens = source.match(/\d+\.?\d*|\.\d+|\S/g) || [];
+    const inRange = value => Math.abs(value) <= Number.MAX_SAFE_INTEGER;
+    let index = 0;
+    function take(token) {
+        if (tokens[index] !== token) return false;
+        index++;
+        return true;
+    }
+
+    function factor() {
+        const negative = take("-");
+        if (!negative) take("+");
+        let value;
+        if (take("(")) {
+            value = sum();
+            if (!take(")")) return NaN;
+        } else {
+            value = Number(tokens[index++]);
+        }
+        // Invalid operands must stay invalid, even when raised to the power zero.
+        if (!inRange(value)) return NaN;
+        if (take("%")) value /= 100;
+        if (take("^")) value **= factor();
+        return negative ? -value : value;
+    }
+
+    function product() {
+        let value = factor();
+        while (inRange(value)) {
+            if (take("*")) value *= factor();
+            else if (take("/")) value /= factor();
+            else return value;
+        }
+        return NaN;
+    }
+
+    function sum() {
+        let value = product();
+        while (inRange(value)) {
+            if (take("+")) value += product();
+            else if (take("-")) value -= product();
+            else return value;
+        }
+        return NaN;
+    }
+
+    const value = sum();
+    return index === tokens.length ? value : NaN;
+}
+
+function getSearchAnswer(query) {
+    if (!query || query.length > 128) return null;
+    const explicit = query.startsWith("=");
+    const source = (explicit ? query.slice(1).trim() : query).replaceAll("−", "-");
+    if (!/^[+\d.(-]/.test(source)) return null;
+
+    let value, suffix = "";
+    const conversion = source.toLowerCase().match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(°?[a-z/]+)\s+(?:to|in)\s+(°?[a-z/]+)$/);
+    if (conversion) {
+        const from = searchUnits.get(conversion[2]);
+        const to = searchUnits.get(conversion[3]);
+        if (!from || from.group !== to?.group || from === to) return null;
+        let base = (Number(conversion[1]) - from.offset) * from.scale;
+        if (from.group === temperatureUnits) {
+            // Round off floating point noise at absolute zero (-459.67 °F).
+            base = Number(base.toPrecision(15));
+            if (base < -273.15) return null;
+        }
+        value = base / to.scale + to.offset;
+        suffix = " " + to.symbol;
+    } else {
+        // Leave single numbers, phone numbers, dates and year ranges to regular search.
+        if (!explicit) {
+            if (!/[\d)%]\s*[+*/^×÷-]/.test(source)) return null;
+            if (/^\+?\d+(?:-\d+){2,}$|^\+?\d{1,4}-\d{4,}$/.test(source)) return null;
+            if (/^\d{4}[-/]\d{1,4}(?:\/\d\d?)?$|^\d\d?\/(?:\d\d?\/\d{2,4}|\d{4})$/.test(source)) return null;
+        }
+        if (!/^[\d\s.+*/^()%×÷-]+$/.test(source)) return null;
+        value = searchArithmetic(source.replaceAll("×", "*").replaceAll("÷", "/"));
+    }
+    if (!Number.isFinite(value) || Math.abs(value) > Number.MAX_SAFE_INTEGER) return null;
+    // Preserve integers exactly. Keep very small fractions readable even on compact bars.
+    if (Number.isInteger(value)) return {text: value + suffix, approximate: false};
+    const tiny = Math.abs(value) < .0001;
+    const rounded = Number(value.toPrecision(tiny ? 6 : 10));
+    const text = tiny ? rounded.toExponential() : String(rounded);
+    return {text: text + suffix, approximate: rounded !== Number(value.toPrecision(15))};
+}
+
 // ---------------------------- Search Suggestions ----------------------------
 
 let lastInteractionBy = null;
@@ -111,6 +233,15 @@ window.addEventListener("mynt-data-choice", ({detail}) => {
 searchInput.addEventListener("input", async function () {
     if (activeSuggestionRequest && isCurrentSuggestionRequest(activeSuggestionRequest)) return;
     cancelSuggestions();
+    const query = this.value.trim();
+    const answer = getSearchAnswer(query);
+    showSearchAnswer(answer);
+    // '=' reserves even incomplete, invalid and overlong drafts for local use.
+    if (answer || query.startsWith("=")) {
+        // Don't animate the outgoing suggestions up over the answer.
+        resultBox.style.display = "none";
+        return;
+    }
     if (!this.value || !searchsuggestionscheckbox.checked || useproxyCheckbox.disabled ||
         window.myntDataChoices?.allowed("searchTerms") === false) return;
 
@@ -149,6 +280,7 @@ searchInput.addEventListener("input", async function () {
 });
 
 searchInput.addEventListener("keydown", function (e) {
+    if (e.isComposing || handleSearchAnswerKey(e)) return;
     if (activeSuggestionRequest && (e.key === "Enter" || e.key === "Escape")) cancelSuggestions();
     const activeItem = resultBox.querySelector(".active");
     let currentIndex = activeItem ? parseInt(activeItem.getAttribute("data-index")) : -1;

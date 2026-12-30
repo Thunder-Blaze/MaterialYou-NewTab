@@ -19,6 +19,8 @@ const hy = {
     "disableSettingHint": "Նախ անջատեք {setting} տարբերակը։",
     "eitherSettingHint": "{first} կամ {second}",
     "classicWidgetsTitle": "Classic-ի վիջեթներ",
+    "copyAnswer": "Պատճենել",
+    "copiedAnswer": "Պատճենված է",
     "weatherSetup": "Կարգավորել եղանակը",
     "meteoTitle": "Օգտագործել Open-Meteo",
     "meteoHint": "Ստացեք տեղական եղանակի կանխատեսում առանց API բանալու։",

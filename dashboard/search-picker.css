@@ -1,3 +1,105 @@
+/* The query retains its original layout unless there's an answer. */
+.search-field { display: contents; }
+
+.search-field:has(#searchAnswer:not([hidden])) {
+    display: flex;
+    position: relative;
+    align-items: center;
+    flex: 1;
+    margin-inline-start: 58px;
+    height: 100%;
+    container: answer / inline-size;
+}
+
+#searchbar .search-field:has(#searchAnswer:not([hidden])) #searchQ {
+    width: 0;
+    min-width: 0;
+    margin-inline: 0 6px;
+}
+
+.search-answer-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+#searchAnswer:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex: none;
+    min-height: 40px;
+    gap: 7px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: var(--round);
+    color: var(--textColorDark-blue);
+    background-color: color-mix(in srgb, var(--darkerColor-blue) 15%, var(--whitishColor-blue));
+    font-size: .95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#searchAnswer::before { content: attr(data-sign); }
+#searchAnswer span { user-select: text; }
+#searchAnswer svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#searchAnswer:is(:hover, :focus-visible) {
+    border-color: currentColor;
+}
+
+#searchAnswer:focus-visible {
+    outline: 2px solid var(--textColorDark-blue);
+    outline-offset: 2px;
+}
+
+/* Keep both lines inside the existing bar, clear of the controls and the engine row. */
+@media (max-width: 500px) {
+    .search-field:has(#searchAnswer:not([hidden])) { margin-inline-start: 53px; }
+}
+
+@container answer (width < 340px) {
+    #searchbar .search-field #searchQ {
+        height: calc(100% - 29px);
+        align-self: start;
+        margin-block: 0;
+        padding-top: 3px;
+    }
+
+    #searchAnswer:not([hidden]) {
+        position: absolute;
+        inset-inline-start: 0;
+        bottom: 4px;
+        min-height: 25px;
+        padding: 0 8px;
+        font-size: .8125rem;
+        gap: 5px;
+    }
+
+    #searchAnswer svg { width: 14px; height: 14px; }
+}
+
+@container answer (width < 230px) {
+    #searchAnswer:not([hidden]) {
+        padding: 0 4px;
+        font: 600 min(.8125rem, (100cqi - 27px) / (.61 * var(--characters))) / 1.2 monospace;
+        gap: 3px;
+    }
+    #searchAnswer::before { content: none; }
+}
+
 /* The same native search row is used in Classic and on dashboards. */
 #search-with-container {
     --picker-accent: color-mix(in srgb, var(--darkerColor-blue) 66%, var(--textColorDark-blue));

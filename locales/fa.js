@@ -19,6 +19,8 @@ const fa = {
     "disableSettingHint": "ابتدا {setting} را خاموش کنید.",
     "eitherSettingHint": "{first} یا {second}",
     "classicWidgetsTitle": "ابزارک‌های Classic",
+    "copyAnswer": "کپی",
+    "copiedAnswer": "کپی شد",
     "weatherSetup": "تنظیم آب‌وهوا",
     "meteoTitle": "استفاده از Open-Meteo",
     "meteoHint": "پیش‌بینی آب‌وهوای محلی را بدون کلید API دریافت کنید.",

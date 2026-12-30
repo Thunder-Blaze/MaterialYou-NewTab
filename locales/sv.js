@@ -19,6 +19,8 @@ const sv = {
     "disableSettingHint": "Inaktivera först {setting}.",
     "eitherSettingHint": "{first} eller {second}",
     "classicWidgetsTitle": "Widgetar i Classic",
+    "copyAnswer": "Kopiera",
+    "copiedAnswer": "Kopierat",
     "weatherSetup": "Ställ in väder",
     "meteoTitle": "Använd Open-Meteo",
     "meteoHint": "Få en lokal väderprognos utan API-nyckel.",

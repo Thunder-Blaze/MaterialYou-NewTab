@@ -19,6 +19,8 @@ const el = {
     "disableSettingHint": "Απενεργοποιήστε πρώτα το {setting}.",
     "eitherSettingHint": "{first} ή {second}",
     "classicWidgetsTitle": "Γραφικά στοιχεία Classic",
+    "copyAnswer": "Αντιγραφή",
+    "copiedAnswer": "Αντιγράφηκε",
     "weatherSetup": "Ρύθμιση καιρού",
     "meteoTitle": "Χρήση Open-Meteo",
     "meteoHint": "Δείτε την τοπική πρόγνωση καιρού χωρίς κλειδί API.",

@@ -46,6 +46,8 @@ export function localizeDashboard() {
                 const pattern = element.matches(".appearance-image") ? "Use {} for both modes" : "Remove {}";
                 const name = element.closest(".appearance-tile")?.querySelector(".appearance-name")?.textContent;
                 if (name && original === pattern.replace("{}", () => name)) label = t(pattern).replace("{}", () => name);
+            } else if (element.matches(".gallery-chip")) {
+                label = t("Remove") + " · " + element.textContent;
             } else if (element.matches(".community-actions > button")) {
                 const pack = element.closest(".community-card")?.querySelector("h3")?.textContent;
                 if (pack && original === "Preview " + pack) label = t("Preview") + " " + pack;
@@ -68,7 +70,10 @@ export function localizeDashboard() {
     function update(root) {
         const studio = root.id === "widgetStudio";
         labels(root);
-        for (const control of root.querySelectorAll(studio ? ".st-template, [data-board-i18n]" : `
+        for (const control of root.querySelectorAll(studio ? `
+            .st-template, [data-board-i18n], .st-toolbar > .st-tabs, .st-toolbar > .st-tabs > button,
+            .st-toolbar > .st-theme > select, .st-toolbar > .st-history > button, .st-canvas > .st-footer > span[title]
+        ` : `
             button[aria-label], button[title], .widget-card[aria-label], .widget-card > .board-row > h3[title],
             input[type=search], input[type=file], select[aria-label], [data-board-i18n]
         `)) {
@@ -80,6 +85,8 @@ export function localizeDashboard() {
         const preview = root.querySelector(".board-details");
         for (const element of root.querySelectorAll(studio ? `
             [data-board-i18n], #studioTitle, .st-template > span, .st-preview > span, .st-toggle > span,
+            .st-toolbar > .st-tabs > button > span, .st-toolbar > .st-theme > select > option[value],
+            .st-canvas > .st-footer > span:nth-child(2),
             .st-empty > .st-primary > span, .st-inspector > .st-soft > span
         ` : `
             [data-board-i18n], #boardBar > button:not(.board-name), #boardTitle, .board-row > button:not(.board-name),
@@ -131,13 +138,17 @@ export function localizeDashboard() {
 }
 
 // Only named controls in the packaged widgets are eligible. In particular,
-// Kanban card titles are buttons and note, snippet and track names are options.
+// search results, upcoming events and Kanban cards contain user text in buttons,
+// and note, snippet and track names are options.
 const widgetControls = {
     today: "form input, form button, .summary button, .toggle > span, progress",
-    notes: ".picker select, .paper textarea, .toolbar button, .toolbar button > span, .actions button",
+    notes: `.picker select, .paper textarea, .toolbar button, .toolbar button > span, .actions button,
+        .finder > .query > input, .finder > .query > button, .finder > small[aria-live]`,
     habits: "form input, form button, button.undo",
     kanban: "form input, form button, button.undo",
-    calendar: ".months button, .heading button, .days, form input, form button, form button > span, form select, details summary, details input, details button",
+    calendar: `.months button, .heading button, .heading > button > span, .days, form input, form button, form button > span,
+        form select, details summary, details input, details button, .files > button.export, .files > button.export > span,
+        .calendar > .export-result`,
     countdown: "form label, form input, form button, .actions button",
     pomodoro: ".actions button, .gauge > strong, .gauge progress, [role=timer], summary, form label, form button",
     stopwatch: ".actions button, [role=timer], .history, .history thead th, .stopwatch > [role=status]",
@@ -188,6 +199,14 @@ export function localizeWidget(root, signal) {
     const t = text => words.get(text) ?? text;
 
     function controlText(text) {
+        if (type === "notes" && /^\d+ notes?$/.test(text)) {
+            return t("Matches") + " · " + Number.parseInt(text,10).toLocaleString(document.documentElement.lang);
+        }
+        if (type === "calendar") {
+            const exported = /^(.+?) events? exported(?: · (.+?) skipped)?\.$/.exec(text);
+            if (exported) return t("Events exported") + " · " + exported[1] +
+                (exported[2] ? " · " + t("Skipped") + " · " + exported[2] : "");
+        }
         // Only the palette's copy confirmation wraps a six-digit color code.
         if (type === "palette" && /^Copied #[0-9A-Fa-f]{6}$/.test(text)) {
             return t("Copied {}").replace("{}", text.slice("Copied ".length));
@@ -210,7 +229,7 @@ export function localizeWidget(root, signal) {
         if (!attribute && control.matches(`
             button, button > span, summary, label, .amount > span, .gauge > strong, .snippet-prompt, .actions > small,
             .history thead th, .stopwatch > [role=status], .meeting > [role=status], .overlap strong, .overlap small,
-            .guide > small, .palette > .announce
+            .guide > small, .palette > .announce, .finder > small[aria-live], .calendar > .export-result
         `)) {
             translateText(control, controlText);
         }
@@ -368,6 +387,42 @@ function messages(lang) {
         vi: "Chuyển bảng điều khiển|Chỉnh sửa bố cục|Cài đặt bố cục|Hoàn tác|Làm lại|＋ Tiện ích|＋ Tiện ích|＋ Thêm tiện ích|Tên bảng điều khiển|Phông chữ|Khoảng cách",
         zh: "切换仪表板|编辑布局|布局设置|撤销|重做|＋ 小组件|＋ 小组件|＋ 添加小组件|仪表板名称|字体|间距",
         zh_TW: "切換儀表板|編輯版面配置|版面配置設定|復原|重做|＋ 小工具|＋ 小工具|＋ 新增小工具|儀表板名稱|字型|間距",
+    });
+
+    section({
+        en: "Select multiple|Clear filters",
+        ar_SA: "تحديد متعدد|مسح عوامل التصفية",
+        az: "Bir neçəsini seç|Filtrləri sil",
+        bn: "একাধিক বাছুন|ফিল্টার মুছুন",
+        cs: "Vybrat více|Zrušit filtry",
+        de: "Mehrfachauswahl|Filter löschen",
+        el: "Πολλαπλή επιλογή|Καθαρισμός φίλτρων",
+        es: "Seleccionar varios|Borrar filtros",
+        fa: "انتخاب چندتایی|پاک کردن فیلترها",
+        fr: "Sélection multiple|Effacer les filtres",
+        hi: "एक से अधिक चुनें|फ़िल्टर हटाएँ",
+        hu: "Több kijelölése|Szűrők törlése",
+        hy: "Ընտրել մի քանիսը|Մաքրել զտիչները",
+        idn: "Pilih beberapa|Hapus filter",
+        it: "Selezione multipla|Cancella filtri",
+        ja: "複数選択|フィルターをクリア",
+        ko: "여러 개 선택|필터 지우기",
+        mr: "एकापेक्षा जास्त निवडा|फिल्टर काढा",
+        ne: "एकभन्दा बढी छान्नुहोस्|फिल्टर हटाउनुहोस्",
+        pl: "Wybierz kilka|Wyczyść filtry",
+        pt: "Selecionar vários|Limpar filtros",
+        ru: "Выбрать несколько|Сбросить фильтры",
+        sl: "Izberi več|Počisti filtre",
+        sv: "Välj flera|Rensa filter",
+        ta: "பலவற்றைத் தேர்ந்தெடு|வடிகட்டிகளை நீக்கு",
+        th: "เลือกหลายรายการ|ล้างตัวกรอง",
+        tr: "Birden çok seç|Filtreleri temizle",
+        uk: "Вибрати кілька|Скинути фільтри",
+        ur: "متعدد منتخب کریں|فلٹر صاف کریں",
+        uz: "Bir nechtasini tanlash|Filtrlarni tozalash",
+        vi: "Chọn nhiều|Xóa bộ lọc",
+        zh: "多选|清除筛选",
+        zh_TW: "多選|清除篩選",
     });
 
     section({
@@ -1127,6 +1182,42 @@ function messages(lang) {
     });
 
     section({
+        en: "Preview width|Desktop|Tablet|Phone|Preview theme|Back to editor|Grid width and preview scale|Sample data",
+        ar_SA: "عرض المعاينة|سطح المكتب|جهاز لوحي|هاتف|مظهر المعاينة|العودة إلى المحرر|عرض الشبكة ومقياس المعاينة|بيانات تجريبية",
+        az: "Önizləmənin eni|Kompüter|Planşet|Telefon|Önizləmə mövzusu|Redaktora qayıt|Torun eni və önizləmənin miqyası|Nümunə məlumatlar",
+        bn: "প্রিভিউয়ের প্রস্থ|ডেস্কটপ|ট্যাবলেট|ফোন|প্রিভিউয়ের থিম|এডিটরে ফিরুন|গ্রিডের প্রস্থ ও প্রিভিউয়ের স্কেল|নমুনা ডেটা",
+        cs: "Šířka náhledu|Počítač|Tablet|Telefon|Motiv náhledu|Zpět do editoru|Šířka mřížky a měřítko náhledu|Ukázková data",
+        de: "Vorschaubreite|Desktop|Tablet|Smartphone|Vorschaudesign|Zurück zum Editor|Rasterbreite und Vorschauzoom|Beispieldaten",
+        el: "Πλάτος προεπισκόπησης|Υπολογιστής|Τάμπλετ|Κινητό|Θέμα προεπισκόπησης|Επιστροφή στην επεξεργασία|Πλάτος πλέγματος και κλίμακα προεπισκόπησης|Ενδεικτικά δεδομένα",
+        es: "Ancho de la vista previa|Escritorio|Tableta|Teléfono|Tema de la vista previa|Volver al editor|Ancho de la cuadrícula y escala de la vista previa|Datos de ejemplo",
+        fa: "عرض پیش‌نمایش|رایانه|تبلت|تلفن|پوستهٔ پیش‌نمایش|بازگشت به ویرایشگر|عرض شبکه و مقیاس پیش‌نمایش|داده‌های نمونه",
+        fr: "Largeur de l’aperçu|Ordinateur|Tablette|Téléphone|Thème de l’aperçu|Retour à l’éditeur|Largeur de la grille et échelle de l’aperçu|Données d’exemple",
+        hi: "प्रीव्यू की चौड़ाई|डेस्कटॉप|टैबलेट|फ़ोन|प्रीव्यू की थीम|एडिटर पर वापस जाएँ|ग्रिड की चौड़ाई और प्रीव्यू का स्केल|नमूना डेटा",
+        hu: "Előnézet szélessége|Asztali gép|Táblagép|Telefon|Előnézet témája|Vissza a szerkesztőbe|Rács szélessége és az előnézet nagyítása|Mintaadatok",
+        hy: "Նախադիտման լայնություն|Համակարգիչ|Պլանշետ|Հեռախոս|Նախադիտման թեմա|Վերադառնալ խմբագրիչ|Ցանցի լայնությունը և նախադիտման մասշտաբը|Տվյալների օրինակ",
+        idn: "Lebar pratinjau|Desktop|Tablet|Ponsel|Tema pratinjau|Kembali ke editor|Lebar kisi dan skala pratinjau|Data contoh",
+        it: "Larghezza anteprima|Desktop|Tablet|Telefono|Tema anteprima|Torna all’editor|Larghezza della griglia e scala dell’anteprima|Dati di esempio",
+        ja: "プレビューの幅|デスクトップ|タブレット|スマートフォン|プレビューのテーマ|編集に戻る|グリッドの幅とプレビューの倍率|サンプルデータ",
+        ko: "미리보기 너비|데스크톱|태블릿|휴대전화|미리보기 테마|편집기로 돌아가기|그리드 너비 및 미리보기 배율|예시 데이터",
+        mr: "पूर्वावलोकनाची रुंदी|डेस्कटॉप|टॅबलेट|फोन|पूर्वावलोकनाची थीम|संपादकाकडे परत जा|ग्रिडची रुंदी व पूर्वावलोकनाचे प्रमाण|नमुना डेटा",
+        ne: "पूर्वावलोकनको चौडाइ|डेस्कटप|ट्याब्लेट|फोन|पूर्वावलोकनको थिम|सम्पादकमा फर्कनुहोस्|ग्रिडको चौडाइ र पूर्वावलोकनको स्केल|नमुना डेटा",
+        pl: "Szerokość podglądu|Komputer|Tablet|Telefon|Motyw podglądu|Wróć do edytora|Szerokość siatki i skala podglądu|Dane przykładowe",
+        pt: "Largura da prévia|Computador|Tablet|Celular|Tema da prévia|Voltar ao editor|Largura da grade e escala da prévia|Dados de exemplo",
+        ru: "Ширина предпросмотра|Компьютер|Планшет|Телефон|Тема предпросмотра|Вернуться в редактор|Ширина сетки и масштаб предпросмотра|Пример данных",
+        sl: "Širina predogleda|Računalnik|Tablica|Telefon|Tema predogleda|Nazaj v urejevalnik|Širina mreže in merilo predogleda|Vzorčni podatki",
+        sv: "Förhandsvisningens bredd|Dator|Surfplatta|Telefon|Tema för förhandsvisning|Tillbaka till redigeraren|Rutnätets bredd och förhandsvisningens skala|Exempeldata",
+        ta: "முன்னோட்ட அகலம்|கணினி|டேப்லெட்|கைபேசி|முன்னோட்டத் தீம்|திருத்திக்குத் திரும்பு|கட்டத்தின் அகலமும் முன்னோட்ட அளவும்|மாதிரித் தரவு",
+        th: "ความกว้างของตัวอย่าง|เดสก์ท็อป|แท็บเล็ต|โทรศัพท์|ธีมตัวอย่าง|กลับไปแก้ไข|ความกว้างของตารางและมาตราส่วนตัวอย่าง|ข้อมูลตัวอย่าง",
+        tr: "Önizleme genişliği|Masaüstü|Tablet|Telefon|Önizleme teması|Düzenleyiciye dön|Izgara genişliği ve önizleme ölçeği|Örnek veriler",
+        uk: "Ширина попереднього перегляду|Комп’ютер|Планшет|Телефон|Тема попереднього перегляду|Повернутися до редактора|Ширина сітки й масштаб попереднього перегляду|Зразок даних",
+        ur: "پیش منظر کی چوڑائی|ڈیسک ٹاپ|ٹیبلٹ|فون|پیش منظر کی تھیم|ایڈیٹر پر واپس جائیں|گرڈ کی چوڑائی اور پیش منظر کا پیمانہ|نمونہ ڈیٹا",
+        uz: "Oldindan ko‘rish kengligi|Kompyuter|Planshet|Telefon|Oldindan ko‘rish mavzusi|Tahrirchiga qaytish|Kataklar kengligi va oldindan ko‘rish masshtabi|Namuna ma’lumotlar",
+        vi: "Chiều rộng bản xem trước|Máy tính|Máy tính bảng|Điện thoại|Giao diện xem trước|Quay lại trình chỉnh sửa|Chiều rộng lưới và tỷ lệ xem trước|Dữ liệu mẫu",
+        zh: "预览宽度|桌面|平板电脑|手机|预览主题|返回编辑器|网格宽度和预览缩放比例|示例数据",
+        zh_TW: "預覽寬度|桌面|平板電腦|手機|預覽主題|返回編輯器|格線寬度和預覽縮放比例|範例資料",
+    });
+
+    section({
         en: "Code widget|Original clock and weather",
         ar_SA: "أداة برمجية|الساعة والطقس الأصليان",
         az: "Kod vidceti|İlkin saat və hava",
@@ -1323,10 +1414,45 @@ function messages(lang) {
 
 function widgetMessages(lang, shared) {
     const words = new Map();
-    for (const label of ["Add", "Edit", "Delete", "Save", "Cancel", "Today", "Countdown", "Undo", "Redo", "Search"]) {
+    for (const label of ["Add", "Edit", "Delete", "Save", "Cancel", "Today", "Countdown", "Undo", "Redo", "Search", "Export"]) {
         words.set(label, shared.get(label) ?? label);
     }
     const section = sectionFor(lang, words);
+    section({
+        en: "Matches|Events exported|Skipped",
+        ar_SA: "النتائج|الأحداث المصدرة|تم التخطي",
+        az: "Nəticələr|İxrac edilən tədbirlər|Buraxılanlar",
+        bn: "ফলাফল|রপ্তানি করা ইভেন্ট|বাদ দেওয়া হয়েছে",
+        cs: "Výsledky|Exportované události|Přeskočeno",
+        de: "Treffer|Exportierte Termine|Übersprungen",
+        el: "Αποτελέσματα|Συμβάντα που εξήχθησαν|Παραλείφθηκαν",
+        es: "Resultados|Eventos exportados|Omitidos",
+        fa: "نتایج|رویدادهای صادرشده|رد شده",
+        fr: "Résultats|Événements exportés|Ignorés",
+        hi: "परिणाम|निर्यात किए गए इवेंट|छोड़े गए",
+        hu: "Találatok|Exportált események|Kihagyva",
+        hy: "Արդյունքներ|Արտահանված իրադարձություններ|Բաց թողնված",
+        idn: "Hasil|Acara yang diekspor|Dilewati",
+        it: "Risultati|Eventi esportati|Ignorati",
+        ja: "検索結果|エクスポートした予定|スキップ",
+        ko: "검색 결과|내보낸 일정|건너뜀",
+        mr: "निकाल|निर्यात केलेले कार्यक्रम|वगळले",
+        ne: "नतिजाहरू|निर्यात गरिएका कार्यक्रम|छोडिएका",
+        pl: "Wyniki|Wyeksportowane wydarzenia|Pominięto",
+        pt: "Resultados|Eventos exportados|Ignorados",
+        ru: "Результаты|Экспортировано событий|Пропущено",
+        sl: "Zadetki|Izvoženi dogodki|Preskočeno",
+        sv: "Träffar|Exporterade händelser|Överhoppade",
+        ta: "முடிவுகள்|ஏற்றுமதி செய்த நிகழ்வுகள்|தவிர்த்தவை",
+        th: "ผลลัพธ์|กิจกรรมที่ส่งออก|ข้าม",
+        tr: "Sonuçlar|Dışa aktarılan etkinlikler|Atlanan",
+        uk: "Збіги|Експортовано подій|Пропущено",
+        ur: "نتائج|برآمد شدہ واقعات|چھوڑے گئے",
+        uz: "Natijalar|Eksport qilingan tadbirlar|Oʻtkazib yuborildi",
+        vi: "Kết quả|Sự kiện đã xuất|Bỏ qua",
+        zh: "搜索结果|已导出日程|已跳过",
+        zh_TW: "搜尋結果|已匯出行程|已略過",
+    });
     section({
         en: "Choose note|Note text|Write a note…|New note|New|Pin|Unpin|Undo delete|Retry save",
         ar_SA: "اختيار ملاحظة|نص الملاحظة|اكتب ملاحظة…|ملاحظة جديدة|جديد|تثبيت|إلغاء التثبيت|التراجع عن الحذف|إعادة محاولة الحفظ",
@@ -1361,6 +1487,42 @@ function widgetMessages(lang, shared) {
         vi: "Chọn ghi chú|Nội dung ghi chú|Viết ghi chú…|Ghi chú mới|Tạo mới|Ghim|Bỏ ghim|Hoàn tác xóa|Thử lưu lại",
         zh: "选择笔记|笔记内容|写笔记…|新建笔记|新建|置顶|取消置顶|撤销删除|重新保存",
         zh_TW: "選擇筆記|筆記內容|撰寫筆記…|新增筆記|新增|釘選|取消釘選|復原刪除|重新儲存",
+    });
+
+    section({
+        en: "Search notes|Close search|Clear search|Download note as text|No matching notes|No notes yet",
+        ar_SA: "البحث في الملاحظات|إغلاق البحث|مسح البحث|تنزيل الملاحظة كملف نصي|لا توجد ملاحظات مطابقة|لا توجد ملاحظات بعد",
+        az: "Qeydlərdə axtar|Axtarışı bağla|Axtarışı təmizlə|Qeydi mətn faylı kimi endir|Uyğun qeyd tapılmadı|Hələ qeyd yoxdur",
+        bn: "নোট খুঁজুন|অনুসন্ধান বন্ধ করুন|অনুসন্ধান মুছুন|টেক্সট ফাইল হিসেবে নোট ডাউনলোড করুন|কোনো নোট মেলেনি|এখনও কোনো নোট নেই",
+        cs: "Hledat v poznámkách|Zavřít vyhledávání|Vymazat hledání|Stáhnout poznámku jako text|Žádné odpovídající poznámky|Zatím žádné poznámky",
+        de: "Notizen durchsuchen|Suche schließen|Suche leeren|Notiz als Textdatei herunterladen|Keine passenden Notizen|Noch keine Notizen",
+        el: "Αναζήτηση στις σημειώσεις|Κλείσιμο αναζήτησης|Εκκαθάριση αναζήτησης|Λήψη σημείωσης ως αρχείου κειμένου|Δεν βρέθηκαν αντίστοιχες σημειώσεις|Δεν υπάρχουν σημειώσεις ακόμα",
+        es: "Buscar en las notas|Cerrar búsqueda|Borrar búsqueda|Descargar nota como texto|No hay notas que coincidan|Aún no hay notas",
+        fa: "جستجو در یادداشت‌ها|بستن جستجو|پاک کردن جستجو|دانلود یادداشت به‌صورت فایل متنی|یادداشت مطابقی پیدا نشد|هنوز یادداشتی وجود ندارد",
+        fr: "Rechercher dans les notes|Fermer la recherche|Effacer la recherche|Télécharger la note au format texte|Aucune note correspondante|Pas encore de notes",
+        hi: "नोट खोजें|खोज बंद करें|खोज साफ़ करें|नोट को टेक्स्ट फ़ाइल के रूप में डाउनलोड करें|कोई मेल खाता नोट नहीं मिला|अभी कोई नोट नहीं है",
+        hu: "Keresés a jegyzetekben|Keresés bezárása|Keresés törlése|Jegyzet letöltése szövegfájlként|Nincs találat|Még nincsenek jegyzetek",
+        hy: "Որոնել նշումներում|Փակել որոնումը|Մաքրել որոնումը|Ներբեռնել նշումը որպես տեքստային ֆայլ|Համապատասխան նշումներ չկան|Դեռ նշումներ չկան",
+        idn: "Cari catatan|Tutup pencarian|Hapus pencarian|Unduh catatan sebagai teks|Tidak ada catatan yang cocok|Belum ada catatan",
+        it: "Cerca nelle note|Chiudi ricerca|Cancella ricerca|Scarica nota come testo|Nessuna nota corrispondente|Ancora nessuna nota",
+        ja: "メモを検索|検索を閉じる|検索をクリア|メモをテキスト形式でダウンロード|一致するメモはありません|メモはまだありません",
+        ko: "메모 검색|검색 닫기|검색어 지우기|메모를 텍스트 파일로 다운로드|일치하는 메모가 없습니다|아직 메모가 없습니다",
+        mr: "नोंदी शोधा|शोध बंद करा|शोध साफ करा|नोंद मजकूर फाइल म्हणून डाउनलोड करा|जुळणाऱ्या नोंदी नाहीत|अजून नोंदी नाहीत",
+        ne: "टिपोट खोज्नुहोस्|खोज बन्द गर्नुहोस्|खोज खाली गर्नुहोस्|टिपोटलाई पाठ फाइलका रूपमा डाउनलोड गर्नुहोस्|मिल्ने टिपोट भेटिएन|अहिलेसम्म कुनै टिपोट छैन",
+        pl: "Szukaj w notatkach|Zamknij wyszukiwanie|Wyczyść wyszukiwanie|Pobierz notatkę jako plik tekstowy|Brak pasujących notatek|Nie ma jeszcze notatek",
+        pt: "Pesquisar nas notas|Fechar pesquisa|Limpar pesquisa|Baixar nota como texto|Nenhuma nota encontrada|Ainda não há notas",
+        ru: "Поиск по заметкам|Закрыть поиск|Очистить поиск|Скачать заметку как текстовый файл|Нет подходящих заметок|Заметок пока нет",
+        sl: "Išči po beležkah|Zapri iskanje|Počisti iskanje|Prenesi beležko kot besedilo|Ni ustreznih beležk|Ni še nobene beležke",
+        sv: "Sök i anteckningar|Stäng sökning|Rensa sökning|Ladda ned anteckning som text|Inga matchande anteckningar|Inga anteckningar än",
+        ta: "குறிப்புகளைத் தேடு|தேடலை மூடு|தேடலை அழி|குறிப்பை உரைக் கோப்பாகப் பதிவிறக்கு|பொருந்தும் குறிப்புகள் இல்லை|இன்னும் குறிப்புகள் இல்லை",
+        th: "ค้นหาบันทึก|ปิดการค้นหา|ล้างการค้นหา|ดาวน์โหลดบันทึกเป็นไฟล์ข้อความ|ไม่พบบันทึกที่ตรงกัน|ยังไม่มีบันทึก",
+        tr: "Notlarda ara|Aramayı kapat|Aramayı temizle|Notu metin dosyası olarak indir|Eşleşen not yok|Henüz not yok",
+        uk: "Пошук у нотатках|Закрити пошук|Очистити пошук|Завантажити нотатку як текстовий файл|Відповідних нотаток немає|Нотаток поки немає",
+        ur: "نوٹس تلاش کریں|تلاش بند کریں|تلاش صاف کریں|نوٹ کو ٹیکسٹ فائل کے طور پر ڈاؤن لوڈ کریں|کوئی مماثل نوٹ نہیں ملا|ابھی کوئی نوٹ نہیں ہے",
+        uz: "Qaydlardan qidirish|Qidiruvni yopish|Qidiruvni tozalash|Qaydni matnli fayl sifatida yuklab olish|Mos qayd topilmadi|Hali qaydlar yo‘q",
+        vi: "Tìm ghi chú|Đóng tìm kiếm|Xóa nội dung tìm kiếm|Tải ghi chú xuống dưới dạng văn bản|Không có ghi chú phù hợp|Chưa có ghi chú nào",
+        zh: "搜索笔记|关闭搜索|清除搜索|将笔记下载为文本文件|没有匹配的笔记|暂无笔记",
+        zh_TW: "搜尋筆記|關閉搜尋|清除搜尋|將筆記下載為文字檔|沒有符合的筆記|尚無筆記",
     });
 
     section({
@@ -1433,6 +1595,42 @@ function widgetMessages(lang, shared) {
         vi: "Tháng trước|Tháng sau|Chuyển đến hôm nay|Các ngày trên lịch|Tiêu đề sự kiện|Giờ diễn ra (không bắt buộc)|Thêm sự kiện|Lưu sự kiện|Hủy chỉnh sửa|Lịch hằng tuần|Nhập lịch|Mở tệp lịch|Nhập sự kiện",
         zh: "上个月|下个月|回到今天|日历日期|日程标题|日程时间（可选）|添加日程|保存日程|取消编辑|每周安排|导入日历|打开日历文件|导入日程",
         zh_TW: "上個月|下個月|回到今天|日曆日期|活動標題|活動時間（選填）|新增活動|儲存活動|取消編輯|每週排程|匯入日曆|開啟日曆檔案|匯入活動",
+    });
+
+    section({
+        en: "Upcoming events|Upcoming|Export calendar|Export all events as an .ics file|No valid events to export.|Couldn’t export events. Try again.",
+        ar_SA: "الأحداث القادمة|القادمة|تصدير التقويم|تصدير جميع الأحداث كملف \u200e.ics|لا توجد أحداث صالحة للتصدير.|تعذّر تصدير الأحداث. حاول مرة أخرى.",
+        az: "Qarşıdakı tədbirlər|Qarşıda|Təqvimi ixrac et|Bütün tədbirləri .ics faylı kimi ixrac et|İxrac üçün uyğun tədbir yoxdur.|Tədbirləri ixrac etmək olmadı. Yenidən cəhd edin.",
+        bn: "আসন্ন ইভেন্ট|আসন্ন|ক্যালেন্ডার রপ্তানি করুন|সব ইভেন্ট .ics ফাইল হিসেবে রপ্তানি করুন|রপ্তানি করার মতো বৈধ ইভেন্ট নেই।|ইভেন্ট রপ্তানি করা যায়নি। আবার চেষ্টা করুন।",
+        cs: "Nadcházející události|Nadcházející|Exportovat kalendář|Exportovat všechny události do souboru .ics|Žádné platné události k exportu.|Události se nepodařilo exportovat. Zkuste to znovu.",
+        de: "Anstehende Termine|Demnächst|Kalender exportieren|Alle Termine als .ics-Datei exportieren|Keine gültigen Termine zum Exportieren.|Termine konnten nicht exportiert werden. Versuche es erneut.",
+        el: "Προσεχή συμβάντα|Προσεχώς|Εξαγωγή ημερολογίου|Εξαγωγή όλων των συμβάντων ως αρχείου .ics|Δεν υπάρχουν έγκυρα συμβάντα για εξαγωγή.|Η εξαγωγή των συμβάντων απέτυχε. Δοκιμάστε ξανά.",
+        es: "Próximos eventos|Próximos|Exportar calendario|Exportar todos los eventos a un archivo .ics|No hay eventos válidos para exportar.|No se pudieron exportar los eventos. Inténtalo de nuevo.",
+        fa: "رویدادهای پیش رو|پیش رو|خروجی گرفتن از تقویم|خروجی گرفتن از همهٔ رویدادها به‌صورت فایل \u200e.ics|رویداد معتبری برای خروجی گرفتن وجود ندارد.|خروجی گرفتن از رویدادها ممکن نشد. دوباره تلاش کنید.",
+        fr: "Événements à venir|À venir|Exporter le calendrier|Exporter tous les événements dans un fichier .ics|Aucun événement valide à exporter.|Impossible d’exporter les événements. Réessayez.",
+        hi: "आगामी इवेंट|आगामी|कैलेंडर निर्यात करें|सभी इवेंट को .ics फ़ाइल के रूप में निर्यात करें|निर्यात करने के लिए कोई मान्य इवेंट नहीं है।|इवेंट निर्यात नहीं हो सके। फिर से कोशिश करें।",
+        hu: "Közelgő események|Közelgő|Naptár exportálása|Az összes esemény exportálása .ics fájlba|Nincs exportálható érvényes esemény.|Nem sikerült exportálni az eseményeket. Próbáld újra.",
+        hy: "Առաջիկա իրադարձություններ|Առաջիկա|Արտահանել օրացույցը|Արտահանել բոլոր իրադարձությունները որպես .ics ֆայլ|Արտահանման համար վավեր իրադարձություններ չկան։|Չհաջողվեց արտահանել իրադարձությունները։ Կրկին փորձեք։",
+        idn: "Acara mendatang|Mendatang|Ekspor kalender|Ekspor semua acara sebagai file .ics|Tidak ada acara valid untuk diekspor.|Tidak dapat mengekspor acara. Coba lagi.",
+        it: "Eventi in programma|In arrivo|Esporta calendario|Esporta tutti gli eventi in un file .ics|Nessun evento valido da esportare.|Impossibile esportare gli eventi. Riprova.",
+        ja: "今後の予定|今後|カレンダーをエクスポート|すべての予定を .ics ファイルとしてエクスポート|エクスポートできる有効な予定がありません。|予定をエクスポートできませんでした。もう一度お試しください。",
+        ko: "예정된 일정|예정|캘린더 내보내기|모든 일정을 .ics 파일로 내보내기|내보낼 수 있는 유효한 일정이 없습니다.|일정을 내보내지 못했습니다. 다시 시도하세요.",
+        mr: "आगामी कार्यक्रम|आगामी|दिनदर्शिका निर्यात करा|सर्व कार्यक्रम .ics फाइल म्हणून निर्यात करा|निर्यात करण्यासाठी वैध कार्यक्रम नाहीत.|कार्यक्रम निर्यात करता आले नाहीत. पुन्हा प्रयत्न करा.",
+        ne: "आगामी कार्यक्रमहरू|आगामी|पात्रो निर्यात गर्नुहोस्|सबै कार्यक्रमहरू .ics फाइलका रूपमा निर्यात गर्नुहोस्|निर्यात गर्न मिल्ने मान्य कार्यक्रम छैनन्।|कार्यक्रमहरू निर्यात गर्न सकिएन। फेरि प्रयास गर्नुहोस्।",
+        pl: "Nadchodzące wydarzenia|Wkrótce|Eksportuj kalendarz|Eksportuj wszystkie wydarzenia do pliku .ics|Brak prawidłowych wydarzeń do wyeksportowania.|Nie udało się wyeksportować wydarzeń. Spróbuj ponownie.",
+        pt: "Próximos eventos|Próximos|Exportar calendário|Exportar todos os eventos como arquivo .ics|Não há eventos válidos para exportar.|Não foi possível exportar os eventos. Tente novamente.",
+        ru: "Предстоящие события|Скоро|Экспортировать календарь|Экспортировать все события в файл .ics|Нет подходящих событий для экспорта.|Не удалось экспортировать события. Повторите попытку.",
+        sl: "Prihajajoči dogodki|Kmalu|Izvozi koledar|Izvozi vse dogodke v datoteko .ics|Ni veljavnih dogodkov za izvoz.|Dogodkov ni bilo mogoče izvoziti. Poskusite znova.",
+        sv: "Kommande händelser|Kommande|Exportera kalender|Exportera alla händelser till en .ics-fil|Det finns inga giltiga händelser att exportera.|Det gick inte att exportera händelserna. Försök igen.",
+        ta: "வரவிருக்கும் நிகழ்வுகள்|வரவிருப்பவை|நாட்காட்டியை ஏற்றுமதி செய்|அனைத்து நிகழ்வுகளையும் .ics கோப்பாக ஏற்றுமதி செய்|ஏற்றுமதி செய்யச் செல்லுபடியாகும் நிகழ்வுகள் இல்லை.|நிகழ்வுகளை ஏற்றுமதி செய்ய முடியவில்லை. மீண்டும் முயலவும்.",
+        th: "กิจกรรมที่กำลังจะมาถึง|เร็ว ๆ นี้|ส่งออกปฏิทิน|ส่งออกกิจกรรมทั้งหมดเป็นไฟล์ .ics|ไม่มีกิจกรรมที่ส่งออกได้|ส่งออกกิจกรรมไม่ได้ โปรดลองอีกครั้ง",
+        tr: "Yaklaşan etkinlikler|Yaklaşan|Takvimi dışa aktar|Tüm etkinlikleri .ics dosyası olarak dışa aktar|Dışa aktarılacak geçerli etkinlik yok.|Etkinlikler dışa aktarılamadı. Tekrar deneyin.",
+        uk: "Майбутні події|Незабаром|Експортувати календар|Експортувати всі події у файл .ics|Немає дійсних подій для експорту.|Не вдалося експортувати події. Спробуйте ще раз.",
+        ur: "آنے والے ایونٹس|آئندہ|کیلنڈر برآمد کریں|تمام ایونٹس کو \u200e.ics فائل کے طور پر برآمد کریں|برآمد کرنے کے لیے کوئی درست ایونٹ نہیں ہے۔|ایونٹس برآمد نہیں ہو سکے۔ دوبارہ کوشش کریں۔",
+        uz: "Kelgusi tadbirlar|Tez orada|Taqvimni eksport qilish|Barcha tadbirlarni .ics fayli sifatida eksport qilish|Eksport qilish uchun yaroqli tadbirlar yo‘q.|Tadbirlarni eksport qilib bo‘lmadi. Qayta urinib ko‘ring.",
+        vi: "Sự kiện sắp tới|Sắp tới|Xuất lịch|Xuất tất cả sự kiện dưới dạng tệp .ics|Không có sự kiện hợp lệ để xuất.|Không thể xuất sự kiện. Hãy thử lại.",
+        zh: "即将到来的日程|近期|导出日历|将所有日程导出为 .ics 文件|没有可导出的有效日程。|无法导出日程，请重试。",
+        zh_TW: "即將到來的活動|近期|匯出日曆|將所有活動匯出為 .ics 檔案|沒有可匯出的有效活動。|無法匯出活動，請再試一次。",
     });
 
     section({

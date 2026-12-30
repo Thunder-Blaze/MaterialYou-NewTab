@@ -425,7 +425,7 @@ function tileSettings(id) {
     const later = button("Move later",() => { close(); move(id,index+1); });
     earlier.disabled = !index;
     later.disabled = index === draft.tiles.length-1;
-    body.append(row(earlier,later,button("Duplicate",() => addTile(next)),button(item.hidden ? "Show" : "Hide",() => {
+    body.append(row(earlier,later,button("Duplicate",() => addTiles([next])),button(item.hidden ? "Show" : "Hide",() => {
         close();
         edit(() => item.hidden = !item.hidden,id);
     }),button("Remove",() => {
@@ -472,28 +472,37 @@ function layoutSettings() {
         },"board-primary"));
 }
 
-function addTile(item) {
+function newCard(item) {
+    const card = {...structuredClone(item), id:crypto.randomUUID()};
+    if (item.type !== "code") return card;
+    // Only an exact library entry can bring a local script into a layout.
+    for (const pack of state.library) {
+        const slot = pack.tiles.indexOf(item);
+        if (slot < 0) continue;
+        const script = localScripts(pack)[slot];
+        if (script) card.localScript = script;
+        break;
+    }
+    return card;
+}
+
+function addTiles(items) {
+    if (!items.length) return;
+    if ((current()?.tiles.length ?? 0) + items.length > MAX_TILES) {
+        return failure("A dashboard can hold up to " + MAX_TILES + " widgets.");
+    }
     if (!draft) start(current());
     if (!draft) return;
-    if (draft.tiles.length >= MAX_TILES) return failure("This dashboard already has 32 widgets.");
-    const id = crypto.randomUUID();
+    const additions = items.map(newCard);
+    const first = additions[0].id;
     close();
-    const card = {...item,id};
-    if (item.type === "code") {
-        for (const pack of state.library) {
-            const slot = pack.tiles.indexOf(item);
-            if (slot < 0) continue;
-            const script = localScripts(pack)[slot];
-            if (script) card.localScript = script;
-            break;
-        }
-    }
-    edit(board => board.tiles.push(card),id);
-    cards.get(id).scrollIntoView({block:"nearest"});
+    edit(board => board.tiles.push(...additions),first);
+    cards.get(first).scrollIntoView({block:"nearest"});
 }
 
 function gallery() {
-    browse(addTile,draft ? null : dashboards,state.library,() => studio(undefined,gallery));
+    const capacity = MAX_TILES - (current()?.tiles.length ?? 0);
+    browse(addTiles,draft ? null : dashboards,state.library,() => studio(undefined,gallery),capacity);
 }
 
 // Albums outlive a frame. Only list them on request, and only reattach a
@@ -601,21 +610,11 @@ async function discover() {
     }
 }
 
-function appendPack(pack) {
-    if (!draft) start(current());
-    if (!draft) return;
-    if (draft.tiles.length + pack.tiles.length > MAX_TILES) return failure("A dashboard can hold up to 32 widgets.");
-    const {tiles} = installLocal(pack);
-    close();
-    edit(board => board.tiles.push(...tiles),tiles[0].id);
-    cards.get(tiles[0].id)?.scrollIntoView({block:"nearest"});
-}
-
 function inspect(pack,index,back = dashboards) {
     const actions = [];
     const classic = input("checkbox",pack.search && pack.tiles.length > 0);
     if (!draft) actions.push(action("grid","Create dashboard",() => usePack(pack,classic.checked),"board-primary"));
-    if (current() && pack.tiles.length) actions.push(action("plus","Add to dashboard",() => appendPack(pack),draft ? "board-primary":""));
+    if (current() && pack.tiles.length) actions.push(action("plus","Add to dashboard",() => addTiles(pack.tiles),draft ? "board-primary":""));
     actions.push(action("custom","Remix",() => studio(pack,() => inspect(pack,index,back))));
     if (index !== undefined) {
         if (!draft) actions.push(button("Uninstall pack",() => {

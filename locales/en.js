@@ -19,6 +19,8 @@ const en = {
     "disableSettingHint": "Turn off {setting} first.",
     "eitherSettingHint": "{first} or {second}",
     "classicWidgetsTitle": "Classic widgets",
+    "copyAnswer": "Copy",
+    "copiedAnswer": "Copied",
     "weatherSetup": "Set up weather",
     "meteoTitle": "Use Open-Meteo",
     "meteoHint": "Get a local forecast without an API key.",

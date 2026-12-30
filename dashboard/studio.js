@@ -49,7 +49,10 @@ const paths = {
     preview: "M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
     hide: "m3 3 18 18M9 5q8-2 13 7l-3 4M6 7l-4 5q5 8 13 7",
     desktop: "M3 4h18v13H3zM8 21h8m-4-4v4",
+    tablet: "M3 5h18v14H3zM18 11v2",
     phone: "M6 2h12v20H6zM11 18h2",
+    light: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+    dark: "M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z",
     layout: "M3 4h18v16H3zM3 10h18M11 10v10",
     run: "M7 4v16l13-8Z",
     reset: "M4 11a8 8 0 1 1 2 7M4 5v6h6",
@@ -376,7 +379,7 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
     let part = 0;
     let inspectorTab = index < 0 ? "layout" : "widget";
     const narrow = matchMedia("(max-width: 580px)");
-    let device = narrow.matches ? "phone" : "desktop", preview = false;
+    let device = narrow.matches ? "phone" : "desktop", chosenWidth = false, preview = false;
     let revision = 0, editing, lastDraft, messageTimer;
     const undo = [], redo = [];
     const selected = () => pack.tiles[index];
@@ -726,27 +729,56 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
         group("st-search", icon("search"), search), browse.bar, group("st-create-buttons", createButton, codeButton), templates);
 
     const stage = group("st-stage");
+    stage.id = "studio-stage";
+    stage.role = "tabpanel";
+    stage.tabIndex = 0;
     const page = group("st-page");
     const board = group("st-board");
     const count = el("span");
     const zoom = el("span");
     const undoButton = tool("Undo", "undo", () => travel(undo, redo));
     const redoButton = tool("Redo", "redo", () => travel(redo, undo));
-    const devices = tabBar("Preview width", [["desktop","Desktop","desktop"], ["phone","Phone","phone"]], device, key => {
+    const devices = tabBar("Preview width", [
+        ["desktop","Desktop","desktop"], ["tablet","Tablet","tablet"], ["phone","Phone","phone"]
+    ], device, key => {
+        chosenWidth = true;
+        if (key === device) return;
         device = key;
         paint();
         reveal();
     });
+    for (const tab of devices.bar.children) {
+        tab.id = "studio-" + tab.value;
+        tab.title = tab.textContent;
+        tab.setAttribute("aria-controls", stage.id);
+    }
     narrow.addEventListener("change", () => {
+        if (chosenWidth) return;
         device = narrow.matches ? "phone" : "desktop";
         devices.select(device);
         paint();
         reveal();
     }, {signal: life.signal});
+    // Keep these choices on the preview, outside the pack and its undo history.
+    const theme = labeled(el("select"), "Preview theme");
+    theme.title = "Preview theme";
+    for (const value of ["Current", "Light", "Dark"]) theme.add(new Option(value, value.toLowerCase()));
+    const palette = group("st-theme", icon("palette"), theme, icon("down"));
+    theme.onchange = () => {
+        const current = theme.value === "current";
+        if (current) delete canvas.dataset.previewTheme;
+        else canvas.dataset.previewTheme = theme.value;
+        palette.firstElementChild.replaceWith(icon(current ? "palette" : theme.value));
+        // Only sandboxed documents need a new copy of the resolved colors.
+        for (const [item, {root}] of codeSamples) renderStatic(item, root);
+    };
     const expand = button("Preview", "preview", togglePreview, "st-preview");
+    expand.title = "Preview";
+    expand.dataset.boardI18n = "";
     const history = group("st-history", undoButton, redoButton);
-    const toolbar = group("st-toolbar", history, devices.bar, expand);
+    const toolbar = group("st-toolbar", history, devices.bar, palette, expand);
     const footer = group("st-footer", count, el("span", "", "Sample data"), zoom);
+    zoom.title = "Grid width and preview scale";
     stage.append(page);
     canvas.append(toolbar, stage, footer);
     let naturalWidth = 0;
@@ -754,7 +786,7 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
         if (!stage.clientWidth || !naturalWidth) return;
         const scale = Math.max(.1, Math.min(1, (stage.clientWidth - 44) / naturalWidth));
         page.style.zoom = scale;
-        zoom.textContent = Math.round(scale * 100) + "%";
+        zoom.textContent = board.style.width + " · " + Math.round(scale * 100) + "%";
     }
     const sizeObserver = new ResizeObserver(fit);
     sizeObserver.observe(stage);
@@ -764,6 +796,7 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
         message.hidden = true;
         dialog.classList.toggle("st-presenting", preview);
         const label = preview ? "Back to editor" : "Preview";
+        expand.title = label;
         expand.replaceChildren(icon(preview ? "back" : "preview"), el("span", "", label));
         history.hidden = preview;
         switchPanel("canvas");
@@ -804,16 +837,16 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
     }
 
     function clearSamples() {
-        for (const stop of codeSamples.values()) stop();
+        for (const {stop} of codeSamples.values()) stop();
         codeSamples.clear();
         previewLife?.abort();
     }
 
     // The renderer reads theme colors and font from the connected root.
     function renderStatic(item, root) {
-        codeSamples.get(item)?.();
+        codeSamples.get(item)?.stop();
         const stop = renderCode(root, item.markup, {signal: previewLife.signal, javascript: "", preview: true});
-        codeSamples.set(item, stop);
+        codeSamples.set(item, {root, stop});
     }
 
     // Reuse the renderer root on keystrokes so unrelated clocks and cards keep
@@ -887,9 +920,11 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
         previewLife = new AbortController();
         const visible = pack.tiles.filter(t => !preview || !t.hidden);
         const span = visible.reduce((n, t) => n + t.width, 0);
-        const columns = device === "phone" ? 1 : Math.min(4, Math.max(1, span));
-        const gridWidth = device === "phone" ? 352 : Math.min(1216, columns * 380);
-        naturalWidth = device === "desktop" && pack.search ? Math.max(gridWidth, 680) : gridWidth;
+        const [limit, width] = {desktop: [4, 1216], tablet: [2, 692], phone: [1, 352]}[device];
+        const columns = Math.min(limit, Math.max(1, span));
+        const gridWidth = Math.min(width, columns * 380);
+        naturalWidth = device !== "phone" && pack.search ? Math.max(gridWidth, 680) : gridWidth;
+        stage.setAttribute("aria-labelledby", "studio-" + device);
         page.style.width = naturalWidth + "px";
         page.style.setProperty("--st-gap", pack.gap + "px");
         board.style.width = gridWidth + "px";
@@ -1144,6 +1179,7 @@ export function openStudio({pack: source, scripts, onInstall, onBack}) {
     // start the local script, in a separate preview with its own lifetime.
     function runCodePreview(item, javascript) {
         const output = group("st-code-output st-code-preview");
+        if (canvas.dataset.previewTheme) output.dataset.previewTheme = canvas.dataset.previewTheme;
         const card = board.children[index].querySelector(".st-content");
         output.style.width = (card.clientWidth || 342 * item.width) + "px";
         output.style.height = (card.clientHeight || 256 * item.height) + "px";

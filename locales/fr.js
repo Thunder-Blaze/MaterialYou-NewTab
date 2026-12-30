@@ -19,6 +19,8 @@ const fr = {
     "disableSettingHint": "Désactivez d’abord {setting}.",
     "eitherSettingHint": "{first} ou {second}",
     "classicWidgetsTitle": "Widgets de Classic",
+    "copyAnswer": "Copier",
+    "copiedAnswer": "Copié",
     "weatherSetup": "Configurer la météo",
     "meteoTitle": "Utiliser Open-Meteo",
     "meteoHint": "Obtenez les prévisions locales sans clé API.",

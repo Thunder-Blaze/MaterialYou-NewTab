@@ -265,8 +265,9 @@ function setupWeather() {
     });
 
 
-    let activeIndex = -1; // Track keyboard navigation index
-    let suggestions = []; // Store fetched location suggestions
+    let activeIndex = -1;
+    let suggestions = [];
+    let suggestTimer, suggestRequest;
 
     // Hide/show browser autocomplete based on suggestion state
     function toggleAutocomplete() {
@@ -277,35 +278,38 @@ function setupWeather() {
         }
     }
 
-    // Fetch location suggestions from weatherAPI
-    async function fetchLocationSuggestions(query) {
+    // Only the last query can own the suggestion list. Keep partial text
+    // local while typing or when the provider or permissions change.
+    function fetchLocationSuggestions(query) {
+        clearTimeout(suggestTimer);
+        suggestRequest?.abort();
+        activeIndex = -1;
+        suggestions = [];
+        locationSuggestions.style.display = "none";
+        toggleAutocomplete();
+        if (query.trim().length < 3 || usingMeteo()) return;
+        suggestTimer = setTimeout(() => requestLocations(query), 220);
+    }
+
+    async function requestLocations(query) {
         const key = localStorage.getItem("weatherApiKey")?.trim();
-        if (!weatherEnabled() || usingMeteo() || !key || query.length < 3) {
-            suggestions = [];
-            locationSuggestions.style.display = "none";
-            toggleAutocomplete();
-            return;
-        }
+        if (!weatherEnabled() || usingMeteo() || !key || weatherController?.signal.aborted ||
+            document.activeElement !== userLocInput || userLocInput.value !== query) return;
 
+        suggestRequest = new AbortController();
+        const signal = AbortSignal.any([suggestRequest.signal, weatherController.signal, AbortSignal.timeout(6000)]);
         try {
-            const { signal } = weatherController;
-            const response = await fetch(`https://api.weatherapi.com/v1/search.json?key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}`, { signal });
+            const params = new URLSearchParams({key, q:query.trim()});
+            const response = await fetch("https://api.weatherapi.com/v1/search.json?" + params,
+                {signal, credentials:"omit", referrerPolicy:"no-referrer"});
+            if (!response.ok) return;
             const locations = await response.json();
-            if (signal.aborted || !weatherEnabled()) return;
+            if (signal.aborted || !weatherEnabled() || usingMeteo() ||
+                document.activeElement !== userLocInput || userLocInput.value !== query) return;
             suggestions = Array.isArray(locations) ? locations : [];
-
-            if (suggestions.length > 0) {
-                displaySuggestions(suggestions);
-                toggleAutocomplete();
-            } else {
-                locationSuggestions.style.display = "none";
-                toggleAutocomplete();
-            }
-        } catch (error) {
-            if (error.name === "AbortError") return;
-            suggestions = [];
+            if (suggestions.length) displaySuggestions(suggestions);
             toggleAutocomplete();
-        }
+        } catch { /* A typed location can still be saved without suggestions. */ }
     }
 
     // Display location suggestions in the dropdown
@@ -453,41 +457,30 @@ function setupWeather() {
         const useGPS = localStorage.getItem("useGPS") === "true";
         gpsToggle.checked = useGPS;
         locationCont.classList.toggle("inactive", useGPS);
-        let currentUserLocation = localStorage.getItem("weatherLocation")?.trim();
-        let city;
-        try {
-            if (useGPS) currentUserLocation = await fetchGPSLocation();
-            // getCurrentPosition itself cannot be aborted.
-            if (signal.aborted || !weatherEnabled() || hideWeatherCheckbox.checked) return;
-
-            if (!currentUserLocation) {
-                // Fallback to IP-based location if no manual input
-                const ipInfo = "https://ipinfo.io/json";
-                const locationData = await fetch(ipInfo, {
-                    signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]),
-                    credentials: "omit", referrerPolicy: "no-referrer"
-                });
-                const ipLocation = await locationData.json();
-                currentUserLocation = ipLocation.loc || "auto:ip";
-                city = typeof ipLocation.city === "string" ? ipLocation.city : undefined;
-            }
-
-        } catch (error) {
-            if (signal.aborted) return;
-            console.warn("Unable to retrieve IP-based location:", error);
-            currentUserLocation = "auto:ip";
-        }
+        const location = useGPS ? await fetchGPSLocation() : localStorage.getItem("weatherLocation")?.trim();
+        // getCurrentPosition itself cannot be aborted.
         if (signal.aborted || !weatherEnabled() || meteo !== usingMeteo()) return;
-        if (meteo) {
-            if (currentUserLocation === "auto:ip") return publishWeather("unavailable", undefined, "weatherCityError");
-            // Round both detected and manually entered coordinates to town scale.
-            const pair = currentUserLocation.split(",").map(value => value.trim());
-            if (pair.length === 2 && pair.every(value => value && Number.isFinite(Number(value)))) {
-                currentUserLocation = pair.map(value => Number(value).toFixed(1)).join(",");
-            }
-        }
-        await fetchWeather(currentUserLocation, {signal, apiKey, meteo, city});
+        await fetchWeather(location, {signal, apiKey, meteo});
     };
+
+    async function approximateLocation(signal) {
+        try {
+            const response = await fetch("https://ipinfo.io/json", {
+                signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]),
+                credentials: "omit", referrerPolicy: "no-referrer"
+            });
+            if (response.ok) {
+                const {loc, city} = await response.json();
+                if (typeof loc === "string" && /^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(loc)) {
+                    return {location:loc, city:typeof city === "string" ? city : undefined};
+                }
+            }
+        } catch {
+            signal.throwIfAborted();
+        }
+        // WeatherAPI recognizes auto:ip. Open-Meteo will ask for a city.
+        return {location:"auto:ip"};
+    }
 
     async function weatherApiForecast(location, key, signal) {
         const query = new URLSearchParams({
@@ -511,20 +504,30 @@ function setupWeather() {
     }
 
     // Fetch weather data based on a location
-    async function fetchWeather(currentUserLocation, {signal, apiKey, meteo, city}) {
+    async function fetchWeather(currentUserLocation, {signal, apiKey, meteo}) {
         try {
-            const cacheLocation = JSON.stringify([meteo ? "meteo" : "weatherapi", currentUserLocation]);
+            // A new tab with a fresh automatic forecast needs no IP lookup.
+            // Manual and GPS queries must still match the requested location.
+            const cacheLocation = JSON.stringify([meteo ? "meteo" : "weatherapi", currentUserLocation || null]);
             const retentionTime = meteo ? 960000 : 435000;
             let parsedData = await weatherCache.read(cacheLocation, currentLanguage, retentionTime);
-            if (signal.aborted || !weatherEnabled() || hideWeatherCheckbox.checked) return;
+            if (signal.aborted || !weatherEnabled() || hideWeatherCheckbox.checked || meteo !== usingMeteo()) return;
 
             if (!parsedData) {
-                if (meteo !== usingMeteo()) return;
+                // The adapter and its vocabulary are only needed on an
+                // approved cache miss. Recheck the grant after loading it.
+                if (meteo) {
+                    await import("./open-meteo.js");
+                    if (signal.aborted || !weatherEnabled() || !usingMeteo()) return;
+                }
+                const {location, city} = currentUserLocation
+                    ? {location:currentUserLocation} : await approximateLocation(signal);
+                if (signal.aborted || !weatherEnabled() || meteo !== usingMeteo()) return;
                 const timeout = AbortSignal.any([signal, AbortSignal.timeout(12000)]);
                 const payload = meteo
-                    ? await openMeteoForecast({location: currentUserLocation, city, language: currentLanguage,
+                    ? await openMeteoForecast({location, city, language: currentLanguage,
                         signal: timeout, consent: usingMeteo()})
-                    : await weatherApiForecast(currentUserLocation, apiKey, timeout);
+                    : await weatherApiForecast(location, apiKey, timeout);
                 if (signal.aborted || !weatherEnabled() || meteo !== usingMeteo()) return;
                 parsedData = filterWeatherData(payload);
                 weatherCache.write(cacheLocation, currentLanguage, parsedData);
@@ -723,7 +726,7 @@ function filterWeatherData({ location, current, forecast }) {
         time_epoch: item.time_epoch, time: item.time,
         temp_c: item.temp_c, temp_f: item.temp_f,
         chance_of_rain: item.chance_of_rain,
-        condition: item.condition?.text
+        condition: item.condition?.text ? {text: item.condition.text, icon: item.condition.icon} : undefined
     })) : [];
     return {
         location: { name: location.name, tz_id: location.tz_id },

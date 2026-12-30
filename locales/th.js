@@ -19,6 +19,8 @@ const th = {
     "disableSettingHint": "ปิด {setting} ก่อน",
     "eitherSettingHint": "{first} หรือ {second}",
     "classicWidgetsTitle": "วิดเจ็ตใน Classic",
+    "copyAnswer": "คัดลอก",
+    "copiedAnswer": "คัดลอกแล้ว",
     "weatherSetup": "ตั้งค่าสภาพอากาศ",
     "meteoTitle": "ใช้ Open-Meteo",
     "meteoHint": "ดูพยากรณ์อากาศในพื้นที่โดยไม่ต้องใช้คีย์ API",

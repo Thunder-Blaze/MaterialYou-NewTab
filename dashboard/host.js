@@ -85,7 +85,7 @@ class DashboardWidget extends HTMLElement {
             this.setAttribute("aria-busy","true");
             const module = await catalog.get(type).load();
             if (signal.aborted) return;
-            await module.mount({id, root, read, write, signal, entries: structuredClone(this.entries),
+            await module.mount({id, root, read, write, signal, initialDate: this.initialDate, entries: structuredClone(this.entries),
                 design: structuredClone(this.design),
                 markup: structuredClone(this.markup), javascript: this.javascript,
                 locale: document.documentElement.lang || "en"});

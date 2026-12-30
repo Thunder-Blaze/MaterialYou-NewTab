@@ -19,6 +19,8 @@ const hi = {
     "disableSettingHint": "पहले {setting} बंद करें।",
     "eitherSettingHint": "{first} या {second}",
     "classicWidgetsTitle": "Classic के विजेट",
+    "copyAnswer": "कॉपी करें",
+    "copiedAnswer": "कॉपी किया गया",
     "weatherSetup": "मौसम सेट करें",
     "meteoTitle": "Open-Meteo का उपयोग करें",
     "meteoHint": "बिना API कुंजी के स्थानीय मौसम का पूर्वानुमान पाएँ।",

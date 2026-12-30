@@ -1,10 +1,14 @@
 # Using the widget dashboard
 
-Click the round **Settings** button. Open **Widget gallery** to add a single card or **Widgets and dashboards** to select a starting layout. A preview lists the cards and their data requirements. **Create dashboard** adds a new dashboard and selects it. Return to **Settings → Widgets and dashboards → Classic** to switch back. Changing dashboards leaves your saved cards intact.
+Click the round **Settings** button. Open **Widget gallery** to add one or more cards or **Widgets and dashboards** to select a starting layout. A preview lists the cards and their data requirements. **Create dashboard** adds a new dashboard and selects it. Return to **Settings → Widgets and dashboards → Classic** to switch back. Changing dashboards leaves your saved cards intact.
+
+Choose **Select multiple** to build a layout from several cards at once. Selecting a card adds it to the list at the top. The list follows your selection order and survives changes to search or category. Select a name in the list to remove it. **Add** places all selected cards in the editor. **Undo** removes them together. Choose **Save** to keep the layout.
 
 Use the star on a card to save it to **Favorites**. Gallery search matches translated names as well as English names. To make your own card, open [Widget Studio](studio.md). You can also [browse ten ready-to-use packs](community.md) or remix an installed pack.
 
 ## Classic widgets
+
+Until weather is set up, the local week view highlights today. Select another day to open that date in Classic’s calendar, even if you’ve hidden the bottom row. Use the arrow keys to move between dates, Home and End to reach the edges of the week, and Enter to open a date.
 
 Open **Settings → Classic widgets**. Check the cards you want to see, or uncheck all five to remove the row. These choices apply only to Classic and sync across open tabs in the same browser profile.
 
@@ -12,7 +16,7 @@ Open **Settings → Classic widgets**. Check the cards you want to see, or unche
 | --- | --- | --- |
 | Today | Completed count and progress. Task titles stay inside the list. | Add, pin, complete or edit shared tasks. |
 | Focus timer | Start, pause or resume without opening the card. | Set focus and break lengths, reset the clock or switch phases. |
-| Quick notes | The first line of the saved note is visible on the new tab. | Write, pin and switch between notes. |
+| Quick notes | The first line of the saved note is visible on the new tab. | Write, pin, search or download notes as plain text. |
 | Calendar | Today's date in the selected language. | Plan events, add weekly dates or import a calendar. |
 | Year progress | The portion of this year that has passed. | Check the current month and year together. |
 
@@ -36,7 +40,7 @@ The analog clock greets you in the current language. Select the greeting to edit
 
 Keep **Original clock and weather** selected to show the familiar clock, greeting and weather above your cards. Dedicated clock or weather cards take the place of their original counterpart. This preference belongs to your dashboard and is excluded from shared packs. The search field, search engine row and shortcut bar have separate visibility controls. Use the **Search With** button to switch between web engines and site search. Small screens retain the dropdown. To see the original shortcut bar, also enable it in Settings. Hiding weather in Settings takes precedence.
 
-**Weather setup** opens **Settings → Weather**. To use forecasts without a key, enable **Use Open-Meteo** and approve the location prompt. You can save a city before enabling the switch. Otherwise IPinfo estimates your location, or Skylight uses GPS if you enabled it. Skylight rounds coordinates to one decimal place before sending them to Open-Meteo. Forecast data comes from [Open-Meteo](https://open-meteo.com/) and city search uses [GeoNames](https://www.geonames.org/). Open-Meteo condition labels are in English. This integration uses the [free non-commercial service](https://open-meteo.com/en/terms).
+**Set up weather** opens **Settings → Weather**. To use forecasts without a key, enable **Use Open-Meteo** and approve the location prompt. You can save a city before enabling the switch. Otherwise IPinfo estimates your location, or Skylight uses GPS if you enabled it. Skylight rounds coordinates to one decimal place before sending them to Open-Meteo. Forecast data comes from [Open-Meteo](https://open-meteo.com/) and city search uses [GeoNames](https://www.geonames.org/). This integration uses the [free non-commercial service](https://open-meteo.com/en/terms).
 
 For WeatherAPI, leave Open-Meteo off and [add your own key](Get_WeatherAPI_Key.html). Turning off Open-Meteo clears its cached forecast and turns off GPS. An existing WeatherAPI key is retained. **Try again** retries a temporary failure without reloading your tab.
 
@@ -81,9 +85,15 @@ Connected cards require the provider to allow the request. Use public HTTPS feed
 - **Breathing** guides a four-second inhale and six-second exhale. Choose a one-, two-, three- or five-minute session. The duration is saved. An active session stays in its tab. Reduced-motion mode keeps the cues without the expanding animation.
 - **Water tracker** counts glasses toward a goal you choose. Use **Undo** to remove the last glass. Local midnight resets the count and keeps your goal.
 
+### Find a note
+
+Open **Quick notes** and select the magnifier or press **Ctrl/⌘+F** while the notebook has focus. Search looks through each note’s title and text. Use the arrow keys and Enter to open a match. Escape returns to the editor. The download button saves the current editor text, even if browser storage is full.
+
 ### Plan a week or import a calendar
 
 Select a date, enter a title and optionally a local time. Choose **Weekly × 4** to make four independently editable dates. The first date counts as the first week.
+
+**Upcoming** shows up to three events after the selected date. Pick an event to jump to its day. **Export calendar** downloads the saved events as an iCalendar (`.ics`) file with local times and all-day dates. Weekly entries are independent occurrences so edits and deletions are preserved.
 
 Open **Import calendar** and choose an iCalendar file of up to 1 MB and 1,000 events. Review the count before choosing **Import events**. Only titles and single start dates or times are copied. UTC times are converted to device time on import. Floating local times and all-day dates retain their values. Recurrence rules, named time zones, cancelled entries and unsupported formats are skipped. The importer ignores alarms, attachments, links, descriptions and event duration. Importing the same date, time and title again skips duplicates. No calendar account is connected.
 

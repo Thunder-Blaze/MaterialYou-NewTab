@@ -16,6 +16,7 @@ export interface WidgetContext<T = unknown> {
     readonly root: HTMLElement;
     readonly signal: AbortSignal;
     readonly locale: string;
+    readonly initialDate?: Date;
     readonly id: string;
     readonly entries: readonly (readonly string[])[] | undefined;
     readonly design: WidgetDesign | undefined;

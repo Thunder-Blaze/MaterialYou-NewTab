@@ -227,6 +227,101 @@ def check_notes(browser):
         assert stored(page, "widget:personal") is None
 
 
+def check_note_search(browser):
+    with session(browser) as context:
+        page = open_page(context)
+        notes = mount(page, "notes", width=188)
+        text = notes.get_by_role("textbox", name="Note text")
+        search = notes.get_by_role("searchbox", name="Search notes")
+        results = notes.locator(".results button")
+        button(notes, "Search notes").click()
+        expect(search).to_be_focused()
+        expect(notes.get_by_text("No notes yet")).to_be_visible()
+        search.press("Escape")
+        expect(text).to_be_focused()
+        expect(button(notes, "Download note as text")).to_be_disabled()
+        assert stored(page, "widget:notes") is None
+
+        first = "Packing list\n" + "Extra layers " * 12 + "Café <b>map</b>"
+        text.fill(first)
+        button(notes, "Pin").click()
+        button(notes, "New note").click()
+        text.fill("Café stops\nMonday")
+        before = stored(page, "widget:notes")
+        text.press("Control+f")
+        expect(search).to_be_focused()
+        search.fill("  CAFÉ  ")
+        expect(results).to_have_count(2)
+        expect(results.first).to_contain_text("★ Packing list")
+        expect(results.first).to_contain_text("Café <b>map</b>")
+        expect(notes.locator(".results b")).to_have_count(0)
+        expect(results.last).to_have_attribute("aria-current", "true")
+        fits(notes)
+        search.press("ArrowDown")
+        expect(results.first).to_be_focused()
+        page.keyboard.press("ArrowDown")
+        expect(results.last).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(text).to_have_value("Café stops\nMonday")
+        assert stored(page, "widget:notes") == before
+
+        button(notes, "Search notes").click()
+        expect(search).to_have_value("")
+        search.fill("absent")
+        expect(notes.get_by_text("No matching notes")).to_be_visible()
+        search.press("Enter")
+        expect(search).to_be_focused()
+        button(notes, "Clear search").click()
+        expect(search).to_be_focused()
+        expect(search).to_have_value("")
+        expect(results).to_have_count(2)
+        search.fill("map")
+        search.press("Enter")
+        expect(text).to_be_focused()
+        expect(text).to_have_value(first)
+        expect(notes.locator("option:checked")).to_have_text("★ Packing list")
+        expect(notes.locator("option")).to_have_count(2)
+        expect(button(notes, "Unpin")).to_be_visible()
+
+
+def check_note_draft(browser):
+    with session(browser) as context:
+        page = open_page(context)
+        notes = mount(page, "notes")
+        text = notes.get_by_role("textbox")
+        text.fill("Stored note")
+        saved = stored(page, "widget:notes")
+        button(notes, "New note").click()
+        picker = notes.get_by_role("combobox", name="Choose note")
+        draft_id = picker.input_value()
+        page.evaluate("window.failWrites = true")
+        draft = "Plan: A/B?\n  café & tea\n"
+        text.fill(draft)
+        picker.select_option(label="Stored note")
+        expect(picker).to_have_value(draft_id)
+        expect(text).to_have_value(draft)
+        text.press("Control+f")
+        search = notes.get_by_role("searchbox")
+        search.fill("tea")
+        expect(notes.locator(".results button")).to_have_count(1)
+        search.fill("stored")
+        notes.locator(".results strong").click()
+        expect(text).to_be_focused()
+        expect(text).to_have_value(draft)
+        expect(notes.get_by_role("status")).to_contain_text("Couldn’t save")
+        expect(button(notes, "Retry save")).to_be_visible()
+        with page.expect_download() as pending:
+            button(notes, "Download note as text").click()
+        download = pending.value
+        assert download.suggested_filename == "Note - Plan- A-B-.txt"
+        assert download.path().read_bytes() == draft.encode("utf-8")
+        assert stored(page, "widget:notes") == saved
+        expect(notes.get_by_role("status")).to_contain_text("Couldn’t save")
+        page.evaluate("window.failWrites = false")
+        button(notes, "Retry save").click()
+        assert [item["text"] for item in stored(page, "widget:notes")["notes"]] == [draft, "Stored note"]
+
+
 def check_calendar(browser):
     # It is already February in UTC, but the local calendar is still January.
     with session(browser, "2024-02-01T02:00:00+00:00") as context:
@@ -392,7 +487,8 @@ if __name__ == "__main__":
                 continue
             browser = engine.launch()
             try:
-                for check in (check_today, check_rollover, check_notes, check_calendar, check_habits, check_kanban, check_host):
+                for check in (check_today, check_rollover, check_notes, check_note_search, check_note_draft,
+                              check_calendar, check_habits, check_kanban, check_host):
                     check(browser)
                     print(engine.name, check.__name__, "passed", flush=True)
             finally:

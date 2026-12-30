@@ -112,6 +112,46 @@ def check_editor(browser):
     page.close()
 
 
+def check_gallery_selection(browser):
+    page, queries, errors = open_page(browser, width=360, height=740)
+    page.emulate_media(reduced_motion="reduce")
+    page.locator("#menuButton").click()
+    page.locator("#openGallery").click()
+    dialog = page.locator("#boardDialog")
+    search = dialog.get_by_role("searchbox")
+    click(page, "Select multiple")
+    search.fill("notes pin")
+    notes = dialog.get_by_role("checkbox", name="Quick notes")
+    notes.press("Space")
+    expect(notes).to_be_checked()
+    search.fill("nothing-found")
+    click(page, "Clear filters")
+    expect(notes).to_be_checked()
+    dialog.get_by_role("combobox").select_option("Personal")
+    search.fill("sketch")
+    dialog.get_by_role("checkbox", name="Sketchpad").check()
+    click(page, "Remove · Quick notes")
+    dialog.get_by_role("combobox").select_option("Productivity")
+    search.fill("notes")
+    notes.check()
+    for width in (320, 390, 768, 1440):
+        page.set_viewport_size({"width": width, "height": 740})
+        assert dialog.evaluate("d => d.scrollWidth <= d.clientWidth + 1")
+    expect(dialog.locator(".gallery-count")).to_have_text("2 / 32")
+    assert not page.evaluate("localStorage.getItem('mynt.dashboard.v1')")
+    dialog.locator(".gallery-filter .board-primary:visible").click()
+    expect(page.locator("#widgetGrid .widget-card")).to_have_count(2)
+    click(page,"Undo")
+    expect(page.locator("#widgetGrid .widget-card")).to_have_count(0)
+    click(page,"Redo")
+    click(page,"Save")
+    tiles = state(page)["boards"][0]["tiles"]
+    assert [tile["type"] for tile in tiles] == ["sketch", "notes"]
+    assert tiles[0]["id"] != tiles[1]["id"]
+    assert not errors and not queries, (errors, queries)
+    page.close()
+
+
 def check_catalog(browser):
     page, queries, errors = open_page(browser,width=390,height=760)
     console_errors = []
@@ -375,7 +415,7 @@ if __name__ == "__main__":
         for engine in [p.chromium,p.firefox]:
             browser = engine.launch()
             try:
-                for check in [check_editor,check_catalog,check_disabled_weather,check_packs_and_drag,
+                for check in [check_editor,check_gallery_selection,check_catalog,check_disabled_weather,check_packs_and_drag,
                               check_recovery,check_schedule,check_conflicting_edits,check_failures,check_long_board,
                               check_reading_pack]:
                     check(browser)

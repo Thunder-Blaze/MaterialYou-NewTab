@@ -19,6 +19,8 @@ const idn = {
     "disableSettingHint": "Nonaktifkan {setting} terlebih dahulu.",
     "eitherSettingHint": "{first} atau {second}",
     "classicWidgetsTitle": "Widget Classic",
+    "copyAnswer": "Salin",
+    "copiedAnswer": "Disalin",
     "weatherSetup": "Atur cuaca",
     "meteoTitle": "Gunakan Open-Meteo",
     "meteoHint": "Dapatkan prakiraan cuaca setempat tanpa kunci API.",

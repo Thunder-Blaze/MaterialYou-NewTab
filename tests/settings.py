@@ -138,6 +138,107 @@ def check_navigation(browser):
     page.close()
 
 
+def check_finder(browser):
+    page, queries, errors = open_page(browser)
+    page.emulate_media(reduced_motion="reduce")
+    open_settings(page)
+    search = page.locator("#settingsSearch")
+    results = page.locator("#settingsResults")
+    options = results.get_by_role("option")
+    selected = results.get_by_role("option", selected=True)
+    page.evaluate("""() => {
+        userAPI.value = userLoc.value = userproxy.value = 'private-field-value';
+        activeBoard.textContent = 'private-board-name';
+    }""")
+    for query, first in (
+        ("suggestions SEARCH", "Search Suggestions"),
+        ("clock format", "12-Hour Format"),
+        ("weather api key", "Enter your WeatherAPI key"),
+        ("theme", "Appearance"),
+        ("time", "Clock"),
+        ("autocomplete", "Search Suggestions"),
+        ("night-mode", "Dark"),
+        ("ai", "AI Tools"),
+    ):
+        search.fill(query)
+        expect(selected.locator("span")).to_have_text(first)
+        expect(search).to_have_attribute("aria-activedescendant", options.first.get_attribute("id"))
+    expect(options).to_have_count(3)
+    page.keyboard.press("PageDown")
+    expect(options.last).to_have_attribute("aria-selected", "true")
+    page.keyboard.press("PageUp")
+    expect(options.first).to_have_attribute("aria-selected", "true")
+    for query in ("private-field-value", "private-board-name"):
+        search.fill(query)
+        expect(results).to_be_hidden()
+        expect(options).to_have_count(0)
+        expect(search).to_have_attribute("aria-expanded", "false")
+        assert not search.get_attribute("aria-activedescendant")
+    page.keyboard.press("Tab")
+    expect(page.locator(".settingsEmpty button")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(search).to_be_focused()
+    expect(search).to_have_value("")
+    expect(options).to_have_count(7)
+    original_theme = page.evaluate("localStorage.selectedTheme")
+    jump(page, "mode night")
+    expect(page.locator("#darkThemed")).to_be_focused()
+    assert page.evaluate("localStorage.selectedTheme") == original_theme
+    jump(page, "notes quick")
+    expect(page.locator("#classicWidgetOptions").get_by_label("Quick notes")).to_be_focused()
+    assert not queries and not errors, (queries, errors)
+    page.close()
+
+
+def check_finder_prerequisites(browser):
+    page, queries, errors = open_page(browser, settings={"hideClockVisible": "true"})
+    page.emulate_media(reduced_motion="reduce")
+    open_settings(page)
+    search = page.locator("#settingsSearch")
+    selected = page.locator("#settingsResults").get_by_role("option", selected=True)
+    for query, message, control in (
+        ("visited count", "Turn on Most Visited first.", "#mostVisitedCheckbox"),
+        ("fallback proxy", "Turn on Search Suggestions first.", "#searchsuggestionscheckbox"),
+        ("format clock", "Turn off Hide Clock first.", "#hideClock"),
+        ("city weather", "Turn off Hide Weather first.", "#hideWeatherCheckbox"),
+        ("wallpaper transparency", "Select a custom wallpaper first.", "#uploadTrigger"),
+    ):
+        search.fill(query)
+        expect(selected).to_contain_text(message)
+        page.keyboard.press("Enter")
+        note = page.locator(".setting-reason:focus")
+        expect(note).to_contain_text(message)
+        expect(note).to_be_in_viewport(ratio=1)
+        page.keyboard.press("Tab")
+        expect(page.locator(control)).to_be_focused()
+    expect(page.locator("#hideWeatherCheckbox")).to_be_checked()
+    expect(page.locator("#searchsuggestionscheckbox")).not_to_be_checked()
+    jump(page, "edit shortcuts")
+    expect(page.locator(".setting-reason:focus")).to_contain_text("Turn on Shortcuts first.")
+    page.locator("#shortcutsCheckbox + .toggle").click()
+    expect(page.locator("#shortcutsCheckbox")).to_be_checked()
+    jump(page, "edit shortcuts")
+    expect(page.locator("#shortcutEditButton")).to_be_focused()
+    assert not queries and not errors, (queries, errors)
+    page.close()
+
+
+def check_finder_locale(browser):
+    page, _, errors = open_page(browser, locale="fr-FR", width=360, height=640)
+    page.emulate_media(reduced_motion="reduce")
+    open_settings(page)
+    search = page.locator("#settingsSearch")
+    search.fill("NUMERIQUE horl")
+    option = page.locator("#settingsResults").get_by_role("option", selected=True)
+    expect(option.locator("span")).to_have_text("Horloge Numérique")
+    expect(option.locator("small")).to_have_text("Horloge")
+    assert option.evaluate("el => el.offsetHeight >= 44 && el.scrollWidth <= el.clientWidth")
+    option.locator("small").click()
+    expect(page.locator("#digitalCheckbox")).to_be_focused()
+    assert not errors, errors
+    page.close()
+
+
 def check_editor(browser):
     page, _, errors = open_page(browser)
     open_settings(page)
@@ -396,8 +497,9 @@ if __name__ == "__main__":
         for engine in (playwright.chromium, playwright.firefox):
             browser = engine.launch()
             try:
-                for check in (check_drawer_motion, check_navigation, check_editor, check_shortcut_order, check_dependencies, check_locked_settings,
-                              check_subdialogs, check_location, check_appearance):
+                for check in (check_drawer_motion, check_navigation, check_finder, check_finder_prerequisites,
+                              check_finder_locale, check_editor, check_shortcut_order, check_dependencies,
+                              check_locked_settings, check_subdialogs, check_location, check_appearance):
                     check(browser)
                     print(f"{engine.name} {check.__name__} passed", flush=True)
             finally:

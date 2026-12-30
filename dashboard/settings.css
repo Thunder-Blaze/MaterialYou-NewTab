@@ -128,7 +128,8 @@ body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden
     color: var(--textColorDark-blue);
     background: color-mix(in srgb, var(--darkerColor-blue) 12%, transparent);
 }
-#menuBar .setting-reason::before {
+#menuBar .setting-reason::before,
+#menuBar .settingsDependency::before {
     content: "";
     flex: none;
     width: 15px;
@@ -137,6 +138,7 @@ body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden
     background: currentColor;
     mask: url("../svgs/setting-lock.svg") center / contain no-repeat;
 }
+#menuBar .setting-reason + .uploadClearContainer { margin-block-start: 12px; }
 #menuBar .sectionChevron { flex: none; }
 #menuBar #menuCloseButton:focus-visible { width: 100%; }
 #menuBar #menuCloseButton:focus-visible::after {
@@ -251,34 +253,86 @@ body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden
 
 #menuBar .settingsFinder:dir(rtl)::after { transform: rotate(-45deg); }
 
-#menuBar #settingsResults, #menuBar .settingsFinder [role=status]:not(:empty) {
+#menuBar #settingsResults,
+#menuBar .settingsEmpty:has([role=status]:not(:empty)) {
     margin-block-start: 8px;
     padding: 6px;
-    max-height: min(380px, 55dvh);
+    max-height: min(400px, 62dvh, 100dvh - 114px);
     overflow: auto;
     overscroll-behavior: contain;
     background: var(--settings-surface);
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
     border-radius: 20px;
-    box-shadow: 0 5px 24px #0003;
+    box-shadow: 0 12px 32px #0002, 0 3px 8px #0001;
     scrollbar-width: thin;
-}
-
-#menuBar .settingsFinder [role=status]:not(:empty) { padding: 14px 18px; }
-#menuBar #settingsResults [role=option] {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    border-radius: 15px;
-    cursor: pointer;
+    line-height: 1.35;
     overflow-wrap: anywhere;
 }
 
-#menuBar #settingsResults small { opacity: .8; text-align: end; }
-#menuBar #settingsResults [role=option]:hover { background: var(--accentLightTint-blue); }
+#menuBar .settingsEmpty [role=status]:empty + button { display: none; }
+#menuBar .settingsEmpty:has([role=status]:not(:empty)) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 10px;
+    padding-inline: 16px 12px;
+    font-size: .92rem;
+}
+#menuBar .settingsEmpty button {
+    min-height: 44px;
+    padding-inline: 16px;
+    color: inherit;
+    background: var(--accentLightTint-blue);
+    border: none;
+    border-radius: 24px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#menuBar #settingsResults [role=option] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14px;
+    align-content: center;
+    gap: 2px 10px;
+    min-height: 48px;
+    padding: 9px 14px;
+    border-radius: 14px;
+    text-align: start;
+    cursor: pointer;
+}
+#menuBar #settingsResults span { font-weight: 550; }
+#menuBar #settingsResults .settingsSection span { font-weight: 650; }
+#menuBar #settingsResults small {
+    grid-column: 1;
+    font-size: .8rem;
+    opacity: .8;
+}
+#menuBar #settingsResults .settingsDependency {
+    display: flex;
+    gap: 5px;
+    opacity: 1;
+}
+#menuBar #settingsResults [role=option]::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    place-self: center;
+    width: 7px;
+    height: 7px;
+    border-block-start: 2px solid;
+    border-inline-end: 2px solid;
+    transform: rotate(45deg);
+    opacity: .65;
+}
+#menuBar #settingsResults:dir(rtl) [role=option]::after { transform: rotate(-45deg); }
+@media (hover: hover) {
+    #menuBar #settingsResults [role=option]:hover { background: var(--accentLightTint-blue); }
+    #menuBar .settingsEmpty button:hover { background: var(--bg-color-blue); }
+}
 #menuBar #settingsResults [aria-selected=true] {
-    background: var(--bg-color-blue);
+    background: color-mix(in srgb, var(--bg-color-blue) 75%, var(--settings-surface));
     outline: 2px solid currentColor;
     outline-offset: -2px;
 }
@@ -299,6 +353,7 @@ body:not([data-bg="wallpaper"]) #menuBar #opacityBarControl { visibility: hidden
 }
 
 @media (forced-colors: active) {
+    #menuBar #settingsResults [aria-selected=true] { outline-color: Highlight; }
     #menuBar .switch .toggle {
         forced-color-adjust: none;
         background: Canvas;

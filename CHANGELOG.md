@@ -15,6 +15,11 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 ## Unreleased
 
+- Classic now opens a local calendar from the week view before weather setup. Cached automatic forecasts no longer repeat the IP lookup on each tab.
+- Added inline arithmetic and unit conversions, plus ranked Settings search with prerequisite hints.
+- Added multi-select to the gallery and device widths and sample themes to Widget Studio previews.
+- Quick notes can search note contents and download text. Calendar can jump to upcoming events and export local schedules as iCalendar files.
+
 - Added key-free Open-Meteo forecasts with explicit location consent. Removed shared WeatherAPI keys. Saved personal keys still work.
 - Added weather setup, provider error messages and retry controls to Classic and weather widgets.
 - Made Settings slide as one panel with a separate backdrop fade and support for reduced motion.

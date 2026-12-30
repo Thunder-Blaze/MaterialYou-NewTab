@@ -19,6 +19,8 @@ const ar_SA = {
     "disableSettingHint": "أوقف {setting} أولاً.",
     "eitherSettingHint": "{first} أو {second}",
     "classicWidgetsTitle": "أدوات Classic",
+    "copyAnswer": "نسخ",
+    "copiedAnswer": "تم النسخ",
     "weatherSetup": "إعداد الطقس",
     "meteoTitle": "استخدام Open-Meteo",
     "meteoHint": "احصل على توقعات الطقس المحلية دون مفتاح API.",

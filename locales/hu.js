@@ -19,6 +19,8 @@ const hu = {
     "disableSettingHint": "Előbb kapcsold ki ezt a beállítást: {setting}.",
     "eitherSettingHint": "{first} vagy {second}",
     "classicWidgetsTitle": "A Classic nézet widgetjei",
+    "copyAnswer": "Másolás",
+    "copiedAnswer": "Másolva",
     "weatherSetup": "Időjárás beállítása",
     "meteoTitle": "Open-Meteo használata",
     "meteoHint": "Helyi időjárás-előrejelzés API-kulcs nélkül.",

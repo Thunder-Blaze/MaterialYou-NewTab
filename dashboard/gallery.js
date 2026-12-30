@@ -20,9 +20,10 @@ function art(type) {
 }
 
 // A preview never mounts a widget or resolves external assets.
-export function browse(addTile, back, library, create) {
+export function browse(addTiles, back, library, create, capacity) {
     const {body} = show("Widget gallery",back);
     const starred = favorites();
+    const selected = new Map();
     const filter = input("search","");
     filter.placeholder = "Search widgets";
     filter.setAttribute("aria-label","Search widgets");
@@ -32,10 +33,82 @@ export function browse(addTile, back, library, create) {
     category.add(new Option("Favorites","favorites"));
     if (library.length) category.add(new Option("Installed packs","installed"));
     for (const name of new Set([...catalog.values()].map(d => d.group))) category.add(new Option(name,name));
-    const controls = row(filter,category,action("custom","Create widget",create,"board-primary"));
+    const search = el("div","gallery-search");
+    search.append(glyph("search",18),filter);
+    const make = action("custom","Create widget",create,"board-primary");
+    const select = action("today","Select multiple",() => setPicking(true));
+    const cancel = action("close","Cancel",() => setPicking(false));
+    const add = action("plus","Add",() => addTiles([...selected.keys()]),"board-primary");
+    const count = el("span","gallery-count");
+    count.setAttribute("aria-live","polite");
+    add.append(count);
+    const tray = el("div","gallery-tray");
+    const controls = row(search,category,select,make,cancel,add,tray);
     controls.classList.add("gallery-filter");
     const items = el("div","board-list gallery-items");
     const entries = [];
+    const groups = new Map([...category.options].map(option => [option.value,option]));
+    const reset = action("undo","Clear filters",() => {
+        filter.value = category.value = "";
+        refresh();
+        filter.focus();
+    },"gallery-reset");
+
+    function setPicking(enabled) {
+        select.hidden = make.hidden = enabled;
+        cancel.hidden = add.hidden = !enabled;
+        items.classList.toggle("gallery-selecting",enabled);
+        selected.clear();
+        updatePicks();
+        (enabled ? cancel : select).focus({preventScroll:true});
+    }
+
+    function updatePicks() {
+        count.textContent = selected.size + " / " + capacity;
+        add.disabled = selected.size === 0;
+        tray.hidden = !selected.size;
+        const order = [...selected.keys()];
+        for (const {entry,item,pick} of entries) {
+            pick.checked = selected.has(item);
+            pick.disabled = !pick.checked && selected.size >= capacity;
+            const number = pick.checked ? String(order.indexOf(item) + 1) : "";
+            if (pick.nextElementSibling.textContent !== number) pick.nextElementSibling.textContent = number;
+            entry.classList.toggle("gallery-selected",pick.checked);
+        }
+        tray.replaceChildren(...selected.values());
+    }
+
+    function register(entry, item, group, terms, type) {
+        const title = entry.querySelector("h3");
+        const subtitle = entry.querySelector("p");
+        const id = "gallery-" + entries.length;
+        title.id = id;
+        subtitle.id = id + "-subtitle";
+        const pick = input("checkbox",false);
+        pick.setAttribute("aria-labelledby",type ? id : id + " " + subtitle.id);
+        const choice = el("label","gallery-choice");
+        const marker = el("span","gallery-marker");
+        marker.setAttribute("aria-hidden","true");
+        choice.append(pick,marker);
+        entry.lastElementChild.classList.add("gallery-actions");
+        entry.append(choice);
+        pick.onchange = () => {
+            if (pick.checked) {
+                const chip = button(type ? title.textContent : title.textContent + " · " + subtitle.textContent,() => {
+                    const next = chip.nextElementSibling || chip.previousElementSibling || cancel;
+                    selected.delete(item);
+                    updatePicks();
+                    next.focus();
+                },"gallery-chip");
+                chip.setAttribute("aria-label","Remove · " + chip.textContent);
+                chip.append(glyph("close",14));
+                selected.set(item,chip);
+            } else selected.delete(item);
+            updatePicks();
+            if (pick.checked) tray.scrollLeft = tray.scrollWidth * (tray.matches(":dir(rtl)") ? -1 : 1);
+        };
+        entries.push({entry,item,group,terms,type,pick,title,subtitle});
+    }
     for (const pack of library) for (const item of pack.tiles) {
         const {name,access} = catalog.get(item.type);
         const entry = el("article","board-entry");
@@ -45,8 +118,8 @@ export function browse(addTile, back, library, create) {
         if (item.title || item.design) subtitle.dataset.userContent = "";
         entry.append(art(item.type),title,subtitle,
             el("small","",access),
-            button("Add",() => addTile(item),"board-primary","Add " + name + " from " + pack.name));
-        entries.push({entry, group:"installed", terms:[pack.name,name,item.type]});
+            button("Add",() => addTiles([item]),"board-primary","Add " + name + " from " + pack.name));
+        register(entry,item,"installed",[pack.name,name,item.type]);
     }
     for (const def of catalog.values()) {
         const entry = el("article","board-entry");
@@ -66,25 +139,33 @@ export function browse(addTile, back, library, create) {
         const picture = art(def.type);
         picture.append(star);
         entry.append(picture,row(icon,el("h3","",def.name)), el("p","",def.description),
-            el("small","",def.access + " · Skylight · " + item.width + " × " + item.height),
-            row(action("plus","Add",() => addTile(item),"board-primary","Add " + def.name),
+            el("small","",def.access + " · " + item.width + " × " + item.height),
+            row(action("plus","Add",() => addTiles([item]),"board-primary","Add " + def.name),
                 action("download","",() => download(pack),"board-round","Download " + def.name + " pack")));
-        entries.push({entry,group:def.group,type:def.type,terms:[def.name,def.description,def.type,def.group]});
+        register(entry,item,def.group,[def.name,def.description,def.type,def.group,def.access],def.type);
     }
     // Keep the original controls so search also sees localized labels after
     // the dashboard translator has updated the visible text.
     function refresh() {
-        const query = filter.value.trim().toLocaleLowerCase(document.documentElement.lang);
+        const normalize = value => value.toLocaleLowerCase(document.documentElement.lang)
+            .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+        const words = normalize(filter.value.trim()).split(/\s+/);
         items.replaceChildren();
-        for (const {entry,group,terms,type} of entries) {
+        for (const {entry,group,terms,type,title,subtitle} of entries) {
             if (category.value === "favorites" ? !starred.has(type) : category.value && category.value !== group) continue;
-            const labels = [...terms,entry.querySelector("h3").textContent,entry.querySelector("p").textContent];
-            if (labels.join(" ").toLocaleLowerCase(document.documentElement.lang).includes(query)) items.append(entry);
+            const labels = normalize([...terms,title.textContent,subtitle.textContent,groups.get(group)?.text].join(" "));
+            if (words.every(word => labels.includes(word))) items.append(entry);
         }
+        reset.hidden = !!items.children.length;
         if (!items.children.length) items.append(el("p","board-no-results","No matching widgets."));
     }
-    filter.oninput = category.onchange = refresh;
-    body.append(controls,items);
+    filter.oninput = category.onchange = () => {
+        refresh();
+        items.scrollTop = body.parentElement.scrollTop = 0;
+    };
+    body.append(controls,items,reset);
+    select.hidden = capacity < 2;
+    cancel.hidden = add.hidden = tray.hidden = true;
     refresh();
     filter.focus();
 }

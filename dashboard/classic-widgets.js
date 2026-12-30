@@ -20,6 +20,9 @@ const number = new Intl.NumberFormat(locale);
 const digits = new Intl.NumberFormat(locale, {minimumIntegerDigits: 2, useGrouping: false});
 const percent = new Intl.NumberFormat(locale, {style: "percent"});
 const calendar = new Intl.DateTimeFormat(locale, {calendar: "gregory", month: "short", weekday: "short", day: "numeric"});
+const weatherPanel = document.getElementById("hideWeather");
+const weekTitle = document.getElementById("weekTitle");
+const weekDates = document.getElementById("weekDates");
 let translate = text => text;
 let session;
 let timer;
@@ -59,10 +62,46 @@ function tick() {
     if (running) timer = setTimeout(tick, ms % 1000 || 1000);
 }
 
+// A useful, local-only header before a forecast is configured. Opening a day
+// mounts the same calendar used by the optional Classic calendar shortcut.
+function week(now) {
+    const today = now.toDateString();
+    if (weekDates.dataset.today === today) return;
+    weekDates.dataset.today = today;
+    const language = new Intl.Locale(locale);
+    const first = (language.getWeekInfo?.() ?? language.weekInfo)?.firstDay ?? 1;
+    const offset = (now.getDay() + 7 - first) % 7;
+    const weekday = new Intl.DateTimeFormat(locale,{weekday:"narrow"});
+    const label = new Intl.DateTimeFormat(locale,{dateStyle:"full",calendar:"gregory"});
+    weekTitle.textContent = now.toLocaleDateString(locale,{month:"long",year:"numeric",calendar:"gregory"});
+    weekDates.replaceChildren();
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(now.getFullYear(),now.getMonth(),now.getDate() + i - offset,12);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.title = label.format(date);
+        button.setAttribute("aria-label",button.title);
+        button.setAttribute("aria-haspopup","dialog");
+        button.tabIndex = i === offset ? 0 : -1;
+        if (i === offset) button.setAttribute("aria-current","date");
+        if (date.getMonth() !== now.getMonth()) button.className = "outside-month";
+        const day = document.createElement("span");
+        day.textContent = weekday.format(date);
+        button.append(day,number.format(date.getDate()));
+        button.onclick = () => open("calendar",date);
+        weekDates.append(button);
+    }
+}
+
 function dates() {
     clearTimeout(dateTimer);
-    if (document.hidden || (!active("progress") && !active("calendar"))) return;
+    const showWeek = !document.body.classList.contains("mynt-dashboard") &&
+        ["setup","permission"].includes(weatherPanel.dataset.state) &&
+        !weatherPanel.classList.contains("weather-hidden");
+    weekDates.hidden = weekTitle.hidden = !showWeek;
+    if (document.hidden || (!showWeek && !active("progress") && !active("calendar"))) return;
     const now = new Date();
+    if (showWeek) week(now);
     const year = now.getFullYear();
     if (active("calendar")) {
         cards.get("calendar").querySelector(".classic-day").textContent = number.format(now.getDate());
@@ -120,7 +159,7 @@ function render() {
         controls.get(type).checked = !card.hidden;
     }
     if (dialog.open && !active(dialog.dataset.type)) dialog.close();
-    if (row.hidden) return;
+    if (row.hidden) return dates();
     session = new AbortController();
     if (active("today")) window.myntTodos.subscribe(tasks, session.signal);
     refresh();
@@ -139,8 +178,8 @@ function write(key, data) {
     }
 }
 
-async function open(type) {
-    if (!active(type) || dialog.open) return;
+async function open(type, initialDate) {
+    if ((!active(type) && !initialDate) || dialog.open) return;
     dialog.dataset.type = type;
     document.getElementById("classicWidgetHeading").textContent = translate(names.get(type));
     dialog.showModal();
@@ -150,6 +189,7 @@ async function open(type) {
         const widget = document.createElement("mynt-widget");
         widget.dataset.type = type;
         widget.dataset.id = "classic-" + type;
+        widget.initialDate = initialDate;
         widget.addEventListener("widget-ready", () => {
             if (!dialog.open || !widget.isConnected) return;
             const selector = {notes:"textarea", today:"form input", pomodoro:".toggle"}[type];
@@ -163,6 +203,18 @@ async function open(type) {
 
 function initialize() {
     selected = selection();
+    weekDates.addEventListener("keydown", event => {
+        const rtl = weekDates.matches(":dir(rtl)") ? -1 : 1;
+        const index = [...weekDates.children].indexOf(event.target);
+        const next = {ArrowLeft:index-rtl, ArrowRight:index+rtl, Home:0, End:6}[event.key];
+        if (index < 0 || next === undefined) return;
+        event.preventDefault();
+        const target = weekDates.children[(next + 7) % 7];
+        event.target.tabIndex = -1;
+        target.tabIndex = 0;
+        target.focus();
+    });
+    window.addEventListener("mynt-weather-update",dates);
     row.setAttribute("aria-label", getTranslation("classicWidgetsTitle"));
     dialog.querySelector("button").setAttribute("aria-label", getTranslation("menuCloseText"));
     for (const [type, card] of cards) {

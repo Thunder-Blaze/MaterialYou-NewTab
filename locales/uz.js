@@ -19,6 +19,8 @@ const uz = {
     "disableSettingHint": "Avval {setting} sozlamasini oʻchiring.",
     "eitherSettingHint": "{first} yoki {second}",
     "classicWidgetsTitle": "Classic vidjetlari",
+    "copyAnswer": "Nusxalash",
+    "copiedAnswer": "Nusxalandi",
     "weatherSetup": "Ob-havoni sozlash",
     "meteoTitle": "Open-Meteo xizmatidan foydalanish",
     "meteoHint": "API kalitisiz mahalliy ob-havo prognozini oling.",

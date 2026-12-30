@@ -24,7 +24,8 @@ export function mount({ root, signal, read, write, locale }) {
         }
         .notes svg { flex: none; pointer-events: none; width: 19px; height: 19px; fill: none;
             stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round }
-        .notes .toolbar, .notes .actions, .notes .picker { display: flex; align-items: center; gap: 6px }
+        .notes .toolbar, .notes .actions, .notes .picker, .notes .query {
+            display: flex; align-items: center; gap: 6px }
         .notes .picker { position: relative; flex: 1; min-width: 0 }
         .notes .picker svg { color: var(--tone); position: absolute; inset-inline-start: 6px }
         .notes select { width: 100%; min-width: 0; height: 38px; font-size: .94em; color: inherit;
@@ -38,9 +39,24 @@ export function mount({ root, signal, read, write, locale }) {
         .notes button:disabled { cursor: default; opacity: .45 }
         .notes button:enabled:hover, .notes button[aria-pressed=true] { background: var(--tint) }
         .notes button[aria-pressed=true] svg { fill: currentColor }
-        .notes .toolbar button { padding-inline: 10px 14px; min-height: 38px; font-weight: 600;
+        .notes .toolbar .new { padding-inline: 10px 14px; min-height: 38px; font-weight: 600;
             color: var(--surface); background: var(--tone) }
-        .notes .toolbar button:hover { background: var(--ink) }
+        .notes .toolbar .new:hover { background: var(--ink) }
+        .notes .finder { grid-row: 1 / -1; display: grid; gap: 6px; min-height: 190px;
+            grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) }
+        .notes .query { gap: 0; background: var(--tint); border-radius: 20px; padding: 2px }
+        .notes .query button:enabled:hover { background: var(--surface) }
+        .notes .query:dir(rtl) button:first-child svg { transform: scaleX(-1) }
+        .notes .query input { flex: 1; min-width: 0; padding: 5px; border: 0; background: transparent;
+            color: inherit; font-size: max(1em, 16px) }
+        .notes .query input::-webkit-search-cancel-button { display: none }
+        .notes .finder > small { margin-inline: 10px }
+        .notes .results { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin }
+        .notes .results button { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px;
+            width: 100%; min-height: 42px; padding: 7px 10px; border-radius: 12px;
+            color: inherit; text-align: start; font-size: .94em }
+        .notes .results button[aria-current] { color: var(--tone); background: var(--tint) }
+        .notes .results :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
         .notes .paper { display: grid; grid-template-columns: minmax(0, 1fr); position: relative }
         .notes textarea { display: block; min-width: 0; width: 100%; min-height: 112px; resize: vertical;
             padding: .7em .9em; line-height: 1.8; border: 0; border-radius: 18px; color: inherit;
@@ -60,7 +76,8 @@ export function mount({ root, signal, read, write, locale }) {
         .notes .recovery { background: var(--tint); padding-inline: 10px }
         .notes .recovery:enabled:hover { background: color-mix(in srgb, var(--accent) 20%, var(--surface)) }
         .notes :focus-visible { outline: 2px solid var(--tone); outline-offset: -2px }
-        .notes .toolbar button:focus-visible { outline: 2px solid var(--surface); outline-offset: -4px }
+        .notes .toolbar .new:focus-visible { outline: 2px solid var(--surface); outline-offset: -4px }
+        .notes [hidden] { display: none }
         @container (max-width: 340px) {
             .notes .actions:has(.recovery:not([hidden])) [role=status] { flex-basis: 100% }
         }
@@ -68,9 +85,15 @@ export function mount({ root, signal, read, write, locale }) {
             .notes .recovery { padding-inline: 6px }
             .notes .recovery svg { display: none }
         }
-        @container (max-width: 212px) {
-            .notes .toolbar button { min-width: 38px; padding: 0 }
+        @container (max-width: 264px) {
+            .notes .toolbar .new { min-width: 38px; padding: 0 }
             .notes .toolbar span { display: none }
+        }
+        @container (max-width: 212px) {
+            .notes .picker svg { display: none }
+            .notes select { padding-inline-start: 4px }
+            .notes .actions { column-gap: 2px }
+            .notes .recovery { padding-inline: 2px; font-size: .84em }
         }
         @container (min-width: 360px) {
             .notes textarea { font-size: 1.12em; padding-inline: 1.2em }
@@ -131,15 +154,20 @@ export function mount({ root, signal, read, write, locale }) {
     let deleted;
     const limit = new Intl.NumberFormat(locale).format(editor.maxLength);
 
-    function refreshPicker() {
+    function orderedNotes() {
         const choices = notes.slice();
         if (!choices.includes(current)) choices.unshift(current);
-        choices.sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
-        picker.replaceChildren(...choices.map(note => {
+        return choices.sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
+    }
+
+    const titleOf = text => text.trim().split("\n", 1)[0].slice(0, 60) || "Untitled note";
+    const pinMark = note => note.pinned ? "★ " : "";
+
+    function refreshPicker() {
+        picker.replaceChildren(...orderedNotes().map(note => {
             const option = create("option");
             option.value = note.id;
-            const title = note.text.trim().split("\n", 1)[0].slice(0, 60) || "Untitled note";
-            option.textContent = (note.pinned ? "★ " : "") + title;
+            option.textContent = pinMark(note) + titleOf(note.text);
             return option;
         }));
         picker.value = current.id;
@@ -153,6 +181,7 @@ export function mount({ root, signal, read, write, locale }) {
     function select(note) {
         current = note;
         editor.value = current.text;
+        download.disabled = !editor.value;
         refreshPicker();
         retry.hidden = true;
         status.textContent = notes.includes(current) ? "Saved locally" : "Autosaves locally";
@@ -187,6 +216,12 @@ export function mount({ root, signal, read, write, locale }) {
     }
 
     const flush = () => editor.value === current.text || save();
+    function switchTo(id) {
+        if (id === current.id) return;
+        if (flush()) select(notes.find(note => note.id === id) || current);
+        else picker.value = current.id;
+    }
+
     const add = button("New note", "M5 12h14M12 5v14", () => {
         if (!flush()) return;
         select(blank());
@@ -194,7 +229,17 @@ export function mount({ root, signal, read, write, locale }) {
     });
     const label = create("span");
     label.textContent = "New";
+    add.className = "new";
     add.append(label);
+    const download = button("Download note as text", "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5", () => {
+        // Export the draft even if storage is full. Never send note text off-device.
+        const file = new Blob([editor.value], { type: "text/plain;charset=utf-8" });
+        const link = create("a");
+        link.download = "Note - " + titleOf(editor.value).replace(/[\\/:*?"<>|\x00-\x1f]/g, "-") + ".txt";
+        link.href = URL.createObjectURL(file);
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
     const pin = button("Pin", "M8 4h8l-1 7 3 3v1H6v-1l3-3zM12 15v6", () => save(!current.pinned));
     const remove = button("Delete", "M4 6h16M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6", () => {
         if (!flush()) return;
@@ -227,15 +272,123 @@ export function mount({ root, signal, read, write, locale }) {
     undo.className = retry.className = "recovery";
     undo.append("Undo");
     retry.append("Retry");
-    picker.addEventListener("change", () => {
-        const selected = picker.value;
-        if (flush()) select(notes.find(note => note.id === selected) || current);
-        else picker.value = current.id;
+    picker.addEventListener("change", () => switchTo(picker.value), { signal });
+    editor.addEventListener("input", () => {
+        download.disabled = !editor.value;
+        save();
     }, { signal });
-    editor.addEventListener("input", () => save(), { signal });
-    toolbar.append(choice, add);
-    actions.append(status, undo, retry, pin, remove);
-    panel.append(toolbar, paper, actions);
+
+    const finder = create("div");
+    finder.className = "finder";
+    finder.hidden = true;
+    const query = create("div");
+    query.className = "query";
+    const search = create("input");
+    search.type = "search";
+    search.placeholder = "Search notes";
+    search.setAttribute("aria-label", "Search notes");
+    search.autocomplete = "off";
+    search.spellcheck = false;
+    search.dir = "auto";
+    const count = create("small");
+    count.setAttribute("aria-live", "polite");
+    const results = create("div");
+    results.className = "results";
+
+    function renderResults() {
+        const term = search.value.trim().toLocaleLowerCase(locale);
+        clear.hidden = !search.value;
+        const items = [];
+        for (const note of orderedNotes()) {
+            const text = (note === current ? editor.value : note.text).trim();
+            if (!text && note === current && !notes.includes(note)) continue;
+            const match = term ? text.toLocaleLowerCase(locale).indexOf(term) : 0;
+            if (match < 0) continue;
+            const item = create("button");
+            item.type = "button";
+            item.value = note.id;
+            if (note === current) item.setAttribute("aria-current", "true");
+            const heading = titleOf(text);
+            const title = create("strong");
+            title.dir = "auto";
+            title.textContent = pinMark(note) + heading;
+            item.append(title);
+            // Preview the matching line, or the first body line for a title match.
+            const line = Math.max(heading.length, text.lastIndexOf("\n", match) + 1);
+            const start = Math.max(line, match - 12);
+            const snippet = text.slice(start, start + 120).trim().split("\n", 1)[0];
+            if (snippet) {
+                const preview = create("small");
+                preview.dir = "auto";
+                preview.textContent = (start > line ? "…" : "") + snippet;
+                item.append(preview);
+            }
+            items.push(item);
+        }
+        results.replaceChildren(...items);
+        results.scrollTop = 0;
+        count.textContent = items.length ? items.length + (items.length === 1 ? " note" : " notes") :
+            term ? "No matching notes" : "No notes yet";
+    }
+
+    function showSearch(open) {
+        finder.hidden = !open;
+        toolbar.hidden = paper.hidden = actions.hidden = open;
+        if (open) {
+            renderResults();
+            search.focus();
+            search.select();
+        } else {
+            search.value = "";
+            results.replaceChildren();
+            editor.focus();
+        }
+    }
+
+    const find = button("Search notes", "M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0",
+        () => showSearch(true));
+    find.title += " (Ctrl/⌘ + F)";
+    find.setAttribute("aria-keyshortcuts", "Control+f Meta+f");
+    const back = button("Close search", "M20 12H4m7-7-7 7 7 7", () => showSearch(false));
+    const clear = button("Clear search", "M6 6l12 12M18 6 6 18", () => {
+        search.value = "";
+        renderResults();
+        search.focus();
+    });
+    search.addEventListener("input", renderResults, { signal });
+    results.addEventListener("click", event => {
+        const item = event.target.closest("button");
+        if (!item) return;
+        switchTo(item.value);
+        showSearch(false);
+    }, { signal });
+    panel.addEventListener("keydown", event => {
+        if (event.isComposing || event.defaultPrevented || event.altKey || event.shiftKey) return;
+        if (event.ctrlKey || event.metaKey) {
+            if (event.key.toLowerCase() !== "f") return;
+            event.preventDefault();
+            showSearch(true);
+        } else if (!finder.hidden && event.key === "Escape") {
+            event.preventDefault();
+            showSearch(false);
+        } else if (event.target === search && event.key === "Enter") {
+            event.preventDefault();
+            results.firstElementChild?.click();
+        } else if ((event.target === search || results.contains(event.target)) &&
+            (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+            event.preventDefault();
+            const down = event.key === "ArrowDown";
+            const next = event.target === search ? (down ? results.firstElementChild : results.lastElementChild) :
+                (down ? event.target.nextElementSibling : event.target.previousElementSibling);
+            (next || search).focus();
+        }
+    }, { signal });
+
+    query.append(back, search, clear);
+    finder.append(query, count, results);
+    toolbar.append(choice, find, add);
+    actions.append(status, undo, retry, download, pin, remove);
+    panel.append(toolbar, paper, actions, finder);
     root.append(style, panel);
     select(current);
 }

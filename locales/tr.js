@@ -19,6 +19,8 @@ const tr = {
     "disableSettingHint": "Önce {setting} seçeneğini kapatın.",
     "eitherSettingHint": "{first} veya {second}",
     "classicWidgetsTitle": "Classic araç takımları",
+    "copyAnswer": "Kopyala",
+    "copiedAnswer": "Kopyalandı",
     "weatherSetup": "Hava durumunu ayarla",
     "meteoTitle": "Open-Meteo kullan",
     "meteoHint": "API anahtarı olmadan yerel hava tahminini alın.",

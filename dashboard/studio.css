@@ -8,10 +8,6 @@ dialog.studio {
     --st-paper: color-mix(in srgb, var(--surface) 32%, white);
     --st-wash: color-mix(in srgb, var(--surface) 74%, var(--st-paper));
     --st-card-surface: color-mix(in srgb, var(--surface) 40%, var(--st-paper));
-    --st-soft: color-mix(in srgb, var(--accent) 11%, var(--st-paper));
-    --st-line: color-mix(in srgb, var(--ink) 14%, transparent);
-    --st-muted: color-mix(in srgb, var(--ink) 75%, var(--st-paper));
-    --st-primary: color-mix(in srgb, var(--accent) 80%, var(--ink));
     --st-panel: clamp(248px, 19.6vw, 298px);
     --st-editor: clamp(312px, 24vw, 362px);
     --st-pad: clamp(16px, 1.6vw, 26px);
@@ -27,11 +23,17 @@ dialog.studio {
     border: 0;
     border-radius: 0;
     background: var(--st-paper);
-    color: var(--ink);
     font: 400 .875rem/1.48 var(--main-font-family, system-ui, sans-serif);
     overflow: hidden;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+}
+dialog.studio, .studio [data-preview-theme] {
+    --st-soft: color-mix(in srgb, var(--accent) 11%, var(--st-paper));
+    --st-line: color-mix(in srgb, var(--ink) 14%, transparent);
+    --st-muted: color-mix(in srgb, var(--ink) 75%, var(--st-paper));
+    --st-primary: color-mix(in srgb, var(--accent) 80%, var(--ink));
+    color: var(--ink);
     scrollbar-color: var(--st-line) transparent;
 }
 /* Preserve the lightness of low-light/custom themes when tinting the panels. */
@@ -273,11 +275,39 @@ html:has(#darkTheme:checked) dialog.studio { --st-card-surface: var(--surface); 
 .studio .st-mini > i { grid-column: 1 / -1; width: 72%; justify-self: center; }
 .studio .st-mini svg { width: 14px; height: 14px; }
 
+/* Only the canvas and the separate code preview opt into a sample palette. */
+.studio [data-preview-theme=light] {
+    color-scheme: light;
+    --ink: #1b3041;
+    --accent: #3569b2;
+    --st-paper: #f7faff;
+    --st-wash: #e2eeff;
+    --st-card-surface: #eff5ff;
+}
+.studio [data-preview-theme=dark] {
+    color-scheme: dark;
+    --ink: #e3edfc;
+    --accent: #a4cbff;
+    --st-paper: #131e2d;
+    --st-wash: #172436;
+    --st-card-surface: #24354b;
+}
+/* Cancel the classic page's dark-mode filter for explicit preview colors.
+   In wallpaper mode only the outer dialog is filtered. */
+html:not(:has(#darkTheme:checked)):has(.themeSegment[data-active=dark],
+    body[sysTheme=systemDark] .themeSegment[data-active=system]) {
+    & .studio .st-canvas[data-preview-theme],
+    & body[data-bg=color] .studio .st-code-preview[data-preview-theme] {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}
+
 /* The stage uses the dashboard's 338px rows and 1216px desktop proportions.
    Zoom fits that layout without shrinking its breakpoints or text independently. */
 .studio .st-canvas {
     --st-sky: color-mix(in srgb, var(--st-wash) 86%, var(--accent));
-    --st-sun: color-mix(in srgb, #f9e3bd 31%, var(--surface));
+    --st-sun: color-mix(in srgb, #f9e3bd 31%, var(--st-wash));
+    container-type: inline-size;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     min-height: 0;
@@ -312,18 +342,37 @@ html:has(#darkTheme:checked) dialog.studio { --st-card-surface: var(--surface); 
     gap: 6px;
     padding: 20px var(--st-pad) 4px;
 }
+.studio .st-toolbar { grid-template-columns: minmax(max-content, 1fr) auto auto minmax(max-content, 1fr); gap: 10px; }
 .studio .st-footer { padding-block: 5px 18px; font-size: .76rem; color: var(--st-muted); }
+.studio .st-footer > :last-child { direction: ltr; font-variant-numeric: tabular-nums; }
 .studio :is(.st-toolbar,.st-footer) > :first-child { justify-self: start; }
 .studio :is(.st-toolbar,.st-footer) > :last-child { justify-self: end; }
-.studio :is(.st-history,.st-toolbar .st-tabs,.st-preview) {
+.studio :is(.st-history,.st-toolbar .st-tabs,.st-theme,.st-preview) {
     background: color-mix(in srgb, var(--st-paper) 86%, transparent);
     border-radius: 28px;
     box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 5%, transparent);
 }
 .studio .st-history { display: flex; gap: 2px; padding: 2px; }
+.studio .st-toolbar .st-tabs { grid-column: 2; }
+.studio .st-toolbar .st-tabs button { flex: auto; white-space: nowrap; }
 .studio .st-toolbar :is(.st-preview,.st-tabs button) { font-size: .805rem; }
 .studio .st-preview { min-height: 42px; }
+.studio:dir(rtl).st-presenting .st-preview svg { transform: scaleX(-1); }
 .studio .st-toolbar .st-tabs button[aria-selected=true] { background: var(--st-soft); box-shadow: none; color: var(--st-primary); }
+.studio .st-theme { position: relative; display: flex; align-items: center; }
+.studio .st-theme:hover { background: var(--st-soft); }
+.studio .st-theme svg:first-child { position: absolute; inset-inline-start: 12px; }
+.studio .st-theme svg:last-child { position: absolute; inset-inline-end: 9px; width: 16px; }
+.studio .st-theme select {
+    appearance: none;
+    width: auto;
+    min-height: 42px;
+    padding-inline: 38px 32px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    font-size: .805rem;
+}
 .studio .st-stage {
     display: flex;
     padding: 20px 16px;
@@ -332,6 +381,7 @@ html:has(#darkTheme:checked) dialog.studio { --st-card-surface: var(--surface); 
     scroll-padding: 14px;
     min-height: 0;
 }
+.studio .st-stage:focus-visible { outline-offset: -4px; }
 .studio .st-page {
     --surface: var(--st-card-surface);
     flex: none;
@@ -554,7 +604,6 @@ html:has(#darkTheme:checked) dialog.studio { --st-card-surface: var(--surface); 
 }
 .studio.st-presenting :is(.st-header,.st-library,.st-properties,.st-mobile) { display: none; }
 .studio.st-presenting .st-workspace { grid-template-columns: minmax(0, 1fr); grid-row: 1 / -1; }
-.studio.st-presenting .st-toolbar .st-tabs { grid-column: 2; }
 .studio.st-presenting .st-canvas::after { display: none; }
 .studio.st-presenting .st-card { box-shadow: 0 4px 16px #1e3c5d06, 0 1px 2px #1e3c5d05; }
 
@@ -592,7 +641,7 @@ html:has(#darkTheme:checked) dialog.studio { --st-card-surface: var(--surface); 
 .studio :is(.st-field,.st-property) { display: grid; gap: 6px; align-items: center; }
 .studio .st-property { grid-template-columns: 25% minmax(0, 1fr); }
 .studio :is(.st-field,.st-property) > span { color: var(--st-muted); font-size: .79rem; }
-.studio :is(.st-field input:not([type=range],[type=checkbox]),textarea,select) {
+.studio :is(.st-field input:not([type=range],[type=checkbox]),textarea,.st-inspector select) {
     width: 100%;
     padding: 9px 11px;
     border: 1px solid var(--st-line);
@@ -816,16 +865,10 @@ html:has(#darkTheme:checked) dialog.studio { --st-card-surface: var(--surface); 
     box-shadow: 0 6px 25px #0002;
 }
 
-.studio .st-toolbar .st-tabs button { flex: auto; white-space: nowrap; }
 .studio .st-widget-tools select.st-selected { border-color: transparent; }
-.studio .st-toolbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 @media (min-width: 951px) and (max-width: 1399px) {
     .studio .st-widget-tools { grid-template-columns: minmax(0,1fr) repeat(4, 30px); }
     .studio .st-widget-tools .st-glyph { display: none; }
-}
-@media (min-width: 951px) and (max-width: 1120px), (max-width: 480px) {
-    .studio:not(.st-presenting) .st-toolbar .st-tabs span { display: none; }
-    .studio:not(.st-presenting) .st-toolbar .st-tabs button { padding-inline: 10px; }
 }
 @media (max-width: 950px) {
     .studio .st-workspace { grid-template-columns: minmax(0,1fr); }
@@ -883,13 +926,8 @@ html:has(#darkTheme:checked) dialog.studio { --st-card-surface: var(--surface); 
     dialog.studio { --st-pad: 12px; }
     .studio .st-header { grid-template-columns: minmax(0,1fr) 39px max-content; gap: 6px; }
     .studio .st-header .st-save { width: 39px; min-height: 39px; padding: 0; }
-    .studio .st-header .st-save span, .studio .st-toolbar .st-tabs span { display: none; }
-    .studio .st-toolbar .st-tabs button { padding-inline: 10px; }
-    .studio .st-header .st-install, .studio .st-preview { font-size: .78rem; padding-inline: 12px; gap: 6px; }
-    .studio .st-history .st-icon { width: 33px; }
-    .studio .st-toolbar { grid-template-columns: 1fr auto 1fr; gap: 5px; }
-    .studio.st-presenting .st-toolbar { grid-template-columns: auto 1fr; }
-    .studio.st-presenting .st-toolbar .st-tabs { grid-column: 1; }
+    .studio .st-header .st-save span { display: none; }
+    .studio .st-header .st-install { font-size: .78rem; padding-inline: 12px; gap: 6px; }
     .studio .st-files { justify-self: center; }
     .studio .st-name-field { padding-inline: 10px; }
 }
@@ -899,10 +937,28 @@ html:has(#darkTheme:checked) dialog.studio { --st-card-surface: var(--surface); 
     .studio .st-brand { gap: 5px; }
     .studio .st-brand h1 { font-size: .9rem; }
     .studio .st-brand button { width: 32px; min-height: 32px; }
-    .studio .st-preview { padding-inline: 8px; }
-    .studio .st-toolbar { grid-template-columns: 1fr auto auto; }
     .studio .st-widget-tools { grid-template-columns: minmax(0,1fr) repeat(4, 36px); }
     .studio .st-widget-tools .st-glyph { display: none; }
+}
+/* The code editor can leave less canvas space than a phone viewport. */
+@container (max-width: 695px) {
+    .studio .st-toolbar .st-tabs span { display: none; }
+    .studio .st-toolbar .st-tabs button { padding-inline: 10px; }
+}
+@container (max-width: 525px) {
+    .studio .st-toolbar { gap: 5px; padding-inline: 10px; }
+    .studio .st-history .st-icon { width: 33px; }
+    .studio .st-toolbar .st-tabs button { padding-inline: 8px; }
+    .studio .st-theme select { width: 50px; padding: 0; opacity: 0; }
+    .studio .st-theme svg:first-child { inset-inline-start: 9px; }
+    .studio .st-theme svg:last-child { inset-inline-end: 4px; }
+    .studio .st-theme:has(:focus-visible) { outline: 2px solid var(--st-primary); outline-offset: 2px; }
+    .studio .st-preview { font-size: .78rem; padding-inline: 10px; gap: 6px; }
+}
+@container (max-width: 375px) {
+    .studio .st-preview { width: 42px; }
+    .studio .st-preview span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .studio .st-footer { grid-template-columns: auto 1fr auto; padding-inline: 10px; }
 }
 @media (max-height: 520px) {
     .studio :is(.st-library,.st-properties) { display: block; overflow: auto; padding-block: 8px; }

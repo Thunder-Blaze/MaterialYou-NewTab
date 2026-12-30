@@ -32,6 +32,87 @@ searchbar.addEventListener("click", function (event) {
     }
 });
 
+// Measure the space left by the actual search controls, including translated labels.
+const searchField = document.createElement("div");
+searchField.className = "search-field";
+const searchAnswer = document.createElement("button");
+searchAnswer.id = "searchAnswer";
+searchAnswer.type = "button";
+searchAnswer.hidden = true;
+searchAnswer.setAttribute("aria-keyshortcuts", "Control+Enter Meta+Enter");
+const answerValue = document.createElement("span");
+answerValue.dir = "ltr";
+const answerIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+answerIcon.setAttribute("viewBox", "0 0 24 24");
+answerIcon.setAttribute("aria-hidden", "true");
+const answerPath = document.createElementNS(answerIcon.namespaceURI, "path");
+answerIcon.append(answerPath);
+searchAnswer.append(answerValue, answerIcon);
+const answerStatus = document.createElement("span");
+answerStatus.className = "search-answer-status";
+answerStatus.setAttribute("role", "status");
+searchInput.before(searchField);
+searchField.append(searchInput, searchAnswer, answerStatus);
+
+const copyAnswerPath = "M9 9h12v12H9zM15 5V3H3v12h2";
+const copyModifier = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl+";
+let currentSearchAnswer;
+let answerFeedbackTimer;
+
+function showSearchAnswer(answer) {
+    if (!answer && !currentSearchAnswer) return;
+    clearTimeout(answerFeedbackTimer);
+    currentSearchAnswer = answer;
+    searchAnswer.hidden = !answer;
+    answerStatus.textContent = answer?.text || "";
+    answerValue.textContent = answer?.text || "";
+    if (!answer) return;
+    searchAnswer.style.setProperty("--characters", answer.text.length);
+    searchAnswer.dataset.sign = answer.approximate ? "≈" : "=";
+    searchAnswer.title = `${getTranslation("copyAnswer")} · ${copyModifier}Enter`;
+    searchAnswer.setAttribute("aria-label", getTranslation("copyAnswer") + " " + answer.text);
+    answerPath.setAttribute("d", copyAnswerPath);
+}
+
+async function copySearchAnswer() {
+    const answer = currentSearchAnswer;
+    if (!answer) return;
+    try {
+        await navigator.clipboard.writeText(answer.text);
+        if (currentSearchAnswer !== answer) return;
+        answerStatus.textContent = getTranslation("copiedAnswer") + " " + answer.text;
+        answerPath.setAttribute("d", "M4 12l5 5L20 6");
+        clearTimeout(answerFeedbackTimer);
+        answerFeedbackTimer = setTimeout(() => answerPath.setAttribute("d", copyAnswerPath), 1600);
+    } catch {
+        // Clipboard access can be disabled. Select just the value for native copy.
+        if (currentSearchAnswer !== answer) return;
+        searchAnswer.focus();
+        window.getSelection().selectAllChildren(answerValue);
+        searchAnswer.title = answerStatus.textContent = `${getTranslation("copyAnswer")} · ${copyModifier}C`;
+        answerPath.setAttribute("d", copyAnswerPath);
+    }
+}
+
+function handleSearchAnswerKey(event) {
+    if (!currentSearchAnswer) return false;
+    if (event.key === "Escape") {
+        searchInput.focus();
+        showSearchAnswer(null);
+    } else if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+        if (!event.repeat) copySearchAnswer();
+    } else return false;
+    event.preventDefault();
+    return true;
+}
+
+searchAnswer.addEventListener("click", event => {
+    event.stopPropagation();
+    searchInput.focus();
+    copySearchAnswer();
+});
+searchAnswer.addEventListener("keydown", handleSearchAnswerKey);
+
 document.addEventListener("click", function (event) {
     // Check if the clicked element is not the searchbar
     if (!searchbar.contains(event.target)) {

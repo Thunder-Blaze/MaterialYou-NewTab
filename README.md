@@ -16,27 +16,33 @@
   <a href="privacy-policy.html">Privacy</a>
 </p>
 
-[![Classic with the waterfall, scalloped clock, weather, search and three compact widgets](docs/classic.png)](docs/dashboard.md)
+[![Classic with the waterfall, scalloped clock, week view, search and three compact widgets](docs/classic.png)](docs/dashboard.md)
 
 [Phone view](docs/classic-mobile.png) · [Settings](docs/widget-settings.png) · [Dashboard guide](docs/dashboard.md) · [Build packages](docs/build.md#build-packages)
 
 ## Classic
 
-Classic keeps the center of the waterfall in view. The clock and search stay where you expect them, and three compact widgets sit along the bottom.
+Classic keeps the center of the waterfall in view. The clock and search stay where you expect them, and three compact widgets sit along the bottom. Before you set up weather, select any day in the week view to open your calendar. The week view works offline and needs no location data.
 
 | Widget | What you can do |
 | --- | --- |
 | **Today** | See task progress at a glance. Open the list to add, complete or pin tasks. |
 | **Focus timer** | Start or pause with one click. Open the timer to change session lengths or take a break. |
-| **Quick notes** | Read the first line of a note, then open the notebook to type, pin or switch notes. Changes save locally. |
+| **Quick notes** | Search titles and text with Ctrl/⌘+F inside the notebook. Pin a note or download it as a text file. |
 
 Open **Settings → Classic widgets** to add **Calendar** or **Year progress**, or hide any of the five. Turning off the entire row leaves your saved data intact. Select the greeting to edit it. **Settings → Appearance** controls the theme and background across Classic and all dashboards. Turn off **Waterfall background** for a solid color, or upload your own image.
 
-When a setting depends on another option, a lock and a short explanation show what to change. For example, turn on **Hide Search Engines** to make room for **Motivational Quotes** under the search bar.
+Try `= (125 + 75) / 4` or `5 miles to km` in the main search bar. Click the answer or press **Ctrl/⌘+Enter** to copy it. Start an expression with `=` to keep drafts out of online suggestions. **Enter** still submits a search.
+
+Settings search understands terms like `24 hour`, `city` and `favorites`. When a setting depends on another option, a lock and a short explanation show what to change. For example, turn on **Hide Search Engines** to make room for **Motivational Quotes** under the search bar.
 
 ## Widget gallery
 
-Choose **Settings → Widget gallery** to pick from **36 widgets**. To try all six new tools in one dashboard, save [Everyday tools](docs/packs/everyday-tools.skylight.json) using **Download raw file**. Open **Settings → Widgets and dashboards → Import pack**, review the layout and choose **Create dashboard**.
+Choose **Settings → Widget gallery** to pick from **36 widgets**. Use **Select multiple** to combine widgets across categories and searches. Choose **Add**, arrange the cards, then **Save**. You can undo the whole selection in one step.
+
+[![Selecting three cards in the gallery](docs/widget-gallery.png)](docs/dashboard.md)
+
+To try all six new tools in one dashboard, save [Everyday tools](docs/packs/everyday-tools.skylight.json) using **Download raw file**. Open **Settings → Widgets and dashboards → Import pack**, review the layout and choose **Create dashboard**.
 
 [![Everyday tools with a sample sketch, meeting times, color swatches, breathing guide, water log and lap splits](docs/everyday-tools.png)](docs/dashboard.md#six-new-offline-tools)
 
@@ -58,7 +64,7 @@ Use **Edit layout** to move, resize or hide cards. The toolbar and card menus ap
 
 [![Productivity dashboard with tasks, a calendar, a focus timer and a notebook](docs/widget-dashboard.png)](docs/dashboard.md)
 
-Open [Widget Studio](docs/studio.md) to combine headings, clocks, dates, counters, progress bars, text, dividers and links. **Code widget** also accepts a supported subset of HTML and CSS. Chromium users can opt in to [personal JavaScript](docs/studio.md#code-widgets). Shared packs and drafts omit scripts.
+Preview a design at desktop, tablet and phone sizes in light or dark mode. Open [Widget Studio](docs/studio.md) to combine headings, clocks, dates, counters, progress bars, text, dividers and links. **Code widget** also accepts a supported subset of HTML and CSS. Chromium users can opt in to [personal JavaScript](docs/studio.md#code-widgets). Shared packs and drafts omit scripts.
 
 [![Widget Studio with a live preview and design controls](docs/widget-studio.png)](docs/studio.md)
 

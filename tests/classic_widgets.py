@@ -31,6 +31,38 @@ def close(page, kind):
     expect(summary(page, kind)).to_be_focused()
 
 
+def check_week(browser):
+    page, queries, errors = open_page(browser, width=360, height=740,
+        settings={"hideWeatherVisible":"false","weatherApiKey":"","classicWidgets":"[]"})
+    page.emulate_media(reduced_motion="reduce")
+    page.clock.set_fixed_time("2026-12-30T12:00:00")
+    page.reload()
+    dates = page.locator("#weekDates")
+    expect(dates.locator("button")).to_have_count(7)
+    expect(dates.locator('[aria-current="date"]')).to_contain_text("30")
+    expect(page.locator(ROW)).to_be_hidden()
+    assert not page.evaluate("""performance.getEntriesByType('resource')
+        .some(e => e.name.includes('/widgets/') || e.name.endsWith('open-meteo.js'))""")
+    dates.locator('[aria-current="date"]').focus()
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("ArrowRight")
+    january = dates.get_by_role("button", name="Friday, January 1, 2027")
+    expect(january).to_be_focused()
+    page.keyboard.press("Enter")
+    panel = page.locator(PANEL)
+    expect(panel.locator(".days [aria-pressed=true]")).to_have_accessible_name("Friday, January 1, 2027")
+    page.keyboard.press("Escape")
+    expect(january).to_be_focused()
+    page.clock.set_fixed_time("2027-01-01T12:00:00")
+    page.evaluate("window.dispatchEvent(new Event('pageshow'))")
+    expect(page.locator("#weekTitle")).to_have_text("January 2027")
+    expect(january).to_have_attribute("aria-current", "date")
+    page.locator("#weatherAction").click()
+    expect(page.locator("#meteoToggle")).to_be_focused()
+    assert not queries and not errors, (queries,errors)
+    page.close()
+
+
 def check_default(browser):
     page, queries, errors = open_page(browser)
     expect(page.locator(f"{ROW} .classic-widget:visible")).to_have_count(3)
@@ -208,6 +240,6 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         for engine in (pw.chromium, pw.firefox):
             with engine.launch() as browser:
-                for check in [check_default,check_timer,check_options,check_sizes,check_translation_and_sync]:
+                for check in [check_week,check_default,check_timer,check_options,check_sizes,check_translation_and_sync]:
                     check(browser)
                     print(engine.name,check.__name__,"passed",flush=True)

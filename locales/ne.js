@@ -19,6 +19,8 @@ const ne = {
     "disableSettingHint": "पहिले {setting} बन्द गर्नुहोस्।",
     "eitherSettingHint": "{first} वा {second}",
     "classicWidgetsTitle": "Classic विजेटहरू",
+    "copyAnswer": "प्रतिलिपि गर्नुहोस्",
+    "copiedAnswer": "प्रतिलिपि गरियो",
     "weatherSetup": "मौसम सेट गर्नुहोस्",
     "meteoTitle": "Open-Meteo प्रयोग गर्नुहोस्",
     "meteoHint": "API कुञ्जीबिना स्थानीय मौसमको पूर्वानुमान पाउनुहोस्।",

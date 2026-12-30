@@ -19,6 +19,8 @@ const uk = {
     "disableSettingHint": "Спочатку вимкніть «{setting}».",
     "eitherSettingHint": "{first} або {second}",
     "classicWidgetsTitle": "Віджети Classic",
+    "copyAnswer": "Копіювати",
+    "copiedAnswer": "Скопійовано",
     "weatherSetup": "Налаштувати погоду",
     "meteoTitle": "Використовувати Open-Meteo",
     "meteoHint": "Отримуйте місцевий прогноз погоди без ключа API.",

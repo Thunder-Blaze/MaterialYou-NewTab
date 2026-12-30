@@ -19,6 +19,8 @@ const mr = {
     "disableSettingHint": "आधी {setting} बंद करा.",
     "eitherSettingHint": "{first} किंवा {second}",
     "classicWidgetsTitle": "Classic विजेट",
+    "copyAnswer": "कॉपी करा",
+    "copiedAnswer": "कॉपी केले",
     "weatherSetup": "हवामान सेट करा",
     "meteoTitle": "Open-Meteo वापरा",
     "meteoHint": "API की शिवाय स्थानिक हवामानाचा अंदाज मिळवा.",

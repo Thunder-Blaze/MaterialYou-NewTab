@@ -321,10 +321,13 @@ def check_preview_batch(page, root, errors, remote, modules):
         expect(frame).to_have_attribute("sandbox", "")
         expect(frame).to_have_attribute("referrerpolicy", "no-referrer")
         expect(frame.content_frame.locator("#sample")).to_have_text("Static")
+        ink = root.locator('.st-card[data-type="code"]').evaluate("node => getComputedStyle(node).color")
+        expect(frame.content_frame.locator("body")).to_have_css("color", ink)
 
     check_static_preview()
     button(root, "Preview").click()
     tab(root, "Phone").click()
+    field(root, "Preview theme").select_option("dark")
     check_static_preview()
     page.keyboard.press("Escape")
     assert not remote and sorted(modules) == PREVIEW_MODULES, (remote, modules)
@@ -359,6 +362,66 @@ def check_preview_batch(page, root, errors, remote, modules):
     page.close()
 
 
+def check_preview_controls(browser):
+    page, root, errors = enter(browser)
+    theme = field(root, "Preview theme")
+    board = root.locator(".st-board")
+    card = board.locator(".st-card").first
+    expect(theme).to_have_value("current")
+    button(field(root, "Width"), "4").click()
+    button(root, "Save draft").click()
+    field(root, "Pack name").fill("A different name")
+    button(root, "Undo").click()
+
+    def host_state():
+        return page.evaluate("""keys => ({
+            saved: keys.map(key => localStorage.getItem(key)),
+            theme: document.querySelector('#themeSegment').dataset.active,
+            ink: getComputedStyle(document.querySelector('.studio .st-header')).color,
+            surface: getComputedStyle(document.body).getPropertyValue('--accentLightTint-blue')
+        })""", [BOARD, DRAFTS, "themeColors", "preferredTheme"])
+
+    before = host_state()
+    expect(card).to_have_css("grid-column-start", "span 4")
+    tab(root, "Desktop").press("ArrowRight")
+    expect(tab(root, "Tablet")).to_be_focused()
+    expect(tab(root, "Tablet")).to_have_attribute("aria-selected", "true")
+    expect(root.get_by_role("tabpanel", name="Tablet")).to_be_visible()
+    expect(card).to_have_css("grid-column-start", "span 2")
+    expect(board).to_have_css("width", "692px")
+    page.keyboard.press("Tab")
+    expect(theme).to_be_focused()
+    theme.select_option("dark")
+    expect(card).to_have_css("color-scheme", "dark")
+    dark = card.evaluate("node => getComputedStyle(node).color")
+    assert host_state() == before
+
+    button(root, "Preview").click()
+    tab(root, "Tablet").press("End")
+    expect(tab(root, "Phone")).to_be_focused()
+    expect(card).to_have_css("grid-column-start", "span 1")
+    expect(board).to_have_css("width", "352px")
+    expect(card).to_have_css("color", dark)
+    theme.select_option("light")
+    expect(card).to_have_css("color-scheme", "light")
+    assert card.evaluate("node => getComputedStyle(node).color") != dark
+    tab(root, "Phone").press("Home")
+    expect(card).to_have_css("grid-column-start", "span 4")
+    page.keyboard.press("Escape")
+    expect(button(root, "Preview")).to_be_focused()
+    expect(theme).to_have_value("light")
+    theme.select_option("current")
+    expect(card).to_have_css("color", before["ink"])
+    assert host_state() == before
+    button(root, "Redo").click()
+    expect(field(root, "Pack name")).to_have_value("A different name")
+    button(root, "Undo").click()
+    button(root, "Undo").click()
+    expect(card).to_have_css("grid-column-start", "span 1")
+    assert not errors, errors
+    page.close()
+
+
 def check_responsive(browser):
     page, root, errors, remote, _ = standalone(browser)
     for width, height in [(1440, 880), (1280, 720), (960, 600), (820, 460), (390, 844), (320, 600)]:
@@ -375,7 +438,14 @@ def check_responsive(browser):
                 '.st-header,.st-workspace,.st-library,.st-templates,.st-inspector,.st-properties,.st-toolbar,.st-mobile,.st-stage'
             )].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className)""")
             assert not overflow, (width, panel, overflow)
+        assert root.locator(".st-toolbar").evaluate("""bar => {
+            const boxes = [...bar.children].map(el => el.getBoundingClientRect()).sort((a,b) => a.left-b.left);
+            return boxes.every((box, i) => box.width > 0 && (!i || box.left >= boxes[i-1].right));
+        }"""), width
     page.evaluate("document.querySelector('#widgetStudio').dir = 'rtl'")
+    tab(root, "Phone").press("ArrowRight")
+    expect(tab(root, "Tablet")).to_be_focused()
+    field(root, "Preview theme").select_option("dark")
     tab(root, "Templates").click()
     button(root, "New custom widget").click()
     expect(tab(root, "Properties")).to_have_attribute("aria-selected", "true")
@@ -387,6 +457,9 @@ def check_responsive(browser):
     tab(root, "Canvas").click()
     button(root, "Preview").click()
     expect(button(root, "Back to editor")).to_be_in_viewport()
+    expect(field(root, "Preview theme")).to_have_value("dark")
+    page.set_viewport_size({"width": 960, "height": 600})
+    expect(tab(root, "Tablet")).to_have_attribute("aria-selected", "true")
     button(root, "Back to editor").click()
     page.keyboard.press("Escape")
     expect(root).to_have_count(0)
@@ -444,7 +517,8 @@ if __name__ == "__main__":
         for engine in [playwright.chromium, playwright.firefox]:
             browser = engine.launch()
             try:
-                for check in [check_install, check_collections, check_privacy_and_failures, check_responsive, check_canvas]:
+                for check in [check_install, check_collections, check_privacy_and_failures,
+                              check_preview_controls, check_responsive, check_canvas]:
                     check(browser)
                     print(engine.name, check.__name__, "passed", flush=True)
             finally:

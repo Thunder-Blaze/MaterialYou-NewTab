@@ -19,6 +19,8 @@ const ta = {
     "disableSettingHint": "முதலில் {setting} அமைப்பை முடக்கவும்.",
     "eitherSettingHint": "{first} அல்லது {second}",
     "classicWidgetsTitle": "Classic விட்ஜெட்டுகள்",
+    "copyAnswer": "நகலெடு",
+    "copiedAnswer": "நகலெடுக்கப்பட்டது",
     "weatherSetup": "வானிலை அமைக்கவும்",
     "meteoTitle": "Open-Meteo பயன்படுத்தவும்",
     "meteoHint": "API விசை இல்லாமல் உள்ளூர் வானிலை முன்னறிவிப்பைப் பெறுங்கள்.",

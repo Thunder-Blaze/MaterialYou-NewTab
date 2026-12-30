@@ -19,6 +19,8 @@ const ja = {
     "disableSettingHint": "先に「{setting}」をオフにしてください。",
     "eitherSettingHint": "{first}または{second}",
     "classicWidgetsTitle": "Classic のウィジェット",
+    "copyAnswer": "コピー",
+    "copiedAnswer": "コピーしました",
     "weatherSetup": "天気を設定",
     "meteoTitle": "Open-Meteo を使う",
     "meteoHint": "API キーなしで地域の天気予報を取得できます。",

@@ -342,6 +342,126 @@ function setupSettingsAccess() {
     };
 }
 
+function settingsSearchText(value) {
+    return value.toLocaleLowerCase(document.documentElement.lang || "en").normalize("NFKD")
+        .replace(/\p{Diacritic}/gu, "").replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+}
+
+function settingsSearchIndex(sections) {
+    // Only index UI copy. Never read field values, saved shortcuts, board names
+    // or widget content. Aliases help with vocabulary absent from the labels.
+    const aliases = {
+        shortcutsText: "quick links favorites favourites dock",
+        editShortcutsText: "manage add remove links",
+        mostVisitedText: "frequent top sites history",
+        adaptiveIconText: "themed icons favicon",
+        bookmarksText: "favorites favourites saved links",
+        aiToolsSettingsText: "manage edit chatbots",
+        todoListText: "todo tasks checklist",
+        clockSectionTitle: "time date",
+        digitalclocktitle: "analog analogue",
+        timeformattitle: "12h 24h 12hr 24hr 24 hour am pm military time",
+        userTextTitle: "custom name message",
+        micIconTitle: "voice search speech microphone",
+        hideSearchWith: "search providers",
+        newQuoteOnRefreshText: "refresh",
+        search_suggestions_button: "autocomplete auto complete predictions typeahead",
+        ProxyText: "custom proxy server url",
+        fallbackProxyText: "fallback backup proxy url",
+        fahrenheitCelsiusCheckbox: "temperature units celsius fahrenheit",
+        meteoTitle: "openmeteo provider forecast",
+        UserLocText: "city town coordinates latitude longitude " + getTranslation("userLoc"),
+        useGPS: "geolocation automatic location",
+        WeatherApiText: "weather api key provider",
+        appearanceSectionTitle: "theme themes",
+        lightThemed: "light mode lightmode theme day",
+        darkThemed: "dark mode darkmode theme night",
+        systemThemed: "system mode theme auto device",
+        editPalette: "custom theme colors colours accent " + getTranslation("palette_accent"),
+        rangColor: "colour picker hex",
+        uploadWallpaperText: "background image photo picture custom wallpaper " + getTranslation("palette_background"),
+        randomImageTrigger: "random wallpaper shuffle background image",
+        clearImage: "clear remove delete wallpaper background image",
+        opacityTitle: "wallpaper transparency transparent",
+        languageSelector: "language locale translation " + getTranslation("systemLanguage"),
+        backupText: "export download backup settings",
+        restoreText: "import load backup settings",
+        resetsettings: "factory defaults",
+        openBoards: "dashboard boards workspaces",
+        openStudio: "create build widgets",
+        openGallery: "add widgets gallery",
+        editBoard: "move resize rearrange widgets"
+    };
+    const entries = [];
+    function add(toggle, element, name, title, id, hint = "") {
+        name = name.trim().replace(/\s+/g, " ");
+        if (!name) return;
+        const key = settingsSearchText(name);
+        entries.push({
+            toggle, element, name, title: title === name ? hint : title,
+            key, words: " " + key + " ",
+            english: settingsSearchText(translations.en[id] || ""),
+            keywords: " " + settingsSearchText(aliases[id] || "") + " ",
+            hint: " " + settingsSearchText(hint),
+            group: settingsSearchText(title)
+        });
+    }
+    for (const toggle of sections) {
+        const heading = toggle.querySelector(".sectionTitle");
+        const title = heading.textContent.trim();
+        add(toggle, null, title, "", heading.id);
+        const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+        const targets = panel.querySelectorAll(
+            ".ttcont:not(#opacityTextContainer), #opacityBarControl, #fallbackProxy, .themeSegBtn, " +
+            ".themingStuff button, #classicBackdropToggle, #firefoxAdaptiveToggle, .uploadClearContainer button, " +
+            ".languageSection .cs-trigger, .backupRestoreBtn, #resetsettings"
+        );
+        for (const element of targets) {
+            const label = element.querySelector(".bigText, button > span[id]") || element.labels?.[0];
+            const name = label?.textContent || element.getAttribute("aria-label") || element.textContent;
+            const id = element.matches(".cs-trigger") ? "languageSelector" :
+                label?.querySelector("span[id]")?.id || label?.id || element.id;
+            add(toggle, element, name, title, id, element.querySelector(".infoText")?.textContent);
+        }
+    }
+    const boards = document.getElementById("openBoards").getAttribute("aria-label");
+    for (const element of document.querySelectorAll("#dashboardSettings button")) {
+        add(null, element, element.textContent, boards, element.id);
+    }
+    const classic = document.getElementById("classicWidgetSettings");
+    const title = document.getElementById("classicWidgetsTitle").textContent;
+    add(null, classic.querySelector("summary"), title, boards, "classicWidgetsTitle");
+    for (const label of classic.querySelectorAll("#classicWidgetOptions label")) {
+        add(null, label.control, label.textContent, title, "");
+    }
+    return entries;
+}
+
+function settingsSearchScore(entry, query, words) {
+    // Prefer exact names (sections win ties), then phrases and whole words.
+    // A section can qualify a setting, e.g. "clock format" or "weather gps".
+    if (entry.key === query) return entry.element ? 1000 : 1001;
+    if (entry.english === query) return entry.element ? 100 : 101;
+    if (!entry.element && entry.keywords.includes(" " + query + " ")) return 20;
+    let score = 0;
+    for (const word of words) {
+        const prefix = " " + word;
+        const whole = prefix + " ";
+        // Short Latin fragments such as "ai" shouldn't match "daily".
+        const fragment = /^[a-z]{1,2}$/.test(word) ? prefix : word;
+        if (entry.words.includes(whole)) score += 10;
+        else if (entry.words.includes(prefix)) score += 8;
+        else if (entry.words.includes(fragment)) score += 6;
+        else if (entry.keywords.includes(whole)) score += 6;
+        else if (entry.keywords.includes(prefix) || (" " + entry.english).includes(fragment)) score += 5;
+        else if (entry.hint.includes(fragment)) score += 3;
+        else if (entry.group.includes(word)) score += 1;
+        else return 0;
+    }
+    if (score === words.length && entry.group !== query) return 0;
+    return score / words.length + (entry.key.startsWith(query) ? 4 : entry.key.includes(query) ? 2 : 0);
+}
+
 function setupSettingsFinder(header, sections, labels) {
     const finder = document.createElement("div");
     finder.className = "settingsFinder";
@@ -350,6 +470,8 @@ function setupSettingsFinder(header, sections, labels) {
     search.type = "search";
     search.placeholder = labels.search;
     search.autocomplete = "off";
+    search.autocapitalize = "off";
+    search.enterKeyHint = "go";
     search.spellcheck = false;
     search.setAttribute("role", "combobox");
     search.setAttribute("aria-label", labels.search);
@@ -363,50 +485,69 @@ function setupSettingsFinder(header, sections, labels) {
     list.setAttribute("role", "listbox");
     list.setAttribute("aria-label", getTranslation("settingsSectionTitle"));
     list.hidden = true;
-    const status = document.createElement("div");
+    const empty = document.createElement("div");
+    empty.className = "settingsEmpty";
+    const status = document.createElement("span");
     status.setAttribute("role", "status");
+    const back = document.createElement("button");
+    back.type = "button";
+    back.textContent = labels.back;
+    empty.append(status, back);
     const shortcut = document.createElement("kbd");
     shortcut.textContent = "/";
     shortcut.setAttribute("aria-hidden", "true");
-    finder.append(search, shortcut, list, status);
+    finder.append(search, shortcut, list, empty);
     header.append(finder);
 
-    // Index copy only, never user input (locations, keys or saved shortcuts).
-    // An empty search is a table of contents. Jumping never changes a setting.
-    const normalize = value => value.toLocaleLowerCase(document.documentElement.lang).normalize("NFC").trim();
-    const entries = sections.flatMap(toggle => {
-        const title = toggle.querySelector(".sectionTitle").textContent.trim();
-        const items = [{ toggle, title, name: title, key: normalize(title), text: normalize(title) }];
-        const panel = document.getElementById(toggle.getAttribute("aria-controls"));
-        const targets = panel.querySelectorAll(
-            ".ttcont:not(#opacityTextContainer), #opacityBarControl, #fallbackProxy, .themeSegBtn, " +
-            ".themingStuff button, #classicBackdropToggle, #firefoxAdaptiveToggle, .uploadClearContainer button, .cs-trigger, " +
-            ".backupRestoreBtn, #resetsettings"
-        );
-        for (const element of targets) {
-            const name = (element.querySelector(".bigText")?.textContent || element.getAttribute("aria-label") ||
-                element.labels?.[0]?.textContent || element.textContent).trim().replace(/\s+/g, " ");
-            if (!name || name === title) continue;
-            const hint = element.querySelector(".infoText")?.textContent || "";
-            items.push({ element, toggle, title, name, key: normalize(name), text: normalize(name + " " + hint) });
-        }
-        return items;
-    });
-    for (const element of document.querySelectorAll("#dashboardSettings button")) {
-        const name = element.textContent.trim();
-        const title = document.getElementById("openBoards").getAttribute("aria-label");
-        entries.push({element, toggle:element, title, name, key:normalize(name), text:normalize(name)});
-    }
-    const classic = document.querySelector("#classicWidgetSettings summary");
-    const classicName = document.getElementById("classicWidgetsTitle").textContent;
-    entries.push({element:classic, toggle:classic,
-        name:classicName, title:"Classic", key:normalize(classicName), text:normalize(classicName)});
+    const classic = document.getElementById("classicWidgetSettings");
+    const explanation = document.createElement("div");
+    explanation.className = "setting-reason";
+    explanation.tabIndex = -1;
+    explanation.setAttribute("role", "note");
+    const prerequisites = new Map([
+        [".shortcutsOptions", "shortcutsCheckbox"],
+        [".mostVisitedOptions", "mostVisitedCheckbox"],
+        [".clockOptions", "hideClock"],
+        [".weatherOptions", "hideWeatherCheckbox"],
+        [".proxyOptions", "searchsuggestionscheckbox"],
+        [".quotesOptions", "motivationalQuotesCheckbox"],
+        ["#weatherKeyField", "meteoToggle"]
+    ].map(([selector, id]) => [overviewPage.querySelector(selector), document.getElementById(id)]));
+    let entries;
+    // Classic controls and dashboard translations may load after the drawer.
+    new MutationObserver(() => { entries = null; }).observe(document.getElementById("dashboardSettings"),
+        { childList: true, subtree: true });
     let matches = [];
     let index = -1;
 
+    // Resolve live state both when rendering and at activation. The outer
+    // prerequisite comes first, e.g. hidden weather before provider choice.
+    function dependency(element) {
+        if (!element) return;
+        const wallpaper = document.body.dataset.bg === "wallpaper";
+        if ((!wallpaper && element.matches("#opacityBarControl, #clearImage")) ||
+            (wallpaper && element.id === "classicBackdropToggle")) {
+            const message = wallpaper ? labels.clear : getTranslation("selectWallpaperHint");
+            return { message, before: overviewPage.querySelector(".uploadClearContainer") };
+        }
+        const parent = element.closest(".not-applicable") || element.closest("#weatherKeyField[hidden]");
+        const control = prerequisites.get(parent);
+        const row = (control || element).closest(".ttcont");
+        const reason = row?.querySelector(".setting-reason:not([hidden])");
+        if (reason) return { message: reason.textContent, reason };
+        if (control) {
+            const action = control.checked ? "disableSettingHint" : "enableSettingHint";
+            const name = row.querySelector(".bigText").textContent.trim();
+            return { message: getTranslation(action).replace("{setting}", name), texts: row.querySelector(".texts") };
+        }
+    }
+
     function dismissResults() {
+        explanation.remove();
         const active = !list.hidden || search.value !== "";
+        if (document.activeElement === back) search.focus({ preventScroll: true });
         search.value = "";
+        if (!list.hidden) list.scrollTop = 0;
         list.hidden = true;
         status.textContent = "";
         search.setAttribute("aria-expanded", "false");
@@ -414,33 +555,58 @@ function setupSettingsFinder(header, sections, labels) {
         return active;
     }
 
-    function highlight(next) {
+    function highlight(next, scroll = true) {
         if (!matches.length) return;
         list.children[index]?.setAttribute("aria-selected", "false");
         index = (next + matches.length) % matches.length;
         const option = list.children[index];
         option.setAttribute("aria-selected", "true");
         search.setAttribute("aria-activedescendant", option.id);
-        option.scrollIntoView({ block: "nearest" });
+        if (scroll) option.scrollIntoView({ block: "nearest" });
     }
 
     function suggest() {
-        const query = normalize(search.value);
-        matches = entries.filter(({ element, text }) => query
-            ? text.includes(query) && (!element || (element.getClientRects().length && getComputedStyle(element).visibility === "visible"))
-            : !element);
-        if (query) matches.sort((a, b) => Number(b.key === query) - Number(a.key === query));
+        entries ??= settingsSearchIndex(sections);
+        const query = settingsSearchText(search.value);
+        const words = [...new Set(query.split(" "))];
+        const browse = !search.value.trim();
+        // Empty search is the section list. Keep hidden dependencies searchable,
+        // but omit controls unavailable on this device or dashboard.
+        matches = [];
+        for (const entry of entries) {
+            const { element } = entry;
+            const score = query ? settingsSearchScore(entry, query, words) : Number(browse && !element);
+            if (!score) continue;
+            if (classic.contains(element)) {
+                if (classic.hidden) continue;
+            } else if (element && !element.matches("#weatherKeyField, #classicBackdropToggle") &&
+                       !element.getClientRects().length) continue;
+            matches.push({ entry, score, lock: dependency(element) });
+        }
+        matches.sort((a, b) => b.score - a.score);
         index = -1;
-        list.replaceChildren(...matches.map(({ name, element, title }, i) => {
+        // Reset the previous scroll offset before replacing rows, so typing
+        // doesn't force an extra layout of the new results.
+        if (!list.hidden) list.scrollTop = 0;
+        list.replaceChildren(...matches.map(({ entry: { name, element, title }, lock }, i) => {
             const option = document.createElement("div");
             option.id = "settingsOption" + i;
             option.setAttribute("role", "option");
             option.setAttribute("aria-selected", "false");
-            option.textContent = name;
-            if (element) {
+            const label = document.createElement("span");
+            label.textContent = name;
+            option.append(label);
+            if (!element) option.className = "settingsSection";
+            if (title) {
                 const group = document.createElement("small");
                 group.textContent = title;
                 option.append(group);
+            }
+            if (lock) {
+                const reason = document.createElement("small");
+                reason.className = "settingsDependency";
+                reason.textContent = lock.message;
+                option.append(reason);
             }
             return option;
         }));
@@ -448,26 +614,43 @@ function setupSettingsFinder(header, sections, labels) {
         status.textContent = matches.length ? "" : labels.empty;
         search.setAttribute("aria-expanded", String(!list.hidden));
         search.removeAttribute("aria-activedescendant");
-        highlight(0);
+        highlight(0, false);
     }
 
     function choose(i) {
-        const { toggle, element } = matches[i];
+        const { toggle, element, name } = matches[i].entry;
         dismissResults();
-        if (element === classic) classic.parentElement.open = true;
-        if (toggle.getAttribute("aria-expanded") === "false") toggle.click();
-        // A jump to a locked setting should land on the explanation.
-        const target = element?.matches(".ttcont, #opacityBarControl")
-            ? element.querySelector(".setting-reason:not([hidden]), input, button:enabled, [role=slider]") : element;
-        if (target && !target.closest("[inert]")) target.focus({ preventScroll: true });
-        const destination = target === document.activeElement ? target : toggle;
-        if (destination === toggle) toggle.focus({ preventScroll: true });
-        destination.scrollIntoView({ block: destination === toggle ? "start" : "center" });
+        if (toggle?.getAttribute("aria-expanded") === "false") toggle.click();
+        if (classic.contains(element)) classic.open = true;
+        const lock = dependency(element);
+        let target = element || toggle;
+        if (lock?.reason) target = lock.reason;
+        else if (lock) {
+            // This setting lives in an inert group. Explain it at the visible
+            // prerequisite. Tab proceeds to that control without changing it.
+            target = explanation;
+            target.textContent = name + " · " + lock.message;
+            if (lock.texts) lock.texts.append(target);
+            else lock.before.before(target);
+        } else if (element?.matches(".ttcont, #opacityBarControl")) {
+            target = element.querySelector("input:enabled, button:enabled, [role=slider]") || toggle;
+        }
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: target === toggle ? "start" : "center" });
     }
 
+    back.addEventListener("click", () => {
+        dismissResults();
+        suggest();
+    });
+    // Removing the note on blur moves a switch between pointer down and up.
+    overviewPage.addEventListener("click", () => explanation.remove());
+    search.addEventListener("focus", () => explanation.remove());
     search.addEventListener("input", suggest);
     search.addEventListener("click", suggest);
-    search.addEventListener("blur", dismissResults);
+    finder.addEventListener("focusout", event => {
+        if ((!list.hidden || search.value) && !finder.contains(event.relatedTarget)) dismissResults();
+    });
     search.addEventListener("keydown", event => {
         if (event.isComposing) return;
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -477,6 +660,9 @@ function setupSettingsFinder(header, sections, labels) {
                 suggest();
                 if (up) highlight(-1);
             } else highlight(index + (up ? -1 : 1));
+        } else if (!list.hidden && (event.key === "PageDown" || event.key === "PageUp")) {
+            event.preventDefault();
+            highlight(event.key === "PageDown" ? -1 : 0);
         } else if (event.key === "Enter") {
             event.preventDefault();
             if (list.hidden) suggest();

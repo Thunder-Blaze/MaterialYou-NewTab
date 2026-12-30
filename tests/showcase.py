@@ -27,7 +27,6 @@ def showcase(browser):
     page.add_init_script("""
         if (location.hostname === "mynt.test") Object.assign(localStorage,{
             hideWeatherVisible:"false", weatherLocation:"Lisbon", selectedLanguage:"en",
-            weatherApiKey:"offline-test",
             hideTips:"true", todoLastUpdateDate:"2026-06-08"
         });
     """)
@@ -35,7 +34,7 @@ def showcase(browser):
     def click(label):
         page.get_by_role("button",name=label,exact=True).click()
 
-    expect(page.locator("#location")).to_contain_text("Lisbon")
+    expect(page.locator("#weekDates button")).to_have_count(7)
     expect(page.locator("#wIcon svg")).to_be_visible()
     expect(page.locator("#userText")).to_have_text("Good morning!")
     expect(page.locator("#classicWidgets .classic-widget:visible")).to_have_count(3)
@@ -48,6 +47,17 @@ def showcase(browser):
     page.set_viewport_size({"width":390,"height":844})
     capture(page,"classic-mobile.png")
     page.set_viewport_size({"width":1440,"height":930})
+    page.locator("#menuButton").click()
+    page.locator("#openGallery").click()
+    click("Select multiple")
+    for name in ["Today", "Quick notes", "Calendar"]:
+        page.get_by_role("checkbox",name=name,exact=True).check()
+    capture(page,"widget-gallery.png")
+    page.keyboard.press("Escape")
+    page.evaluate("localStorage.weatherApiKey='offline-test'")
+    page.reload()
+    expect(page.locator("#location")).to_contain_text("Lisbon")
+    expect(page.locator("#wIcon svg")).to_be_visible()
     page.locator("#menuButton").click()
     expect(page.locator("#openStudio")).to_be_visible()
     page.locator("#classicWidgetSettings summary").click()

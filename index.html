@@ -72,7 +72,6 @@
     <script defer src="scripts/custom-text.js"></script>
     <script defer src="scripts/clock.js"></script>
     <script defer src="scripts/weather-cache.js"></script>
-    <script defer src="scripts/open-meteo.js"></script>
     <script defer src="scripts/weather.js"></script>
     <script defer src="scripts/search.js"></script>
     <script defer src="scripts/quotes.js"></script>
@@ -1005,6 +1004,8 @@
             <!-- ---weather stuff--------- -->
             <div class="topDiv" id="hideWeather" data-state="loading">
                 <div class="lrectangle bgLightTint">
+                    <strong id="weekTitle" hidden></strong>
+                    <div id="weekDates" role="group" aria-labelledby="weekTitle" hidden></div>
                     <div class="weatherHeadline">
                         <div id="conditionText" role="status"></div>
                         <a id="forecastCredit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" hidden>Open-Meteo ↗</a>

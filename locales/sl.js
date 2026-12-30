@@ -19,6 +19,8 @@ const sl = {
     "disableSettingHint": "Najprej izklopite {setting}.",
     "eitherSettingHint": "{first} ali {second}",
     "classicWidgetsTitle": "Gradniki v postavitvi Classic",
+    "copyAnswer": "Kopiraj",
+    "copiedAnswer": "Kopirano",
     "weatherSetup": "Nastavi vreme",
     "meteoTitle": "Uporabi Open-Meteo",
     "meteoHint": "Pridobite lokalno vremensko napoved brez ključa API.",

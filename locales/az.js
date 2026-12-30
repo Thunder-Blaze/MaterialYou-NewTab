@@ -19,6 +19,8 @@ const az = {
     "disableSettingHint": "Əvvəlcə {setting} seçimini söndürün.",
     "eitherSettingHint": "{first} və ya {second}",
     "classicWidgetsTitle": "Classic vidcetləri",
+    "copyAnswer": "Kopyala",
+    "copiedAnswer": "Kopyalandı",
     "weatherSetup": "Havanı qur",
     "meteoTitle": "Open-Meteo xidmətindən istifadə et",
     "meteoHint": "API açarı olmadan yerli hava proqnozunu alın.",

@@ -323,6 +323,8 @@ def check_meteo_consent(browser):
     page, queries, errors = open_page(browser, settings=settings)
     page.emulate_media(reduced_motion="reduce")
     requests = []
+    ip_lookups = []
+    page.on("request", lambda r: ip_lookups.append(r.url) if urlsplit(r.url).hostname == "ipinfo.io" else None)
     cors = {"Access-Control-Allow-Origin": "*"}
 
     def meteo(route):
@@ -340,6 +342,7 @@ def check_meteo_consent(browser):
         })
 
     page.route("https://*.open-meteo.com/**", meteo)
+    assert not page.evaluate("typeof openMeteoForecast === 'function'")
     page.locator("#weatherAction").click()
     toggle = page.locator("#meteoToggle")
     expect(toggle).to_be_focused()
@@ -359,11 +362,16 @@ def check_meteo_consent(browser):
     page.reload()
     expect(page.locator("#temp")).to_contain_text("17°C")
     assert len(requests) == 2
+    assert not page.evaluate("typeof openMeteoForecast === 'function'")
     page.evaluate("localStorage.removeItem('weatherLocation')")
     page.reload()
     expect(page.locator("#temp")).to_contain_text("17°C")
     assert len(requests) == 3 and requests[-1][1]["latitude"] == ["1.2"]
     assert requests[-1][1]["longitude"] == ["5.7"] and not queries
+    page.wait_for_function("!!localStorage.weatherCacheV1")
+    page.reload()
+    expect(page.locator("#temp")).to_contain_text("17°C")
+    assert len(ip_lookups) == 1 and len(requests) == 3
     page.locator("#menuButton").click()
     header = page.locator(".sectionHeader:has(#weatherSectionTitle)")
     if header.get_attribute("aria-expanded") == "false":

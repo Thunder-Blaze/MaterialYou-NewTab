@@ -19,6 +19,8 @@ const cs = {
     "disableSettingHint": "Nejprve vypněte {setting}.",
     "eitherSettingHint": "{first} nebo {second}",
     "classicWidgetsTitle": "Widgety v rozložení Classic",
+    "copyAnswer": "Kopírovat",
+    "copiedAnswer": "Zkopírováno",
     "weatherSetup": "Nastavit počasí",
     "meteoTitle": "Použít Open-Meteo",
     "meteoHint": "Získejte místní předpověď počasí bez klíče API.",

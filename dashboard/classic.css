@@ -348,6 +348,67 @@ body {
     & #conditionText { text-align: center; line-height: 1.15; text-wrap: balance; font-size: clamp(1rem, 5.5cqi, 1.35rem); }
 }
 
+/* Keep the space reserved for weather useful without a provider or location. */
+#hideWeather .lrectangle:has(#weekDates:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    & .weatherHeadline { display: none; }
+    & :is(#weatherConsent, #weatherAction) {
+        grid-area: 1 / 2;
+        max-width: 46cqi;
+        padding: 8px 13px;
+        font-size: clamp(.72rem, 4cqi, .85rem);
+        font-weight: 600;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+}
+#weekTitle {
+    grid-area: 1 / 1;
+    font-size: clamp(.9rem, 5.3cqi, 1.32rem);
+    letter-spacing: -.025em;
+    line-height: 1.25;
+    margin-inline-start: 4px;
+    overflow-wrap: anywhere;
+}
+#weekDates:not([hidden]) {
+    grid-area: 2 / 1 / 3 / -1;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    gap: 3px;
+    align-items: center;
+    min-height: 0;
+    & button {
+        display: grid;
+        gap: 6px;
+        place-items: center;
+        min-width: 0;
+        border: 0;
+        border-radius: 32px;
+        padding: clamp(8px, 3cqi, 15px) 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: clamp(.88rem, 5cqi, 1.18rem);
+        font-weight: 600;
+        line-height: 1.15;
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+    }
+    & span { font-size: .72em; opacity: .8; }
+    & .outside-month { opacity: .68; }
+    & button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    & [aria-current=date] {
+        background: var(--textColorDark-blue);
+        color: var(--accentLightTint-blue);
+    }
+    & button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     #analogClock .sui, #hideWeather .rAndakar, #analogClock > svg, #searchbar { transition: none; animation: none; }
 }

@@ -19,6 +19,8 @@ const ko = {
     "disableSettingHint": "먼저 {setting} 설정을 끄세요.",
     "eitherSettingHint": "{first} 또는 {second}",
     "classicWidgetsTitle": "Classic 위젯",
+    "copyAnswer": "복사",
+    "copiedAnswer": "복사됨",
     "weatherSetup": "날씨 설정",
     "meteoTitle": "Open-Meteo 사용",
     "meteoHint": "API 키 없이 지역 일기예보를 받아 보세요.",
